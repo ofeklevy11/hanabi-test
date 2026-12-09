@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="HANA BI · טופס דיגיטלי לחתימה">
+<meta property="og:description" content="קישור אישי למילוי וחתימה על הטופס של המרפאה.">
+<title>HANA BI · טופס דיגיטלי</title>
+<style>
+  html,body{margin:0;height:100%;background:#fff;color:#221d1d;font-family:Heebo,Arial,sans-serif}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+  .msg{max-width:420px;margin:18vh auto 0;padding:0 24px;text-align:center;line-height:1.6}
+  .msg b{display:block;font-size:22px;font-weight:500;color:#8f1d1d;margin-bottom:6px}
+  .msg a{color:#8f1d1d}
+</style>
+</head>
+<body>
+<!-- דף חתימה מרחוק: נפתח רק מקישור אישי שהמרפאה שולחת. לא מקושר מהאתר ולא נסרק במנועי חיפוש. -->
+<div class="msg" id="msg" hidden><b>הקישור אינו תקין</b>לקבלת קישור חדש לטופס, פנו למרפאה. <a href="/">לאתר HANA BI</a></div>
+<script>
+(function () {
+  var t = new URLSearchParams(location.search).get('t') || '';
+  if (!/^[A-Za-z0-9]{16,64}$/.test(t)) { document.getElementById('msg').hidden = false; return; }
+  var f = document.createElement('iframe');
+  f.src = 'https://script.google.com/macros/s/AKfycbzrLRg1KYyic2H2KO1nIZsWOpSLJqirKPRJYEgYspJl4PqIzkWnhkdyazRLNs7HQkGHEA/exec?t=' + encodeURIComponent(t);
+  f.title = 'טופס דיגיטלי HANA BI';
+  f.setAttribute('allow', 'camera; clipboard-write');
+  document.body.appendChild(f);
+})();
+</script>
+</body>
+</html>
