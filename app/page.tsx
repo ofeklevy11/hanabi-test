@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   description:
     'מרפאת HANA BI בראשון לציון. מידע רפואי על השתלות שיער, גבות, זקן וריסים וטיפולי iPRF, הערכה ממוחשבת ומעקב רפואי.',
   alternates: { canonical: 'https://hanabi.co.il' },
+  other: { 'business-profile-verification': 'YlK_Txlau6LwKXUrdbfhjw9bZDaaBi3f_Ugy2i2fUxw' },
   openGraph: {
     title: 'HANA BI | מרפאה להשתלות שיער, גבות, זקן וריסים בישראל',
     description:
