@@ -3,8 +3,11 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
+import { useT } from '@/lib/i18n'
+import LanguageSwitcher from './LanguageSwitcher'
 
 export default function Navbar({ transparent = false }: { transparent?: boolean }) {
+  const t = useT()
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
@@ -17,16 +20,16 @@ export default function Navbar({ transparent = false }: { transparent?: boolean 
   }, [])
 
   const navLinks = [
-    { href: '/#treatments', label: 'טיפולים' },
-    { href: '/articles', label: 'מאמרים' },
-    { href: '/team', label: 'הצוות הרפואי' },
+    { href: t.href('/#treatments'), label: t('טיפולים') },
+    { href: t.href('/articles'), label: t('מאמרים') },
+    { href: t.href('/team'), label: t('הצוות הרפואי') },
   ]
 
   const treatmentLinks = [
-    { href: '/hair-transplant', label: 'השתלת שיער' },
-    { href: '/eyebrows', label: 'השתלת גבות' },
-    { href: '/eyelashes', label: 'השתלת ריסים' },
-    { href: '/iprf', label: 'טיפול iPRF' },
+    { href: t.href('/hair-transplant'), label: t('השתלת שיער') },
+    { href: t.href('/eyebrows'), label: t('השתלת גבות') },
+    { href: t.href('/eyelashes'), label: t('השתלת ריסים') },
+    { href: t.href('/iprf'), label: t('טיפול iPRF') },
   ]
 
   return (
@@ -46,7 +49,7 @@ export default function Navbar({ transparent = false }: { transparent?: boolean 
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <motion.a
-            href="/"
+            href={t.href('/')}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             className="flex items-center gap-2.5"
@@ -79,7 +82,7 @@ export default function Navbar({ transparent = false }: { transparent?: boolean 
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-10">
-            {navLinks.filter((link) => link.href !== '/team').map((link) => (
+            {navLinks.filter((link) => link.href !== t.href('/team')).map((link) => (
               <motion.div
                 key={link.href}
                 className="relative group"
@@ -93,13 +96,13 @@ export default function Navbar({ transparent = false }: { transparent?: boolean 
                 >
                   {link.label}
                   <motion.span
-                    className="absolute -bottom-1 right-0 w-0 h-0.5 bg-deep-red group-hover:w-full transition-all duration-300"
+                    className="absolute -bottom-1 start-0 w-0 h-0.5 bg-deep-red group-hover:w-full transition-all duration-300"
                     initial={false}
                   />
                 </motion.a>
                 {/* Dropdown Menu: only under the treatments item */}
-                {link.href === '/#treatments' && (
-                <div className="absolute top-full right-0 mt-2 w-48 bg-white rounded-2xl shadow-modern-lg border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                {link.href === t.href('/#treatments') && (
+                <div className="absolute top-full start-0 mt-2 w-48 bg-white rounded-2xl shadow-modern-lg border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
                   <div className="py-2">
                     {treatmentLinks.map((treatment) => (
                       <a
@@ -115,20 +118,23 @@ export default function Navbar({ transparent = false }: { transparent?: boolean 
                 )}
               </motion.div>
             ))}
+            <LanguageSwitcher onDark={transparent && !isScrolled} />
             <motion.a
               href="#appointment"
               whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(153, 0, 0, 0.3)" }}
               whileTap={{ scale: 0.95 }}
               className="bg-deep-red text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:opacity-90 transition-all shadow-modern"
             >
-              לקביעת תור
+              {t('לקביעת תור')}
             </motion.a>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile: language menu, always visible next to the menu button */}
+          <div className="md:hidden flex items-center gap-2">
+          <LanguageSwitcher onDark={transparent && !isScrolled} />
           <motion.button
             whileTap={{ scale: 0.9 }}
-            className={`md:hidden p-2 rounded-lg transition-colors ${
+            className={`p-2 rounded-lg transition-colors ${
               transparent && !isScrolled ? 'text-white hover:bg-white/10' : 'text-charcoal hover:bg-gray-100'
             }`}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -136,6 +142,7 @@ export default function Navbar({ transparent = false }: { transparent?: boolean 
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </motion.button>
+          </div>
         </div>
       </div>
 
@@ -150,8 +157,8 @@ export default function Navbar({ transparent = false }: { transparent?: boolean 
           <div className="px-4 py-6 space-y-4">
             {/* Treatments first, with its list */}
             <div>
-              <div className="text-base font-semibold text-charcoal py-2">טיפולים</div>
-              <div className="pr-4 space-y-1">
+              <div className="text-base font-semibold text-charcoal py-2">{t('טיפולים')}</div>
+              <div className="ps-4 space-y-1">
                 {treatmentLinks.map((link, index) => (
                   <motion.a
                     key={link.href}
@@ -169,7 +176,7 @@ export default function Navbar({ transparent = false }: { transparent?: boolean 
             </div>
 
             {/* Articles, then the medical team (team is only in this menu) */}
-            {navLinks.filter((link) => link.href !== '/#treatments' && link.href !== '/team').map((link, index) => (
+            {navLinks.filter((link) => link.href !== t.href('/#treatments') && link.href !== t.href('/team')).map((link, index) => (
               <motion.a
                 key={link.href}
                 href={link.href}
@@ -183,14 +190,14 @@ export default function Navbar({ transparent = false }: { transparent?: boolean 
               </motion.a>
             ))}
             <motion.a
-              href="/team"
+              href={t.href('/team')}
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: (treatmentLinks.length + navLinks.length) * 0.08 }}
               onClick={() => setIsMobileMenuOpen(false)}
               className="block text-charcoal hover:text-deep-red transition-colors duration-200 text-base font-semibold py-2"
             >
-              הצוות הרפואי
+              {t('הצוות הרפואי')}
             </motion.a>
 
             <motion.a
@@ -202,7 +209,7 @@ export default function Navbar({ transparent = false }: { transparent?: boolean 
               onClick={() => setIsMobileMenuOpen(false)}
               className="block bg-deep-red text-white px-6 py-3 rounded-full text-base font-semibold text-center hover:opacity-90 transition-all shadow-modern mt-4"
             >
-              לקביעת תור
+              {t('לקביעת תור')}
             </motion.a>
           </div>
         </motion.div>

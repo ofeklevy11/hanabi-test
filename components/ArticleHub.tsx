@@ -7,8 +7,10 @@ import { CheckCircle2, X } from 'lucide-react'
 import { type Article, articleSources, DISCLAIMER } from '@/lib/articles'
 import ArticleCards from '@/components/ArticleCards'
 import RefText from '@/components/RefText'
+import { useT } from '@/lib/i18n'
 
 export default function ArticleHub({ articles }: { articles: Article[] }) {
+  const t = useT()
   const [openSlug, setOpenSlug] = useState<string | null>(null)
   const active = articles.find((a) => a.slug === openSlug) ?? null
   const activeSources = active ? articleSources(active) : []
@@ -57,13 +59,13 @@ export default function ArticleHub({ articles }: { articles: Article[] }) {
           <li key={a.slug}>
             {/* A real link so crawlers and new tabs reach the article page; a plain click still opens the preview. */}
             <Link
-              href={`/articles/${a.slug}`}
+              href={t.href(`/articles/${a.slug}`)}
               onClick={(e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
                 e.preventDefault()
                 setOpenSlug(a.slug)
               }}
-              className="group flex h-full w-full flex-col overflow-hidden rounded-3xl bg-white text-right ring-1 ring-black/5 shadow-[0_30px_70px_-45px_rgba(0,0,0,0.35)] transition-transform duration-300 hover:-translate-y-1"
+              className="group flex h-full w-full flex-col overflow-hidden rounded-3xl bg-white text-start ring-1 ring-black/5 shadow-[0_30px_70px_-45px_rgba(0,0,0,0.35)] transition-transform duration-300 hover:-translate-y-1"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-soft-grey">
                 <Image
@@ -83,8 +85,8 @@ export default function ArticleHub({ articles }: { articles: Article[] }) {
                 </h2>
                 <p className="mt-3 text-base text-charcoal/65 leading-relaxed">{a.description}</p>
                 <div className="mt-auto pt-6 flex items-center justify-between text-sm text-charcoal/50">
-                  <span>{a.readMinutes} דקות קריאה</span>
-                  <span className="font-bold text-deep-red">לקריאה ←</span>
+                  <span>{a.readMinutes} {t('דקות קריאה')}</span>
+                  <span className="font-bold text-deep-red">{t('לקריאה ←')}</span>
                 </div>
               </div>
             </Link>
@@ -96,7 +98,7 @@ export default function ArticleHub({ articles }: { articles: Article[] }) {
         <div className="fixed inset-0 z-[90] flex items-end md:items-center justify-center p-0 md:p-6">
           <button
             type="button"
-            aria-label="סגירה"
+            aria-label={t('סגירה')}
             tabIndex={-1}
             onClick={() => setOpenSlug(null)}
             className="absolute inset-0 bg-charcoal/60 backdrop-blur-sm"
@@ -114,7 +116,7 @@ export default function ArticleHub({ articles }: { articles: Article[] }) {
                 type="button"
                 onClick={() => setOpenSlug(null)}
                 className="rounded-full p-2 text-charcoal/70 hover:bg-charcoal/5"
-                aria-label="סגירת הכתבה"
+                aria-label={t('סגירת הכתבה')}
               >
                 <X className="h-5 w-5" aria-hidden />
               </button>
@@ -130,7 +132,7 @@ export default function ArticleHub({ articles }: { articles: Article[] }) {
                   {active.title}
                 </h2>
                 <p className="mt-3 text-sm text-charcoal/50">
-                  נכתב על ידי צוות HANA BI · {active.readMinutes} דקות קריאה
+                  {t.rich('נכתב על ידי צוות HANA BI · {0} דקות קריאה', [], [active.readMinutes])}
                 </p>
                 <p className="mt-6 text-lg text-charcoal/80 leading-relaxed">
                   <RefText text={active.intro} order={order} />
@@ -164,7 +166,7 @@ export default function ArticleHub({ articles }: { articles: Article[] }) {
                 ))}
 
                 <section className="mt-10">
-                  <h3 className="text-xl md:text-2xl font-bold text-charcoal">שאלות נפוצות</h3>
+                  <h3 className="text-xl md:text-2xl font-bold text-charcoal">{t('שאלות נפוצות')}</h3>
                   <div className="mt-4 space-y-3">
                     {active.faq.map((f) => (
                       <details key={f.q} className="group rounded-2xl bg-white px-5 py-4 ring-1 ring-black/5">
@@ -184,7 +186,7 @@ export default function ArticleHub({ articles }: { articles: Article[] }) {
 
                 <div className="mt-10 rounded-2xl bg-charcoal p-6 text-center text-white">
                   <Link
-                    href={`/articles/${active.slug}#article-appointment`}
+                    href={t.href(`/articles/${active.slug}#article-appointment`)}
                     className="inline-block bg-deep-red hover:bg-deep-red-dark text-white px-8 py-3 rounded-full font-semibold transition-colors"
                   >
                     {active.ctaLabel}
@@ -193,7 +195,7 @@ export default function ArticleHub({ articles }: { articles: Article[] }) {
 
                 {activeSources.length > 0 && (
                   <section className="mt-10">
-                    <h3 className="text-xl md:text-2xl font-bold text-charcoal">מקורות</h3>
+                    <h3 className="text-xl md:text-2xl font-bold text-charcoal">{t('מקורות')}</h3>
                     <ol className="mt-4 space-y-1.5 list-decimal pr-5 text-sm text-charcoal/70 leading-relaxed" dir="ltr">
                       {activeSources.map((x) => (
                         <li key={x.id} className="text-left">
@@ -207,9 +209,9 @@ export default function ArticleHub({ articles }: { articles: Article[] }) {
                   </section>
                 )}
 
-                <p className="mt-8 text-xs text-charcoal/50 leading-relaxed">{DISCLAIMER}</p>
-                <Link href={`/articles/${active.slug}`} className="mt-4 inline-block text-sm font-bold text-deep-red hover:underline">
-                  לעמוד הכתבה המלא
+                <p className="mt-8 text-xs text-charcoal/50 leading-relaxed">{t(DISCLAIMER)}</p>
+                <Link href={t.href(`/articles/${active.slug}`)} className="mt-4 inline-block text-sm font-bold text-deep-red hover:underline">
+                  {t('לעמוד הכתבה המלא')}
                 </Link>
               </article>
             </div>

@@ -3,25 +3,27 @@
 import Section from './Section'
 import { Scan, Shield, Sparkles, Cpu } from 'lucide-react'
 import { motion } from 'framer-motion'
+import { useT } from '@/lib/i18n'
 
 export default function Technology() {
+  const t = useT()
   const features = [
     {
       icon: Scan,
-      title: 'סריקה תלת-ממדית',
-      description: 'אבחון מדויק באמצעות טכנולוגיית AI ו-3D Imaging',
+      title: t('סריקה תלת-ממדית'),
+      description: t('אבחון מדויק באמצעות טכנולוגיית AI ו-3D Imaging'),
       gradient: 'from-blue-500/10 to-deep-red/10',
     },
     {
       icon: Shield,
-      title: 'בטיחות מקסימלית',
-      description: 'פרוטוקולים מתקדמים להבטחת תוצאות בטוחות ואמינות',
+      title: t('בטיחות מקסימלית'),
+      description: t('פרוטוקולים מתקדמים להבטחת תוצאות בטוחות ואמינות'),
       gradient: 'from-green-500/10 to-deep-red/10',
     },
     {
       icon: Sparkles,
-      title: 'תוצאה הרמונית',
-      description: 'עיצוב מותאם אישית המבוסס על המבנה הטבעי שלך',
+      title: t('תוצאה הרמונית'),
+      description: t('עיצוב מותאם אישית המבוסס על המבנה הטבעי שלך'),
       gradient: 'from-purple-500/10 to-deep-red/10',
     },
   ]
@@ -41,18 +43,15 @@ export default function Technology() {
         >
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-deep-red/10 border border-deep-red/20 rounded-full mb-6">
             <Cpu className="w-4 h-4 text-deep-red" />
-            <span className="text-sm font-semibold text-deep-red uppercase tracking-wider">טכנולוגיה מתקדמת</span>
+            <span className="text-sm font-semibold text-deep-red uppercase tracking-wider">{t('טכנולוגיה מתקדמת')}</span>
           </div>
           <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-charcoal mb-6 leading-tight">
-            טכנולוגיית{' '}
-            <span className="text-gradient">קצה</span>
-            <br />
-            בשירות הטבע
+            {t.rich('טכנולוגיית <0>קצה</0><1/>בשירות הטבע', [(c) => <span className="text-gradient">{c}</span>, () => <br />])}
           </h2>
           <p className="text-xl md:text-2xl text-charcoal-light max-w-3xl mx-auto leading-relaxed font-normal">
-            כדי להגיע לתוצאה טבעית מושלמת, אסור להסתמך על ניחושים.
+            {t('כדי להגיע לתוצאה טבעית מושלמת, אסור להסתמך על ניחושים.')}
             <br />
-            <span className="text-charcoal/70">המרפאה מצוידת במערכות סריקה תלת-ממדיות (AI & 3D Imaging) המאפשרות אבחון מיקרוסקופית.</span>
+            <span className="text-charcoal/70">{t('המרפאה מצוידת במערכות סריקה תלת-ממדיות (AI & 3D Imaging) המאפשרות אבחון מיקרוסקופית.')}</span>
           </p>
         </motion.div>
 
@@ -95,15 +94,15 @@ export default function Technology() {
         >
           <div className="p-8 bg-gradient-to-br from-deep-red/5 to-transparent rounded-2xl border border-deep-red/10">
             <div className="text-4xl md:text-5xl font-bold text-deep-red mb-2">100%</div>
-            <div className="text-charcoal/70 font-medium">טבעי</div>
+            <div className="text-charcoal/70 font-medium">{t('טבעי')}</div>
           </div>
           <div className="p-8 bg-gradient-to-br from-deep-red/5 to-transparent rounded-2xl border border-deep-red/10">
             <div className="text-4xl md:text-5xl font-bold text-deep-red mb-2">AI</div>
-            <div className="text-charcoal/70 font-medium">אבחון מתקדם</div>
+            <div className="text-charcoal/70 font-medium">{t('אבחון מתקדם')}</div>
           </div>
           <div className="p-8 bg-gradient-to-br from-deep-red/5 to-transparent rounded-2xl border border-deep-red/10">
             <div className="text-4xl md:text-5xl font-bold text-deep-red mb-2">3D</div>
-            <div className="text-charcoal/70 font-medium">סריקה תלת-ממדית</div>
+            <div className="text-charcoal/70 font-medium">{t('סריקה תלת-ממדית')}</div>
           </div>
         </motion.div>
       </div>

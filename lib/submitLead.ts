@@ -1,3 +1,6 @@
+import { browserT } from './i18n'
+import { LOCALE_NAME_HE } from './i18n/config'
+
 // Sends a lead to every connection independently, so one failing connection never loses the lead.
 const LEAD_WEBHOOKS = [
   'https://hook.eu2.make.com/qo9qlswoe53nbtc6fd4v0macorqlf9pb',
@@ -37,6 +40,7 @@ const LABELS: Record<string, string> = {
   source: 'מקור',
   page: 'מאמר',
   treatmentLabel: 'טיפול שנבחר',
+  language: 'שפת הגולש',
 }
 
 async function postOnce(url: string, body: string): Promise<boolean> {
@@ -75,13 +79,16 @@ function whatsappFallback(payload: Record<string, unknown>) {
 }
 
 /** Returns true when at least one connection received the lead. */
-export async function submitLead(payload: Record<string, unknown>): Promise<boolean> {
+export async function submitLead(lead: Record<string, unknown>): Promise<boolean> {
+  const t = browserT()
+  // The Hebrew site sends exactly what it always sent. A translated page adds one field: the visitor's language.
+  const payload = t.locale === 'he' ? lead : { ...lead, language: LOCALE_NAME_HE[t.locale] }
   const body = JSON.stringify(payload)
   sendToCallPilot(body)
   const results = await Promise.all(LEAD_WEBHOOKS.map((url) => postWithRetry(url, body)))
   if (results.some(Boolean)) return true
 
-  if (window.confirm('לא הצלחנו לשלוח את הפרטים כרגע. לשלוח אותם אלינו בוואטסאפ?')) {
+  if (window.confirm(t('לא הצלחנו לשלוח את הפרטים כרגע. לשלוח אותם אלינו בוואטסאפ?'))) {
     whatsappFallback(payload)
   }
   return false

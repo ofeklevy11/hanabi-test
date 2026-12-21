@@ -7,8 +7,10 @@ import Link from 'next/link'
 import Section from './Section'
 import { Send } from 'lucide-react'
 import { motion } from 'framer-motion'
+import { useT } from '@/lib/i18n'
 
 export default function Contact() {
+  const t = useT()
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -24,9 +26,9 @@ export default function Contact() {
     setIsSubmitting(true)
     try {
       const payload = { ...formData, source: 'דף ראשי - צור קשר', submittedAt: new Date().toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem' }) }
-      if (await submitLead(payload)) router.push('/thank-you')
+      if (await submitLead(payload)) router.push(t.href('/thank-you'))
     } catch (error) {
-      alert('אירעה שגיאה, אנא נסה שוב.')
+      alert(t('אירעה שגיאה, אנא נסה שוב.'))
     } finally {
       setIsSubmitting(false)
     }
@@ -55,12 +57,12 @@ export default function Contact() {
           className="text-center mb-6"
         >
           <div className="inline-block px-4 py-2 bg-deep-red/10 border border-deep-red/20 rounded-full mb-4">
-            <span className="text-sm font-semibold text-deep-red uppercase tracking-wider">בואו נתחיל</span>
+            <span className="text-sm font-semibold text-deep-red uppercase tracking-wider">{t('בואו נתחיל')}</span>
           </div>
           <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-charcoal mb-4 leading-tight">
-            הצעד הראשון ליופי טבעי
+            {t('הצעד הראשון ליופי טבעי')}
             <br />
-            <span className="text-gradient">מתחיל באבחון</span>
+            <span className="text-gradient">{t('מתחיל באבחון')}</span>
           </h2>
         </motion.div>
 
@@ -73,12 +75,12 @@ export default function Contact() {
           className="bg-white p-8 md:p-10 rounded-3xl shadow-modern-lg border border-gray-100 relative overflow-hidden"
         >
           {/* Decorative gradient */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-deep-red/5 to-transparent rounded-full blur-3xl" />
+          <div className="absolute top-0 start-0 w-64 h-64 bg-gradient-to-br from-deep-red/5 to-transparent rounded-full blur-3xl" />
           <div className="relative z-10">
           <div className="space-y-6">
             <div>
-              <label htmlFor="name" className="block text-charcoal font-semibold mb-3 text-right text-lg">
-                שם מלא
+              <label htmlFor="name" className="block text-charcoal font-semibold mb-3 text-start text-lg">
+                {t('שם מלא')}
               </label>
               <input
                 type="text"
@@ -87,14 +89,14 @@ export default function Contact() {
                 value={formData.name}
                 onChange={handleChange}
                 required
-                className="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-deep-red/20 focus:border-deep-red transition-all text-right text-lg bg-gray-50/50 hover:bg-white"
-                placeholder="הזן את שמך המלא"
+                className="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-deep-red/20 focus:border-deep-red transition-all text-start text-lg bg-gray-50/50 hover:bg-white"
+                placeholder={t('הזן את שמך המלא')}
               />
             </div>
 
             <div>
-              <label htmlFor="phone" className="block text-charcoal font-semibold mb-3 text-right text-lg">
-                טלפון
+              <label htmlFor="phone" className="block text-charcoal font-semibold mb-3 text-start text-lg">
+                {t('טלפון')}
               </label>
               <input
                 type="tel"
@@ -103,14 +105,14 @@ export default function Contact() {
                 value={formData.phone}
                 onChange={handleChange}
                 required
-                className="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-deep-red/20 focus:border-deep-red transition-all text-right text-lg bg-gray-50/50 hover:bg-white"
-                placeholder="הזן מספר טלפון"
+                className="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-deep-red/20 focus:border-deep-red transition-all text-start text-lg bg-gray-50/50 hover:bg-white"
+                placeholder={t('הזן מספר טלפון')}
               />
             </div>
 
             <div>
-              <label htmlFor="interest" className="block text-charcoal font-semibold mb-3 text-right text-lg">
-                תחום עניין
+              <label htmlFor="interest" className="block text-charcoal font-semibold mb-3 text-start text-lg">
+                {t('תחום עניין')}
               </label>
               <select
                 id="interest"
@@ -118,13 +120,13 @@ export default function Contact() {
                 value={formData.interest}
                 onChange={handleChange}
                 required
-                className="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-deep-red/20 focus:border-deep-red transition-all text-right text-lg bg-gray-50/50 hover:bg-white"
+                className="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-deep-red/20 focus:border-deep-red transition-all text-start text-lg bg-gray-50/50 hover:bg-white"
               >
-                <option value="">בחר תחום עניין</option>
-                <option value="brows">שיקום ועיצוב גבות</option>
-                <option value="lashes">השתלת ריסים</option>
-                <option value="iprf">iPRF - הזהב הביולוגי</option>
-                <option value="consultation">ייעוץ כללי</option>
+                <option value="">{t('בחר תחום עניין')}</option>
+                <option value="brows">{t('שיקום ועיצוב גבות')}</option>
+                <option value="lashes">{t('השתלת ריסים')}</option>
+                <option value="iprf">{t('iPRF - הזהב הביולוגי')}</option>
+                <option value="consultation">{t('ייעוץ כללי')}</option>
               </select>
             </div>
 
@@ -137,11 +139,7 @@ export default function Contact() {
                 className="mt-1 w-5 h-5 accent-deep-red cursor-pointer shrink-0"
               />
               <span className="text-sm text-charcoal/70 leading-relaxed">
-                אני מאשר/ת את{' '}
-                <Link href="/privacy" target="_blank" className="text-deep-red hover:underline font-medium">
-                  מדיניות הפרטיות
-                </Link>{' '}
-                ומסכים/ה לשימוש בפרטים שמסרתי לצורך יצירת קשר.
+                {t.rich('אני מאשר/ת את <0>מדיניות הפרטיות</0> ומסכים/ה לשימוש בפרטים שמסרתי לצורך יצירת קשר.', [(c) => <Link href={t.href('/privacy')} target="_blank" className="text-deep-red hover:underline font-medium">{c}</Link>])}
               </span>
             </label>
 
@@ -151,7 +149,7 @@ export default function Contact() {
               whileTap={{ scale: 0.98 }}
               className="w-full bg-deep-red text-white px-8 py-5 rounded-full text-lg font-semibold hover:bg-deep-red-dark transition-all flex items-center justify-center gap-3 shadow-modern-lg shadow-red-glow mt-4"
             >
-              אני רוצה לשמוע פרטים
+              {t('אני רוצה לשמוע פרטים')}
               <Send className="w-5 h-5" />
             </motion.button>
           </div>

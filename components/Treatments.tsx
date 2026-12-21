@@ -2,8 +2,9 @@
 
 import { motion } from 'framer-motion'
 import ServiceCard from './ServiceCard'
+import { useT } from '@/lib/i18n'
 
-const services = [
+const services_HE = [
   
   {
     image: '/assets/gabot.JPG',
@@ -32,6 +33,8 @@ const services = [
 ]
 
 export default function Treatments() {
+  const t = useT()
+  const services = t.data(services_HE)
   return (
     <section id="treatments" className="py-20 md:py-28 bg-paper">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -43,7 +46,7 @@ export default function Treatments() {
           className="text-center mb-12 md:mb-16"
         >
           <h2 className="text-4xl md:text-6xl font-extrabold text-charcoal mb-6 leading-tight">
-            הטיפולים שלנו שמחזירים את המראה הטבעי
+            {t('הטיפולים שלנו שמחזירים את המראה הטבעי')}
           </h2>
         </motion.div>
 

@@ -3,8 +3,9 @@
 import Section from './Section'
 import { Eye, Sparkles, Droplet, ArrowLeft } from 'lucide-react'
 import { motion } from 'framer-motion'
+import { useT } from '@/lib/i18n'
 
-const services = [
+const services_HE = [
   {
     icon: Eye,
     title: 'המסגרת של הפנים',
@@ -26,12 +27,14 @@ const services = [
 ]
 
 export default function Expertise() {
+  const t = useT()
+  const services = t.data(services_HE)
   return (
     <Section id="expertise" className="py-16 md:py-20 bg-gradient-to-b from-gray-50/50 to-white relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute inset-0">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-deep-red/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-deep-red/5 rounded-full blur-3xl" />
+        <div className="absolute top-0 start-0 w-96 h-96 bg-deep-red/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 end-0 w-96 h-96 bg-deep-red/5 rounded-full blur-3xl" />
       </div>
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -43,13 +46,10 @@ export default function Expertise() {
           className="text-center mb-10"
         >
           <div className="inline-block px-4 py-2 bg-deep-red/10 border border-deep-red/20 rounded-full mb-6">
-            <span className="text-sm font-semibold text-deep-red uppercase tracking-wider">טיפולים מובילים</span>
+            <span className="text-sm font-semibold text-deep-red uppercase tracking-wider">{t('טיפולים מובילים')}</span>
           </div>
           <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-charcoal mb-6 leading-tight">
-            תחומי{' '}
-            <span className="text-gradient">המומחיות</span>
-            <br />
-            שלנו
+            {t.rich('תחומי <0>המומחיות</0><1/>שלנו', [(c) => <span className="text-gradient">{c}</span>, () => <br />])}
           </h2>
         </motion.div>
 
@@ -82,8 +82,8 @@ export default function Expertise() {
                     whileHover={{ x: -5 }}
                     className="inline-flex items-center gap-2 text-deep-red font-semibold text-sm group-hover:gap-3 transition-all"
                   >
-                    קביעת תור
-                    <ArrowLeft className="w-4 h-4" />
+                    {t('קביעת תור')}
+                    <ArrowLeft className="w-4 h-4 ltr:rotate-180" />
                   </motion.a>
                 </div>
               </motion.div>

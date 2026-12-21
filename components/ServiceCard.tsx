@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { ArrowLeft } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useT } from '@/lib/i18n'
 
 interface ServiceCardProps {
   image: string
@@ -14,6 +15,7 @@ interface ServiceCardProps {
 }
 
 export default function ServiceCard({ image, title, description, link, index }: ServiceCardProps) {
+  const t = useT()
   return (
     <Link href={link} className="block">
       <motion.div
@@ -42,8 +44,8 @@ export default function ServiceCard({ image, title, description, link, index }: 
             {description}
           </p>
           <span className="inline-flex items-center gap-2 text-deep-red font-semibold text-sm group-hover:gap-3 transition-all">
-            למידע נוסף
-            <ArrowLeft className="w-4 h-4" />
+            {t('למידע נוסף')}
+            <ArrowLeft className="w-4 h-4 ltr:rotate-180" />
           </span>
         </div>
       </motion.div>

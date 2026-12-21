@@ -2,19 +2,20 @@
 
 import { useCallback, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
+import { useT } from '@/lib/i18n'
 
 const VIDEO_SRC = '/files/hero/HERO_VIDEO_DESKTOP.mp4'
 const POSTER_SRC = '/files/hero/hero-poster.jpg'
 const END_TRIM_SECONDS = 3
 
-const VIDEO_DESCRIPTION =
+const VIDEO_DESCRIPTION_HE =
   'סרטון תדמית קליני של מרפאת HANA BI: סביבת העבודה המיקרו-כירורגית, אבחון קרקפת ועור מבוסס AI, לקיחת הזקיקים בדיוק מיקרוסקופי ללא פגיעה באזור התורם, שימור הזקיקים בכלי ייעודי במערכת הקירור מחוץ לקרקפת, והשתלה בטכניקה היברידית (FUE + DHI) לתוצאה שנראית טבעית.'
 
-const videoLd = {
+const videoLd_HE = {
   '@context': 'https://schema.org',
   '@type': 'VideoObject',
   name: 'HANA BI: אסתטיקה ביולוגית מתקדמת',
-  description: VIDEO_DESCRIPTION,
+  description: VIDEO_DESCRIPTION_HE,
   thumbnailUrl: `https://hanabi.co.il${POSTER_SRC}`,
   contentUrl: `https://hanabi.co.il${VIDEO_SRC}`,
   uploadDate: '2026-05-20',
@@ -24,6 +25,9 @@ const videoLd = {
 }
 
 export default function Hero() {
+  const t = useT()
+  const videoLd = t.data(videoLd_HE)
+  const VIDEO_DESCRIPTION = t.data(VIDEO_DESCRIPTION_HE)
   const videoRef = useRef<HTMLVideoElement>(null)
 
   // Loop before the last seconds of the clip, which end on a blank frame
@@ -56,7 +60,7 @@ export default function Hero() {
         preload="auto"
         onTimeUpdate={handleTimeUpdate}
         aria-label={VIDEO_DESCRIPTION}
-        title="סרטון תדמית קליני של מרפאת HANA BI"
+        title={t('סרטון תדמית קליני של מרפאת HANA BI')}
       />
 
       <motion.div
@@ -67,13 +71,12 @@ export default function Hero() {
       >
         <div className="text-center space-y-6">
           <h1 className="text-5xl md:text-6xl lg:text-8xl font-bold mb-4 leading-[1.1] tracking-tight">
-            <span className="text-white">דיוק יפני חדשנות קוריאנית </span>
+            <span className="text-white">{t('דיוק יפני חדשנות קוריאנית')} </span>
             <span className="text-deep-red">HANA BI</span>
           </h1>
 
           <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-4xl mx-auto leading-relaxed font-normal">
-            מרכז מומחים לאסתטיקה ביולוגית מתקדמת, הפועל לפי הפרוטוקולים הקליניים של יפן ודרום קוריאה. השתלות שיער, גבות,
-            ריסים וזקן בטכניקה היברידית (FUE + DHI), לתוצאה שנראית טבעית.
+            {t('מרכז מומחים לאסתטיקה ביולוגית מתקדמת, הפועל לפי הפרוטוקולים הקליניים של יפן ודרום קוריאה. השתלות שיער, גבות, ריסים וזקן בטכניקה היברידית (FUE + DHI), לתוצאה שנראית טבעית.')}
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-2">
@@ -81,7 +84,7 @@ export default function Hero() {
               href="#appointment"
               className="inline-flex items-center gap-2 px-10 py-5 bg-deep-red text-white rounded-full text-lg font-semibold hover:opacity-90 transition-all duration-300 hover:scale-105"
             >
-              לתיאום אבחון טכנולוגי
+              {t('לתיאום אבחון טכנולוגי')}
             </a>
           </div>
         </div>

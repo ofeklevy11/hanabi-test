@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { articles, SITE_URL } from '@/lib/articles'
+import { OTHER_LOCALES, localizeHref } from '@/lib/i18n/config'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = [
@@ -24,5 +25,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'monthly',
     priority: 0.7,
   }))
-  return [...pages, ...posts]
+  const hebrew = [...pages, ...posts]
+  // The same pages in every other language, after the Hebrew ones.
+  const translated: MetadataRoute.Sitemap = OTHER_LOCALES.flatMap((locale) =>
+    hebrew.map((entry) => ({ ...entry, url: SITE_URL + localizeHref(entry.url.slice(SITE_URL.length) || '/', locale) })),
+  )
+  return [...hebrew, ...translated]
 }

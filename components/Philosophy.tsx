@@ -3,12 +3,14 @@
 import Section from './Section'
 import { Heart, Sparkles, Eye } from 'lucide-react'
 import { motion } from 'framer-motion'
+import { useT } from '@/lib/i18n'
 
 export default function Philosophy() {
+  const t = useT()
   const principles = [
-    { icon: Heart, text: 'יופי הוא בריאות' },
-    { icon: Sparkles, text: 'תוצאות טבעיות לחלוטין' },
-    { icon: Eye, text: 'תהליך שמחזיר אותך לשיא שלך' },
+    { icon: Heart, text: t('יופי הוא בריאות') },
+    { icon: Sparkles, text: t('תוצאות טבעיות לחלוטין') },
+    { icon: Eye, text: t('תהליך שמחזיר אותך לשיא שלך') },
   ]
 
   return (
@@ -22,8 +24,7 @@ export default function Philosophy() {
           className="text-center mb-10"
         >
           <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-charcoal mb-6 leading-tight">
-            יופי הוא{' '}
-            <span className="text-gradient">בריאות</span>
+            {t.rich('יופי הוא <0>בריאות</0>', [(c) => <span className="text-gradient">{c}</span>])}
           </h2>
         </motion.div>
 
@@ -37,10 +38,10 @@ export default function Philosophy() {
             className="space-y-6"
           >
             <p className="text-xl md:text-2xl text-charcoal-light leading-relaxed font-normal">
-              אנו מאמינים שהפנים שלך הן <span className="font-semibold text-charcoal">יצירת מופת</span> שצריך לשמר ולרפא – לא לשנות.
+              {t.rich('אנו מאמינים שהפנים שלך הן <0>יצירת מופת</0> שצריך לשמר ולרפא – לא לשנות.', [(c) => <span className="font-semibold text-charcoal">{c}</span>])}
             </p>
             <p className="text-lg md:text-xl text-charcoal/70 leading-relaxed">
-              החזון שלנו הוא להעניק לך תוצאות שנראות טבעיות לחלוטין, ללא חומרים זרים. אצלנו, אין &apos;לפני ואחרי&apos; שמשנה את מי שאת, אלא תהליך שמחזיר אותך לשיא שלך.
+              {t('החזון שלנו הוא להעניק לך תוצאות שנראות טבעיות לחלוטין, ללא חומרים זרים. אצלנו, אין \'לפני ואחרי\' שמשנה את מי שאת, אלא תהליך שמחזיר אותך לשיא שלך.')}
             </p>
           </motion.div>
 
@@ -58,8 +59,8 @@ export default function Philosophy() {
               <div className="text-charcoal/20 text-5xl font-normal">Image</div>
             </div>
             {/* Decorative elements */}
-            <div className="absolute top-4 right-4 w-24 h-24 bg-deep-red/10 rounded-full blur-2xl" />
-            <div className="absolute bottom-4 left-4 w-32 h-32 bg-deep-red/5 rounded-full blur-3xl" />
+            <div className="absolute top-4 start-4 w-24 h-24 bg-deep-red/10 rounded-full blur-2xl" />
+            <div className="absolute bottom-4 end-4 w-32 h-32 bg-deep-red/5 rounded-full blur-3xl" />
           </motion.div>
         </div>
 

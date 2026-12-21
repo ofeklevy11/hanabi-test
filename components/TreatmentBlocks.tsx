@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { CheckCircle2, Play, Sparkles } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { useT } from '@/lib/i18n'
 
 // Shared building blocks for the treatment pages, so they all speak one design language
 
@@ -103,10 +104,11 @@ export type TimelineStep = {
 
 // Phone: a swipeable row of equal-height cards. Desktop: a vertical list along a side line
 export function RecoveryTimeline({ steps, tone = 'white' }: { steps: TimelineStep[]; tone?: 'white' | 'paper' }) {
+  const t = useT()
   return (
     <>
       <ol className="no-scrollbar relative max-w-5xl -mx-6 md:mx-auto px-6 md:px-0 pb-2 md:pb-0 flex md:block gap-4 md:space-y-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none">
-        <div className="hidden md:block absolute top-8 bottom-8 right-6 w-px bg-gradient-to-b from-deep-red/50 via-deep-red/25 to-deep-red/5" aria-hidden />
+        <div className="hidden md:block absolute top-8 bottom-8 start-6 w-px bg-gradient-to-b from-deep-red/50 via-deep-red/25 to-deep-red/5" aria-hidden />
 
         {steps.map(({ kind, step, title, when, text, images = [] }, i) => {
           const marker = (className: string) => (
@@ -122,8 +124,8 @@ export function RecoveryTimeline({ steps, tone = 'white' }: { steps: TimelineSte
             </div>
           )
           return (
-            <li key={title} className="relative shrink-0 w-[84vw] max-w-[360px] md:w-auto md:max-w-none snap-center flex md:block md:pr-24">
-              {marker('hidden md:flex absolute top-8 right-0 z-10 w-12 h-12')}
+            <li key={title} className="relative shrink-0 w-[84vw] max-w-[360px] md:w-auto md:max-w-none snap-center flex md:block md:ps-24">
+              {marker('hidden md:flex absolute top-8 start-0 z-10 w-12 h-12')}
 
               <div className={`w-full rounded-3xl ring-1 ring-charcoal/10 p-6 md:p-10 shadow-[0_30px_70px_-50px_rgba(0,0,0,0.4)] ${tone === 'paper' ? 'bg-paper' : 'bg-white'}`}>
                 <div className={`h-full flex flex-col md:grid gap-6 md:gap-12 md:items-center ${images.length > 0 ? 'md:grid-cols-[1fr_auto]' : ''}`}>
@@ -154,13 +156,13 @@ export function RecoveryTimeline({ steps, tone = 'white' }: { steps: TimelineSte
           )
         })}
       </ol>
-      <p className="md:hidden text-center text-sm text-charcoal/50 mt-5">החליקו הצידה כדי לראות את כל השלבים</p>
+      <p className="md:hidden text-center text-sm text-charcoal/50 mt-5">{t('החליקו הצידה כדי לראות את כל השלבים')}</p>
     </>
   )
 }
 
 export const fieldClassName =
-  'w-full px-5 py-4 rounded-xl bg-soft-grey border border-charcoal/10 focus:outline-none focus:border-deep-red focus:ring-2 focus:ring-deep-red/15 transition-all text-right text-lg'
+  'w-full px-5 py-4 rounded-xl bg-soft-grey border border-charcoal/10 focus:outline-none focus:border-deep-red focus:ring-2 focus:ring-deep-red/15 transition-all text-start text-lg'
 
 // Downloads nothing until the video is close to the screen, then plays muted while
 // at least half of it is visible and pauses when scrolled away
@@ -243,6 +245,7 @@ export function LoopVideo({ src, label, className }: { src: string; label: strin
 // A row of portrait YouTube videos across the full width. Each shows its cover until tapped,
 // so the page does not load seven players at once. Desktop: all in one row. Phone: swipe sideways.
 export function VideoWall({ ids, label }: { ids: string[]; label: string }) {
+  const t = useT()
   const [playing, setPlaying] = useState<string | null>(null)
 
   return (
@@ -261,7 +264,7 @@ export function VideoWall({ ids, label }: { ids: string[]; label: string }) {
               title={`${label} ${i + 1}`}
             />
           ) : (
-            <button type="button" onClick={() => setPlaying(id)} className="group absolute inset-0 w-full h-full" aria-label={`הפעלת ${label} ${i + 1}`}>
+            <button type="button" onClick={() => setPlaying(id)} className="group absolute inset-0 w-full h-full" aria-label={t('הפעלת {0} {1}', label, i + 1)}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={`https://i.ytimg.com/vi/${id}/oar2.jpg`}

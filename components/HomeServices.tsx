@@ -1,4 +1,5 @@
-const services = [
+import { useT } from '@/lib/i18n'
+const services_HE = [
   {
     title: 'השתלת זקן',
     text: 'השתלת זקן מבוצעת בהתאמה אנטומית לקו הלסת, לגובה השיער ולכיוון הצמיחה הטבעי של הזקן. התכנון נעשה לפני ההליך, כך שהתוצאה נראית מאוזנת לכל זווית.',
@@ -9,7 +10,7 @@ const services = [
   },
 ]
 
-const faqs = [
+const faqs_HE = [
   {
     q: 'מה ההבדל בין השתלת שיער בטכניקה היברידית לבין שיטות מסורתיות?',
     a: 'ב-HANA BI ההשתלות מבוצעות בטכניקה היברידית המשלבת FUE ו-DHI. לקיחת הזקיקים נעשית בטכנולוגיית Micro-Extraction תחת מיקרוסקופ, וההחדרה נעשית בכלי החדרה דקים בשיטת DHI. השילוב מאפשר לבחור את הכלי המתאים לכל אזור, והתוכנית נקבעת לפי אזור התורם והמטרה של כל מטופל. הזקיקים המושתלים נלקחים מאזור התורם, שבו השיער נוטה להיות עמיד יותר לנשירה התורשתית, אך הם אינם עוצרים נשירה של השיער הטבעי שסביבם.',
@@ -33,6 +34,9 @@ const faqs = [
 ]
 
 export default function HomeServices() {
+  const t = useT()
+  const faqs = t.data(faqs_HE)
+  const services = t.data(services_HE)
   const faqLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -52,7 +56,7 @@ export default function HomeServices() {
 
       <section className="bg-white py-20 md:py-28">
         <div className="max-w-6xl mx-auto px-6 lg:px-8">
-          <h2 className="text-center text-3xl md:text-5xl font-extrabold text-charcoal">טיפולים נוספים</h2>
+          <h2 className="text-center text-3xl md:text-5xl font-extrabold text-charcoal">{t('טיפולים נוספים')}</h2>
           <div className="w-16 h-1 bg-deep-red rounded-full mx-auto mt-7" aria-hidden />
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {services.map((s) => (
@@ -67,7 +71,7 @@ export default function HomeServices() {
 
       <section className="bg-paper py-20 md:py-28">
         <div className="max-w-4xl mx-auto px-6 lg:px-8">
-          <h2 className="text-center text-3xl md:text-5xl font-extrabold text-charcoal">שאלות נפוצות</h2>
+          <h2 className="text-center text-3xl md:text-5xl font-extrabold text-charcoal">{t('שאלות נפוצות')}</h2>
           <div className="w-16 h-1 bg-deep-red rounded-full mx-auto mt-7" aria-hidden />
           <div className="mt-12 space-y-4">
             {faqs.map((f) => (

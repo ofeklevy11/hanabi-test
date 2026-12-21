@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import Image from 'next/image'
+import { useT } from '@/lib/i18n'
 
 function Reveal({ children, delay = 0, className }: { children: React.ReactNode; delay?: number; className?: string }) {
   return (
@@ -48,6 +49,7 @@ function Feature({
 }
 
 export default function WhyAsia() {
+  const t = useT()
   return (
     <section className="relative bg-white pt-20 md:pt-28 pb-8 md:pb-12 overflow-hidden">
       <div className="bio-grid absolute inset-x-0 top-0 h-[34rem]" aria-hidden />
@@ -55,32 +57,32 @@ export default function WhyAsia() {
       <div className="relative max-w-6xl mx-auto px-6 lg:px-8">
         <Reveal className="text-center max-w-4xl mx-auto">
           <h2 className="text-4xl md:text-6xl font-extrabold text-charcoal leading-tight">
-            למה המזרח הרחוק מוביל את עולם האסתטיקה?
+            {t('למה המזרח הרחוק מוביל את עולם האסתטיקה?')}
           </h2>
           <div className="w-16 h-1 bg-deep-red rounded-full mx-auto mt-8 mb-8" aria-hidden />
           <p className="text-xl md:text-2xl font-light text-charcoal/70 leading-relaxed">
-            בעולם האסתטיקה הרפואית, קוריאה ויפן נמצאות עשור אחד לפני כולם
+            {t('בעולם האסתטיקה הרפואית, קוריאה ויפן נמצאות עשור אחד לפני כולם')}
           </p>
           <p className="text-xl md:text-2xl font-semibold text-deep-red leading-relaxed mt-2">
-            HANA BI הביאה את העתיד הזה לכאן
+            {t('HANA BI הביאה את העתיד הזה לכאן')}
           </p>
         </Reveal>
 
         <Reveal className="text-center max-w-3xl mx-auto mt-16 md:mt-24 mb-10 md:mb-14">
-          <h3 className="text-3xl md:text-5xl font-bold text-charcoal mb-6">ההבדל הטכנולוגי</h3>
+          <h3 className="text-3xl md:text-5xl font-bold text-charcoal mb-6">{t('ההבדל הטכנולוגי')}</h3>
           <p className="text-lg md:text-xl text-charcoal/70 leading-relaxed">
-            הטכנולוגיה שלנו מאפשרת רמת דיוק מיקרוסקופית, הרחק מעבר למה שהעין האנושית מסוגלת לראות. העבודה בהגדלה מאפשרת למיין ולהשתיל כל זקיק בזהירות, כחלק מתוכנית שנבנית לכל מטופל.
+            {t('הטכנולוגיה שלנו מאפשרת רמת דיוק מיקרוסקופית, הרחק מעבר למה שהעין האנושית מסוגלת לראות. העבודה בהגדלה מאפשרת למיין ולהשתיל כל זקיק בזהירות, כחלק מתוכנית שנבנית לכל מטופל.')}
           </p>
         </Reveal>
 
         <Feature
           number="01"
-          title="מערכות קירור לשמירה על הזקיק"
+          title={t('מערכות קירור לשמירה על הזקיק')}
           media={
             <div className={`${mediaFrameClassName} aspect-video pointer-events-none bg-black`}>
               <iframe
                 src="https://www.youtube.com/embed/rSt3daiPIgU?autoplay=1&mute=1&loop=1&playlist=rSt3daiPIgU&controls=0&showinfo=0&rel=0&modestbranding=1&disablekb=1"
-                title="מערכות קירור לשמירה על הזקיק"
+                title={t('מערכות קירור לשמירה על הזקיק')}
                 allow="autoplay; encrypted-media"
                 className="absolute inset-0 w-full h-full"
                 tabIndex={-1}
@@ -88,21 +90,21 @@ export default function WhyAsia() {
             </div>
           }
         >
-          <p>חלק חשוב מהשתלת שיער קורה מחוץ לקרקפת: הזמן שבו הזקיקים ממתינים להשתלה.</p>
+          <p>{t('חלק חשוב מהשתלת שיער קורה מחוץ לקרקפת: הזמן שבו הזקיקים ממתינים להשתלה.')}</p>
           <p>
-            במרפאת Hana Bi, אנו פועלים לפי פרוטוקולים קליניים בהשראת מרכזים ביפן ובדרום קוריאה. אחד המפתחות הקריטיים להצלחת ההשתלה הוא שמירה על &quot;חיות הזקיק&quot; (Graft Viability) מרגע הוצאתו ועד להשתלתו מחדש.
+            {t('במרפאת Hana Bi, אנו פועלים לפי פרוטוקולים קליניים בהשראת מרכזים ביפן ובדרום קוריאה. אחד המפתחות הקריטיים להצלחת ההשתלה הוא שמירה על "חיות הזקיק" (Graft Viability) מרגע הוצאתו ועד להשתלתו מחדש.')}
           </p>
         </Feature>
 
         <Feature
           number="02"
-          title="Nano-Tools (יפן)"
+          title={t('Nano-Tools (יפן)')}
           flipped
           media={
             <div className={`${mediaFrameClassName} aspect-[4/3]`}>
               <Image
                 src="/assets/IMG_0457.webp"
-                alt="Nano-Tools (יפן) - Advanced Medical Tools"
+                alt={t('Nano-Tools (יפן) - Advanced Medical Tools')}
                 fill
                 className="object-cover"
                 quality={95}
@@ -111,17 +113,17 @@ export default function WhyAsia() {
             </div>
           }
         >
-          <p>שימוש בכלי החדרה דקים, שנבחרים לפי אזור הטיפול ועובי השערה. כלים דקים מאפשרים לעבוד בפתחים קטנים, וההחלמה וקצב ההתאוששות משתנים בין מטופלים.</p>
+          <p>{t('שימוש בכלי החדרה דקים, שנבחרים לפי אזור הטיפול ועובי השערה. כלים דקים מאפשרים לעבוד בפתחים קטנים, וההחלמה וקצב ההתאוששות משתנים בין מטופלים.')}</p>
         </Feature>
 
         <Feature
           number="03"
-          title="אנחנו לא משחקים בניחושים"
+          title={t('אנחנו לא משחקים בניחושים')}
           media={
             <div className={`${mediaFrameClassName} aspect-[4/3]`}>
               <Image
                 src="/assets/hana-bi.jpeg"
-                alt="מערכת סריקה AI מתקדמת"
+                alt={t('מערכת סריקה AI מתקדמת')}
                 fill
                 className="object-cover"
                 quality={95}
@@ -130,7 +132,7 @@ export default function WhyAsia() {
             </div>
           }
         >
-          <p>כל טיפול מתחיל באבחון שכולל סריקה ומדידה דיגיטלית של הקרקפת, ככלי עזר לתכנון ולמעקב. ההחלטה הקלינית מתקבלת על ידי הרופא.</p>
+          <p>{t('כל טיפול מתחיל באבחון שכולל סריקה ומדידה דיגיטלית של הקרקפת, ככלי עזר לתכנון ולמעקב. ההחלטה הקלינית מתקבלת על ידי הרופא.')}</p>
         </Feature>
       </div>
     </section>

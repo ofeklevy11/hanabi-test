@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
+import { useT } from '@/lib/i18n'
 
 interface AccessibilityState {
   fontSize: number
@@ -25,6 +26,7 @@ const defaultState: AccessibilityState = {
 }
 
 export default function AccessibilityWidget() {
+  const t = useT()
   const [isOpen, setIsOpen] = useState(false)
   const [state, setState] = useState<AccessibilityState>(defaultState)
 
@@ -93,8 +95,8 @@ export default function AccessibilityWidget() {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="fixed top-24 left-4 z-[9999] w-12 h-12 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-110"
-        aria-label="תפריט נגישות"
-        title="נגישות"
+        aria-label={t('תפריט נגישות')}
+        title={t('נגישות')}
       >
         <svg
           width="24"
@@ -146,12 +148,12 @@ export default function AccessibilityWidget() {
               <path d="M9 21l3-7 3 7" />
               <path d="M6 10l6 2 6-2" />
             </svg>
-            <h2 className="text-lg font-bold">הגדרות נגישות</h2>
+            <h2 className="text-lg font-bold">{t('הגדרות נגישות')}</h2>
           </div>
           <button
             onClick={() => setIsOpen(false)}
             className="w-8 h-8 rounded-full hover:bg-blue-500 flex items-center justify-center transition-colors"
-            aria-label="סגור תפריט נגישות"
+            aria-label={t('סגור תפריט נגישות')}
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M18 6L6 18M6 6l12 12" />
@@ -163,24 +165,24 @@ export default function AccessibilityWidget() {
         <div className="p-4 space-y-3">
           {/* Font Size */}
           <div className="bg-gray-50 rounded-xl p-4">
-            <div className="text-sm font-semibold text-gray-700 mb-3">גודל טקסט</div>
+            <div className="text-sm font-semibold text-gray-700 mb-3">{t('גודל טקסט')}</div>
             <div className="flex items-center justify-center gap-3">
               <button
                 onClick={() => update('fontSize', Math.max(-3, state.fontSize - 1))}
                 className="w-10 h-10 rounded-lg bg-white border-2 border-gray-200 hover:border-blue-400 flex items-center justify-center text-lg font-bold text-gray-600 transition-colors"
-                aria-label="הקטן טקסט"
+                aria-label={t('הקטן טקסט')}
               >
-                א-
+                {t('א-')}
               </button>
               <span className="text-sm font-medium text-gray-500 min-w-[60px] text-center">
-                {state.fontSize === 0 ? 'רגיל' : `${state.fontSize > 0 ? '+' : ''}${state.fontSize * 10}%`}
+                {state.fontSize === 0 ? t('רגיל') : `${state.fontSize > 0 ? '+' : ''}${state.fontSize * 10}%`}
               </span>
               <button
                 onClick={() => update('fontSize', Math.min(5, state.fontSize + 1))}
                 className="w-10 h-10 rounded-lg bg-white border-2 border-gray-200 hover:border-blue-400 flex items-center justify-center text-lg font-bold text-gray-600 transition-colors"
-                aria-label="הגדל טקסט"
+                aria-label={t('הגדל טקסט')}
               >
-                א+
+                {t('א+')}
               </button>
             </div>
           </div>
@@ -196,7 +198,7 @@ export default function AccessibilityWidget() {
                   <path d="M12 2a10 10 0 0 1 0 20V2z" fill="currentColor" />
                 </svg>
               }
-              label="ניגודיות גבוהה"
+              label={t('ניגודיות גבוהה')}
             />
 
             <ToggleButton
@@ -209,7 +211,7 @@ export default function AccessibilityWidget() {
                   <rect x="3" y="3" width="9" height="18" rx="1" fill="currentColor" opacity="0.3" />
                 </svg>
               }
-              label="גווני אפור"
+              label={t('גווני אפור')}
             />
 
             <ToggleButton
@@ -221,7 +223,7 @@ export default function AccessibilityWidget() {
                   <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
                 </svg>
               }
-              label="הדגשת קישורים"
+              label={t('הדגשת קישורים')}
             />
 
             <ToggleButton
@@ -233,7 +235,7 @@ export default function AccessibilityWidget() {
                   <path d="M4 4l7.07 17 2.51-7.39L21 11.07z" />
                 </svg>
               }
-              label="סמן גדול"
+              label={t('סמן גדול')}
             />
 
             <ToggleButton
@@ -247,7 +249,7 @@ export default function AccessibilityWidget() {
                   <rect x="14" y="4" width="4" height="16" rx="1" />
                 </svg>
               }
-              label="עצירת אנימציות"
+              label={t('עצירת אנימציות')}
             />
 
             <ToggleButton
@@ -260,7 +262,7 @@ export default function AccessibilityWidget() {
                   <path d="M12 4v16" />
                 </svg>
               }
-              label="פונט קריא"
+              label={t('פונט קריא')}
             />
 
             <ToggleButton
@@ -275,7 +277,7 @@ export default function AccessibilityWidget() {
                   <path d="M17 6v12" />
                 </svg>
               }
-              label="ריווח טקסט"
+              label={t('ריווח טקסט')}
             />
           </div>
 
@@ -289,16 +291,16 @@ export default function AccessibilityWidget() {
                 <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
                 <path d="M3 3v5h5" />
               </svg>
-              איפוס הגדרות
+              {t('איפוס הגדרות')}
             </button>
           )}
 
           {/* Accessibility Statement Link */}
           <a
-            href="/accessibility"
+            href={t.href('/accessibility')}
             className="block text-center text-sm text-blue-600 hover:text-blue-700 underline py-2"
           >
-            הצהרת נגישות
+            {t('הצהרת נגישות')}
           </a>
         </div>
       </div>
