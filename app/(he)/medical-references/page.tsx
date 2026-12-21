@@ -46,7 +46,7 @@ export default function MedicalReferencesPage() {
       intro={t('המקורות שעליהם מבוסס המידע באתר: ספרות מקצועית ומידע של גופי בריאות רשמיים. נתוני המרפאה אינם חלק מהספרות ומסומנים בנפרד. המקורות הם מידע כללי, ואינם מחליפים ייעוץ רפואי אישי.')}
       jsonLd={[
         {
-          ...pageLd(url, t('מקורות רפואיים'), 'CollectionPage'),
+          ...pageLd(SITE_URL + t.href('/medical-references'), t('מקורות רפואיים'), 'CollectionPage', t.locale),
           hasPart: Object.values(SOURCES).map((s) => ({ '@type': 'CreativeWork', name: s.name, url: s.url })),
         },
       ]}

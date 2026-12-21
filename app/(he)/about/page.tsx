@@ -23,7 +23,7 @@ export default function AboutPage() {
       eyebrow={t('אודות')}
       title={t('על HANA BI')}
       intro={t('HANA BI היא מרפאה להשתלות שיער, גבות, זקן וריסים ולטיפולי iPRF, ברחוב פאול גרונינגר 4 בראשון לציון. העבודה מתמקדת בתכנון אישי של צפיפות ופיזור שנראים טבעיים, ובמעקב רפואי אחרי ההליך.')}
-      jsonLd={[pageLd(url, t('על HANA BI'), 'AboutPage')]}
+      jsonLd={[pageLd(SITE_URL + t.href('/about'), t('על HANA BI'), 'AboutPage', t.locale)]}
     >
       <InfoSection title={t('הטיפולים במרפאה')}>
         <InfoList

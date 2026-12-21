@@ -24,7 +24,7 @@ export default function EditorialPolicyPage() {
       eyebrow={t('מדיניות התוכן')}
       title={t('איך נכתב המידע באתר')}
       intro={t('מאמרי האתר נועדו להסביר את ההליכים, החלופות, הסיכונים והמגבלות, ולעזור לשאול את השאלות הנכונות לפני החלטה. הם אינם מחליפים ייעוץ רפואי אישי.')}
-      jsonLd={[pageLd(url, t('מדיניות התוכן של HANA BI'))]}
+      jsonLd={[pageLd(SITE_URL + t.href('/editorial-policy'), t('מדיניות התוכן של HANA BI'), 'WebPage', t.locale)]}
     >
       <InfoSection title={t('מי כותב')}>
         <p>{t('המאמרים נכתבים על ידי צוות HANA BI. שם הכותב, תאריך הפרסום ותאריך העדכון האחרון מופיעים בראש כל מאמר.')}</p>

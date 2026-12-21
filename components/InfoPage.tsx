@@ -65,13 +65,13 @@ export function InfoList({ items }: { items: ReactNode[] }) {
   )
 }
 
-export const pageLd = (url: string, name: string, type = 'WebPage') => ({
+export const pageLd = (url: string, name: string, type = 'WebPage', locale = 'he') => ({
   '@context': 'https://schema.org',
   '@type': type,
   '@id': url,
   url,
   name,
-  inLanguage: 'he-IL',
+  inLanguage: locale === 'he' ? 'he-IL' : locale,
   isPartOf: { '@id': 'https://hanabi.co.il/#website' },
   about: { '@id': 'https://hanabi.co.il/#clinic' },
 })

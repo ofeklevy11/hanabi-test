@@ -57,7 +57,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
   const a = t.data(heArticle)
   const dateFmt = new Intl.DateTimeFormat(DATE_LOCALE[t.locale], { day: 'numeric', month: 'long', year: 'numeric' })
 
-  const url = `${SITE_URL}/articles/${a.slug}`
+  const url = SITE_URL + t.href(`/articles/${a.slug}`)
   const related = t.data(getRelated(a.slug))
   const sources = articleSources(a)
   const order = sources.map((s) => s.id)
@@ -70,7 +70,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
       '@id': url,
       url,
       name: a.title,
-      inLanguage: 'he-IL',
+      inLanguage: t.locale === 'he' ? 'he-IL' : t.locale,
       isPartOf: { '@id': `${SITE_URL}/#website` },
       breadcrumb: { '@id': `${url}#breadcrumb` },
       ...(a.medicalReview
@@ -84,7 +84,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
       headline: a.title,
       description: a.description,
       image: `${SITE_URL}${a.image}`,
-      inLanguage: 'he-IL',
+      inLanguage: t.locale === 'he' ? 'he-IL' : t.locale,
       datePublished: a.publishedAt,
       dateModified: a.updatedAt,
       author: { '@id': `${SITE_URL}/#clinic` },
@@ -113,7 +113,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
       '@id': `${url}#breadcrumb`,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: t('דף הבית'), item: SITE_URL },
-        { '@type': 'ListItem', position: 2, name: t('מאמרים'), item: `${SITE_URL}/articles` },
+        { '@type': 'ListItem', position: 2, name: t('מאמרים'), item: SITE_URL + t.href('/articles') },
         { '@type': 'ListItem', position: 3, name: a.title, item: url },
       ],
     },
