@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<base href="/hb-scan-4a7v-files/">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#ffffff">
+<title>האבחון הדיגיטלי של HANA BI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* תוכנית עיצוב: מרפאה לבנה ושקטה, אדום הנבי לפעולה אחת בכל מסך, ורגע אחד כהה: מעבדת הסריקה.
+   מסך אחד לכל שלב, רוחב טלפון, יישור לימין. פס חדרים למעלה מראה את הדרך: קבלה, שאלון, צילום, אבחון, ייעוץ. */
+:root{--paper:#fff;--mist:#F6F6F4;--ink:#1A1A1A;--soft:#6B6461;--line:#E7E2DF;--red:#990000;--hot:#DC2626;--ok:#1E7B50;
+  --f:'Heebo',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--mist);color:var(--ink);font:400 16px/1.55 var(--f);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+h1,h2,p,ul,ol,dl{margin:0}
+h1,h2{letter-spacing:-.02em;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+h1:focus{outline:0}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%)}
+bdi{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* מעטפת */
+#app{position:relative;max-width:460px;min-height:100%;margin:0 auto;background:var(--paper);display:flex;flex-direction:column}
+@media (min-width:520px){#app{box-shadow:0 0 0 1px var(--line)}}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 16px;min-height:56px}
+.back{width:40px;height:40px;margin-inline-start:-8px;border:0;background:none;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:.03em;line-height:1.15}
+.brand img{width:32px;height:32px;border-radius:8px}
+.brand small{display:block;font-weight:400;font-size:12px;letter-spacing:0;color:var(--soft)}
+.demo{margin-inline-start:auto;border:1px dashed #A39C98;background:none;border-radius:999px;padding:5px 12px;font-size:13px;color:var(--soft);cursor:pointer}
+.rail{display:flex;gap:6px;padding:0 20px;list-style:none}
+.rail li{flex:1;padding-top:7px;border-top:3px solid var(--line);font-size:12px;text-align:center;color:#8C8581}
+.rail li.done{border-color:var(--ink);color:var(--ink)}
+.rail li.now{border-color:var(--red);color:var(--ink);font-weight:700}
+
+/* מסך */
+.scr{flex:1;display:flex;flex-direction:column;padding:26px 22px 0;animation:in .36s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:.25;transform:translateY(10px)}}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.scr>h1{font-size:28px;line-height:1.15;font-weight:800}
+.sub{color:var(--soft);margin-top:10px}
+.foot{margin-top:auto;padding:24px 0 22px;display:flex;flex-direction:column;gap:10px}
+.foot.stick{position:sticky;bottom:0;z-index:4;gap:8px;margin:28px -22px 0;padding:12px 22px 18px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.8) blur(16px);backdrop-filter:saturate(1.8) blur(16px);border-top:1px solid rgba(231,226,223,.8)}
+.foot.stick p{font-size:13px;color:var(--soft);text-align:center}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 24px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:17px;text-decoration:none;cursor:pointer;transition:transform .08s}
+.btn:active{transform:scale(.985)}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.link{align-self:center;border:0;background:none;padding:8px;color:var(--soft);font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.field{display:flex;flex-direction:column;gap:6px;margin-top:22px}
+.field label{font-size:14px;font-weight:500}
+.field input{width:100%;height:56px;padding:0 16px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font-size:18px}
+.field input:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 4px rgba(153,0,0,.1)}
+.err{min-height:22px;margin-top:8px;color:#B91C1C;font-size:14px}
+.sample{display:inline-block;align-self:flex-start;margin-top:10px;padding:2px 10px;border:1px dashed #A39C98;border-radius:999px;font-size:12px;color:var(--soft)}
+</style>
+</head>
+<body>
+<div id="app">
+
+<header class="bar" id="bar">
+  <button class="back" id="back" type="button" aria-label="חזרה לשלב הקודם" hidden>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <div class="brand"><img src="img/logo.jpg" alt="" width="32" height="32"><span>HANA BI<small>האבחון הדיגיטלי</small></span></div>
+  <button class="demo" id="demoBtn" type="button">הדגמה</button>
+</header>
+<ol class="rail" id="rail" hidden>
+  <li>קבלה</li><li>שאלון</li><li>צילום</li><li>אבחון</li><li>ייעוץ</li>
+</ol>
+
+<!-- פתיחה -->
+<style>
+.hero{position:relative;margin:-26px -22px 0;aspect-ratio:1/.78;overflow:hidden;background:var(--ink)}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(26,26,26,0) 55%,rgba(26,26,26,.55))}
+.beam{position:absolute;inset-inline:0;top:10%;z-index:2;height:2px;background:var(--hot);box-shadow:0 0 18px 4px rgba(220,38,38,.55);animation:beam 4.2s cubic-bezier(.45,0,.55,1) infinite alternate}
+@keyframes beam{to{top:90%}}
+.hero .tagline{position:absolute;z-index:3;inset-inline-start:22px;bottom:16px;color:#fff;font-size:15px;font-weight:500}
+.scr[data-s=welcome]>h1{margin-top:26px;font-size:34px;line-height:1.1}
+.facts{display:flex;margin-top:22px;border-block:1px solid var(--line)}
+.facts div{flex:1;padding:13px 0;text-align:center}
+.facts div+div{border-inline-start:1px solid var(--line)}
+.facts b{display:block;font-size:22px;font-weight:800;line-height:1.15}
+.facts span{font-size:13px;color:var(--soft)}
+.lock{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--soft)}
+.lock svg{flex:none;margin-top:3px}
+</style>
+<section class="scr" data-s="welcome">
+  <div class="hero"><img src="img/scan.jpg" alt="סורק הקרקפת של HANA BI מעל ראש מטופל, ומאחוריו מסך ניתוח זקיקים" width="900" height="900"><span class="beam" aria-hidden="true"></span><span class="tagline">דיוק יפני. חדשנות קוריאנית.</span></div>
+  <h1 tabindex="-1">האבחון הדיגיטלי של HANA BI</h1>
+  <p class="sub" id="wLead">שלוש דקות מהטלפון: כמה פרטים, ארבע תמונות, וה-AI שלנו ממפה את מצב השיער שלך. בסוף אפשר לקבוע פגישת ייעוץ במרפאה.</p>
+  <div class="facts" id="wFacts"><div><b>3</b><span>דקות</span></div><div><b>4</b><span>תמונות</span></div><div><b>מיידית</b><span>התוצאה</span></div></div>
+  <div class="foot">
+    <button class="btn" type="button" data-go="phone">מתחילים באבחון</button>
+    <p class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>הפרטים והתמונות נשמרים במרפאה בלבד ומשמשים רק לאבחון שלך.</p>
+  </div>
+</section>
+
+<!-- קבלה: טלפון וקוד -->
+<style>
+.agree{display:flex;gap:12px;align-items:flex-start;margin-top:18px;font-size:14px;color:var(--soft);cursor:pointer}
+.agree input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--red)}
+.agree a{color:var(--ink)}
+#code{height:68px;text-align:center;font-size:30px;font-weight:700;letter-spacing:.4em;padding-inline:.4em 0;font-variant-numeric:tabular-nums}
+.wa{position:absolute;top:10px;inset-inline:12px;z-index:20;display:flex;gap:12px;align-items:center;padding:12px 14px;border:0;border-radius:16px;background:#fff;box-shadow:0 14px 40px rgba(26,26,26,.24),0 0 0 1px var(--line);text-align:start;cursor:pointer;animation:drop .4s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes drop{from{transform:translateY(-130%)}}
+.wa i{flex:none;width:38px;height:38px;border-radius:50%;background:#1FA855;display:grid;place-items:center}
+.wa b{display:block;font-size:14px}
+.wa span{font-size:15px}
+.wa em{margin-inline-start:auto;font-style:normal;font-size:12px;color:var(--soft);border:1px dashed #A39C98;border-radius:999px;padding:1px 8px}
+</style>
+<section class="scr" data-s="phone" hidden>
+  <h1 tabindex="-1">מה מספר הנייד שלך?</h1>
+  <p class="sub">נשלח אליו קוד אימות בוואטסאפ, כדי שהאבחון יהיה שמור רק לך.</p>
+  <form id="fPhone" novalidate>
+    <div class="field"><label for="phone">מספר נייד</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="050-000-0000" maxlength="16"></div>
+    <label class="agree" for="consent"><input id="consent" type="checkbox"><span>קראתי את <a href="https://hanabi.co.il/privacy">מדיניות הפרטיות</a>, ואני מאשר/ת למרפאה לשמור את הפרטים והתמונות שלי לצורך האבחון ולחזור אליי.</span></label>
+    <p class="err" id="ePhone" role="alert"></p>
+  </form>
+  <div class="foot"><button class="btn" type="submit" form="fPhone" id="sendCode">שליחת קוד בוואטסאפ</button></div>
+</section>
+
+<section class="scr" data-s="code" hidden>
+  <h1 tabindex="-1">שלחנו לך קוד בוואטסאפ</h1>
+  <p class="sub">הקלידו את 6 הספרות שהגיעו אל <bdi dir="ltr" id="codeTo"></bdi>.</p>
+  <form id="fCode" novalidate>
+    <div class="field"><label for="code">קוד אימות</label><input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" dir="ltr" maxlength="6" pattern="[0-9]*"></div>
+    <p class="err" id="eCode" role="alert"></p>
+  </form>
+  <button class="link" type="button" id="resend" disabled></button>
+  <div class="foot"><button class="btn" type="submit" form="fCode" id="verify">אימות</button></div>
+</section>
+<button class="wa" id="wa" type="button" hidden>
+  <i aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.7-1.2A9 9 0 1012 3z"/></svg></i>
+  <span><b>HANA BI</b><span>קוד האימות שלך: <bdi dir="ltr" id="waCode"></bdi></span></span>
+  <em>הדגמה</em>
+</button>
+
+<!-- קבלה: פרטים -->
+<section class="scr" data-s="details" hidden>
+  <h1 tabindex="-1">כמה פרטים לתיק האבחון</h1>
+  <form id="fDetails" novalidate>
+    <div class="field"><label for="name">שם מלא</label><input id="name" type="text" autocomplete="name" maxlength="60"></div>
+    <div class="field"><label for="age">גיל</label><input id="age" type="text" inputmode="numeric" dir="ltr" maxlength="2" pattern="[0-9]*" style="text-align:right"></div>
+    <p class="err" id="eDetails" role="alert"></p>
+  </form>
+  <div class="foot"><button class="btn" type="submit" form="fDetails">ממשיכים לשאלון</button></div>
+</section>
+
+<!-- שאלון רפואי -->
+<style>
+.q{padding:18px 0;border-bottom:1px solid var(--line)}
+.q:first-of-type{margin-top:8px}
+.q>p{font-size:17px;font-weight:500}
+.yn,.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.yn button,.chips button{min-height:48px;padding:6px 10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:500;cursor:pointer}
+.q [aria-checked=true],.pick [aria-checked=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.q .field{margin-top:10px}
+.q .field input{height:48px;font-size:16px}
+</style>
+<section class="scr" data-s="health" hidden>
+  <h1 tabindex="-1">שאלון רפואי קצר</h1>
+  <p class="sub">שלוש שאלות, ואפשר לעבור לצילום.</p>
+  <div class="q"><p id="q1l">יש לך מחלת רקע או בעיה רפואית ידועה?</p>
+    <div class="yn" role="radiogroup" aria-labelledby="q1l" data-q="q1"><button type="button" role="radio" aria-checked="false" data-v="yes" id="q1y">כן</button><button type="button" role="radio" aria-checked="false" data-v="no" id="q1n">לא</button></div>
+    <div class="field" id="q1w" hidden><label for="q1t">איזו? (לא חובה)</label><input id="q1t" type="text" maxlength="120"></div></div>
+  <div class="q"><p id="q2l">יש תרופות שנלקחות באופן קבוע?</p>
+    <div class="yn" role="radiogroup" aria-labelledby="q2l" data-q="q2"><button type="button" role="radio" aria-checked="false" data-v="yes" id="q2y">כן</button><button type="button" role="radio" aria-checked="false" data-v="no" id="q2n">לא</button></div>
+    <div class="field" id="q2w" hidden><label for="q2t">אילו? (לא חובה)</label><input id="q2t" type="text" maxlength="120"></div></div>
+  <div class="q"><p id="q3l"></p><div id="q3box"></div></div>
+  <p class="err" id="eHealth" role="alert"></p>
+  <div class="foot"><button class="btn" type="button" id="healthNext">ממשיכים לצילום</button></div>
+</section>
+
+<!-- חדר הצילום -->
+<style>
+.art{display:block}
+.art .ln{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.art .th{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;opacity:.5}
+.art .hl{fill:rgba(153,0,0,.14)}
+.art .ds{fill:none;stroke:var(--red);stroke-width:2.6;stroke-dasharray:5 6;stroke-linecap:round}
+.art .hs{fill:none;stroke:var(--red);stroke-width:7;stroke-linecap:round}
+.shots{list-style:none;padding:0;margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shots.three{grid-template-columns:repeat(3,1fr)}
+.shots li{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;border-radius:16px;background:var(--mist);font-size:14px;font-weight:500;text-align:center}
+.shots svg{width:78px;height:78px}
+.prep{list-style:none;padding:0;margin-top:18px;display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--soft)}
+.prep li{display:flex;gap:10px;align-items:baseline}
+.prep li::before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:var(--red);transform:translateY(-2px)}
+.count{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums;margin-bottom:4px}
+.frame{position:relative;margin-top:16px;aspect-ratio:1/1;border-radius:22px;background:var(--mist);overflow:hidden;display:grid;place-items:center;color:var(--soft)}
+.frame>.art{width:74%;height:74%}
+.frame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame>.mini{position:absolute;bottom:10px;inset-inline-start:10px;width:66px;height:66px;padding:4px;border-radius:12px;background:#fff;box-shadow:0 2px 10px rgba(26,26,26,.2)}
+.note{margin-top:12px;padding:10px 14px;border-radius:12px;background:#FDF3E7;color:#7A4A0A;font-size:14px}
+.brk{background:linear-gradient(var(--c),var(--c)) top left/var(--l) var(--t),linear-gradient(var(--c),var(--c)) top left/var(--t) var(--l),
+  linear-gradient(var(--c),var(--c)) top right/var(--l) var(--t),linear-gradient(var(--c),var(--c)) top right/var(--t) var(--l),
+  linear-gradient(var(--c),var(--c)) bottom left/var(--l) var(--t),linear-gradient(var(--c),var(--c)) bottom left/var(--t) var(--l),
+  linear-gradient(var(--c),var(--c)) bottom right/var(--l) var(--t),linear-gradient(var(--c),var(--c)) bottom right/var(--t) var(--l);background-repeat:no-repeat}
+.zone{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:#fff}
+.zone img{width:100%;height:100%;object-fit:cover}
+.zone .beam{animation-duration:2.8s}
+.zone .lk{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);--c:var(--red);--l:15px;--t:2.5px;animation:lk 2.8s cubic-bezier(.3,.8,.3,1) infinite}
+@keyframes lk{0%{left:5%;top:5%;width:90%;height:90%;opacity:0}16%{opacity:1}44%,100%{left:var(--x);top:var(--y);width:var(--w);height:var(--h);opacity:1}}
+.shots .zone{width:100%;border-radius:12px;mix-blend-mode:multiply}
+.shots .zone .lk{--l:9px;--t:2px}
+.shots small{font-weight:400;font-size:12px;color:var(--soft)}
+.frame>.zone{width:100%;height:100%;mix-blend-mode:multiply}
+.frame>.mini .zone{border-radius:8px}
+.seen{margin-top:10px;font-size:14px;font-weight:500;color:var(--ok)}
+.grid{list-style:none;padding:0;margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid button{position:relative;display:block;width:100%;padding:0;border:0;border-radius:16px;overflow:hidden;aspect-ratio:1/1;background:var(--mist);cursor:pointer}
+.grid img{width:100%;height:100%;object-fit:cover}
+.grid span{position:absolute;inset-inline:0;bottom:0;padding:18px 10px 8px;background:linear-gradient(rgba(26,26,26,0),rgba(26,26,26,.75));color:#fff;font-size:13px;font-weight:500;text-align:start}
+</style>
+<section class="scr" data-s="photos" hidden>
+  <h1 tabindex="-1" id="phTitle"></h1>
+  <p class="sub" id="phSub"></p>
+  <ul class="shots" id="phList"></ul>
+  <ul class="prep" id="phPrep"></ul>
+  <p class="note" id="phNote" role="status" hidden></p>
+  <div class="foot">
+    <button class="btn" type="button" id="phScan">הפעלת הסורק</button>
+    <button class="btn" type="button" id="phStart">מתחילים לצלם</button>
+    <button class="link" type="button" id="phManual">צילום ידני, תמונה אחרי תמונה</button>
+  </div>
+</section>
+
+<section class="scr" data-s="shot" hidden>
+  <p class="count" id="shotCount"></p>
+  <h1 tabindex="-1" id="shotTitle"></h1>
+  <p class="sub" id="shotTip"></p>
+  <div class="frame" id="frame"></div>
+  <p class="seen" id="shotSeen" role="status" hidden></p>
+  <p class="note" id="shotNote" role="status" hidden></p>
+  <input class="vh" id="cam" type="file" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
+  <input class="vh" id="gal" type="file" accept="image/*" tabindex="-1" aria-hidden="true">
+  <div class="foot">
+    <label class="btn" for="cam" id="camBtn" tabindex="0" role="button">פתיחת המצלמה</label>
+    <label class="btn ghost" for="gal" id="galBtn" tabindex="0" role="button">בחירה מהגלריה</label>
+    <button class="btn" type="button" id="shotNext" hidden>התמונה טובה, ממשיכים</button>
+    <label class="link" for="cam" id="retake" tabindex="0" role="button" hidden>צילום מחדש</label>
+  </div>
+</section>
+
+<section class="scr" data-s="review" hidden>
+  <h1 tabindex="-1">התמונות מוכנות לניתוח</h1>
+  <p class="sub">נשאר רק הניתוח. לחיצה על תמונה מאפשרת לצלם אותה שוב.</p>
+  <ul class="grid" id="revGrid"></ul>
+  <div class="foot"><button class="btn" type="button" id="analyze">שליחה לניתוח AI</button></div>
+</section>
+
+<!-- מעבדת הסריקה -->
+<style>
+#app.lab{background:var(--ink);color:#fff}
+#app.lab .bar,#app.lab .rail{display:none}
+.scr[data-s=scan]{padding-top:44px}
+.scr[data-s=scan] .sub{color:rgba(255,255,255,.6)}
+.scope{position:relative;width:min(72%,270px);aspect-ratio:3/4;margin:28px auto 0;border-radius:20px;overflow:hidden;background:#000}
+.scope img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scope::before{content:'';position:absolute;inset:0;z-index:1;background-image:radial-gradient(rgba(255,255,255,.5) 1px,transparent 1.5px);background-size:16px 16px;opacity:.5}
+.scope::after{content:'';position:absolute;inset:12px;z-index:3;--c:#fff;--l:22px;--w:2px;
+  background:linear-gradient(var(--c),var(--c)) top left/var(--l) var(--w),linear-gradient(var(--c),var(--c)) top left/var(--w) var(--l),
+  linear-gradient(var(--c),var(--c)) top right/var(--l) var(--w),linear-gradient(var(--c),var(--c)) top right/var(--w) var(--l),
+  linear-gradient(var(--c),var(--c)) bottom left/var(--l) var(--w),linear-gradient(var(--c),var(--c)) bottom left/var(--w) var(--l),
+  linear-gradient(var(--c),var(--c)) bottom right/var(--l) var(--w),linear-gradient(var(--c),var(--c)) bottom right/var(--w) var(--l);background-repeat:no-repeat}
+.scope .beam{animation-duration:1.7s}
+.steps{list-style:none;padding:0;margin:30px auto 0;width:min(100%,300px);display:flex;flex-direction:column;gap:12px}
+.steps li{display:flex;gap:12px;align-items:center;color:rgba(255,255,255,.38)}
+.steps li::before{content:'';flex:none;width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor}
+.steps li.on{color:#fff}
+.steps li.on::before{border-color:var(--hot);background:var(--hot);animation:pulse 1s ease-in-out infinite}
+.steps li.ok{color:rgba(255,255,255,.72)}
+.steps li.ok::before{background:#fff;border-color:#fff}
+@keyframes pulse{50%{opacity:.35}}
+.scr[data-s=scan] .link{color:rgba(255,255,255,.6);margin-top:18px}
+</style>
+<section class="scr" data-s="scan" hidden>
+  <h1 tabindex="-1">מנתחים את התמונות שלך</h1>
+  <p class="sub" id="scanSub">זה לוקח עד דקה.</p>
+  <div class="scope" aria-hidden="true"><img id="scanImg" alt=""><span class="beam"></span></div>
+  <ol class="steps" id="scanSteps" aria-live="polite"></ol>
+  <button class="link" type="button" id="scanSkip" hidden>להציג תוצאה לדוגמה במקום</button>
+</section>
+
+<!-- התוצאה -->
+<style>
+.stage{display:flex;align-items:flex-end;gap:16px;margin-top:24px}
+.stage b{font-size:116px;line-height:.78;font-weight:800;color:var(--red);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stage strong{display:block;font-size:19px;line-height:1.25}
+.stage span{color:var(--soft);font-size:15px}
+.ruler{display:flex;gap:4px;margin-top:20px;list-style:none;padding:0}
+.ruler li{flex:1;padding-top:8px;border-top:8px solid var(--line);border-radius:2px;font-size:12px;text-align:center;color:#8C8581;font-variant-numeric:tabular-nums}
+.ruler li.past{border-color:#D9A3A3}
+.ruler li.at{border-color:var(--red);color:var(--ink);font-weight:800}
+.say{margin-top:18px;font-size:17px}
+.fit{margin-top:14px;padding-inline-start:14px;border-inline-start:3px solid var(--red);font-weight:500}
+.blk{margin-top:46px}
+.blk>h2{font-size:24px;line-height:1.15;font-weight:800}
+.blk>.sub{font-size:15px;margin-top:6px}
+.map{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.map svg{align-self:center;width:62%;max-width:240px}
+.zmap text{font:500 13px var(--f);text-anchor:middle}
+.zmap .o{fill:none;stroke:rgba(20,22,28,.4);stroke-width:1.5;stroke-linecap:round}
+.zmap .e{fill:none;stroke:var(--ink);stroke-width:1.6;opacity:.45}
+.legend{list-style:none;padding:0;display:flex;flex-direction:column}
+.legend li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.legend li:last-child{border:0}
+.legend i{flex:none;width:14px;height:14px;border-radius:4px}
+.legend em{margin-inline-start:auto;font-style:normal;color:var(--soft);font-size:14px;text-align:end}
+.browmap{margin-top:14px}
+.browmap svg{display:block;width:100%}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;list-style:none;padding:0;font-size:13px;color:var(--soft)}
+.key li{display:flex;align-items:center;gap:6px}
+.key i{width:12px;height:12px;border-radius:3px}
+.sim{position:relative;margin-top:14px;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:var(--ink);color:#fff;display:grid;place-items:center;padding:24px;text-align:center}
+.sim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(9px) brightness(.5);transform:scale(1.12)}
+.sim div{position:relative}
+.sim strong{display:block;font-size:18px;line-height:1.3}
+.sim span{display:block;margin-top:8px;font-size:14px;color:rgba(255,255,255,.72)}
+.gal{display:flex;gap:12px;margin:14px -22px 0;padding:0 22px 4px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:none;width:62%;max-width:250px;aspect-ratio:9/16;border-radius:16px;scroll-snap-align:center;object-fit:cover;background:var(--mist)}
+.gal.wide img{width:82%;max-width:340px;aspect-ratio:4/3}
+.galnav{display:flex;gap:8px;margin-top:10px;align-items:center;font-size:13px;color:var(--soft)}
+.galnav button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer}
+.galnav span{margin-inline-start:auto}
+.gal.free img{width:auto;height:300px;max-width:88%}
+.gal img{cursor:zoom-in}
+.manifesto{margin:46px -22px 0;padding:46px 22px;background:var(--ink);color:#fff}
+.manifesto h2{font-size:28px;line-height:1.14;font-weight:800}
+.manifesto p{margin-top:14px;font-size:18px;line-height:1.5;color:rgba(255,255,255,.82)}
+.chap{margin-top:46px}
+.chap h2{font-size:26px;line-height:1.12;font-weight:800}
+.chap>p{margin-top:8px;color:var(--soft)}
+.chap .row{display:grid;gap:8px;margin-top:12px}
+.chap .row+.row{margin-top:8px}
+.chap .pair{grid-template-columns:1fr 1fr}
+.chap .three{grid-template-columns:repeat(3,1fr)}
+.chap .three .ph img{aspect-ratio:1/1;object-position:50% 22%}
+.chap .wide .ph img{aspect-ratio:4/3;object-position:50% 36%}
+.chap .join{gap:2px;border-radius:16px;overflow:hidden}
+.chap .join .ph{border-radius:0}
+.ph{position:relative;display:block;width:100%;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--mist);cursor:zoom-in}
+.ph img,.vid video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.ph span,.vid span{position:absolute;inset-inline-start:8px;bottom:8px;padding:2px 10px;border-radius:999px;background:rgba(26,26,26,.72);color:#fff;font-size:12px}
+.vid{position:relative;border-radius:16px;overflow:hidden;background:var(--ink)}
+.vid button{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer}
+.vid.paused button::after{content:'';position:absolute;top:50%;left:50%;width:64px;height:64px;margin:-32px;border-radius:50%;background:rgba(255,255,255,.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%231A1A1A'/%3E%3C/svg%3E") center/34px no-repeat}
+.lb{position:fixed;inset:0;z-index:70;background:rgba(10,10,10,.94);display:grid;place-items:center;padding:16px;cursor:zoom-out}
+.lb img{max-width:100%;max-height:100%;border-radius:12px;object-fit:contain}
+.lb button{position:absolute;top:14px;inset-inline-end:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.price{margin-top:36px;padding:22px;border-radius:20px;background:var(--mist)}
+.price p{font-size:15px;color:var(--soft)}
+.price b{display:block;margin:4px 0 6px;font-size:34px;line-height:1.15;font-weight:800}
+.price .life{margin-bottom:6px;font-size:17px;font-weight:700;color:var(--ink)}
+.fine{margin-top:22px;font-size:13px;color:var(--soft)}
+</style>
+<section class="scr" data-s="result" hidden>
+  <div id="resOk">
+    <h1 tabindex="-1" id="resTitle"></h1>
+    <p class="sample" id="resSample" hidden></p>
+    <div id="resWait" hidden><p class="say">מומחה של המרפאה עובר על התמונות שלך, והאבחון יישלח אליך בוואטסאפ.</p><p class="fit">בינתיים אפשר לראות כאן למטה תוצאות של מטופלים שלנו, ולבקש פגישת ייעוץ במרפאה.</p></div>
+    <div class="stage"><b id="resNum"></b><div><strong id="resStage"></strong><span id="resScale"></span></div></div>
+    <ol class="ruler" id="resRuler" aria-hidden="true"></ol>
+    <div id="nwBox" hidden></div>
+    <p class="say" id="resSay"></p>
+    <p class="fit" id="resFit"></p>
+
+    <div class="blk" id="mapBlk">
+      <h2>מפת האזורים שלך</h2>
+      <div class="map" id="mapHairBox">
+        <svg id="mapHair" class="zmap" viewBox="0 0 240 290" role="img" aria-label="מפת הקרקפת במבט מלמעלה, לפי אזורים">
+          <defs><clipPath id="cHead"><ellipse cx="120" cy="152" rx="92" ry="114"/></clipPath><clipPath id="cScalp"><ellipse cx="120" cy="140" rx="64" ry="86"/></clipPath><radialGradient id="gSheen" cx="34%" cy="24%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#14161C" stop-opacity=".16"/></radialGradient></defs>
+          <path class="o" d="M108 42 Q120 20 132 42"/><path class="o" d="M29 138q-14 16 0 34M211 138q14 16 0 34"/>
+          <g clip-path="url(#cHead)"><rect data-z="donor" width="240" height="290"/></g>
+          <ellipse cx="120" cy="140" rx="67" ry="89" fill="#fff"/>
+          <g clip-path="url(#cScalp)">
+            <rect data-z="temples" x="56" y="54" width="38" height="50"/><rect data-z="hairline" x="96" y="54" width="48" height="50"/><rect data-z="temples" x="146" y="54" width="38" height="50"/>
+            <rect data-z="mid" x="56" y="106" width="128" height="58"/><rect data-z="crown" x="56" y="166" width="128" height="62"/>
+          </g>
+          <g clip-path="url(#cHead)" fill="none" stroke="#fff" stroke-width="1" opacity=".55"><ellipse cx="120" cy="152" rx="30" ry="114"/><ellipse cx="120" cy="152" rx="62" ry="114"/><path d="M28 96Q120 70 212 96M28 152H212M28 208Q120 234 212 208"/></g>
+          <ellipse cx="120" cy="152" rx="92" ry="114" fill="url(#gSheen)" pointer-events="none"/>
+          <ellipse class="o" cx="120" cy="152" rx="92" ry="114"/>
+          <text data-zt="hairline" x="120" y="90">קו שיער</text><text data-zt="mid" x="120" y="139">אמצע הראש</text><text data-zt="crown" x="120" y="200">קודקוד</text><text data-zt="donor" x="120" y="254">אזור תורם</text>
+        </svg>
+        <ul class="legend" id="legend"></ul>
+      </div>
+      <div class="browmap" id="mapBrowsBox" hidden>
+        <svg id="mapBrows" class="zmap" viewBox="0 0 300 118" role="img" aria-label="מפת צפיפות של שתי הגבות, לפי חלקי הגבה">
+          <g fill="none" stroke-linecap="butt">
+            <path data-z="right_head" d="M166 62Q184 48 204 45" stroke-width="20"/><path data-z="right_body" d="M207 45Q228 42 247 48" stroke-width="17"/><path data-z="right_tail" d="M250 49Q268 55 281 69" stroke-width="10"/>
+            <path class="e" d="M180 98Q215 78 250 98Q215 112 180 98Z"/><circle class="e" cx="215" cy="96" r="7"/>
+          </g>
+          <g fill="none" stroke-linecap="butt" transform="translate(300 0) scale(-1 1)">
+            <path data-z="left_head" d="M166 62Q184 48 204 45" stroke-width="20"/><path data-z="left_body" d="M207 45Q228 42 247 48" stroke-width="17"/><path data-z="left_tail" d="M250 49Q268 55 281 69" stroke-width="10"/>
+            <path class="e" d="M180 98Q215 78 250 98Q215 112 180 98Z"/><circle class="e" cx="215" cy="96" r="7"/>
+          </g>
+          <g fill="#6B6461"><text x="185" y="22">ראש</text><text x="228" y="22">גוף</text><text x="268" y="22">זנב</text><text x="115" y="22">ראש</text><text x="72" y="22">גוף</text><text x="32" y="22">זנב</text></g>
+        </svg>
+        <ul class="key" id="browKey"></ul>
+        <p class="sub" style="font-size:13px">המפה מוצגת כמו בתמונה הקדמית שלך.</p>
+      </div>
+    </div>
+
+    <div class="blk" id="simBlk">
+      <h2>הדמיית התוצאה</h2>
+      <div class="sim"><img id="simImg" alt="" hidden><div><strong>כאן תופיע הדמיה של התוצאה על התמונה שלך</strong><span>בהדגמה הזו מנוע התמונות עדיין לא מחובר.</span></div></div>
+    </div>
+
+    <div class="manifesto" id="manifesto">
+      <h2>עצירת ההתקרחות והשלמת האזורים החסרים מתחילות בצעד אחד</h2>
+      <p>השתלת שיער במרפאת HANA BI היא יצירת אמנות. המטרה היא מראה טבעי, צפוף ומדויק, שמותאם למבנה הפיזיולוגי של כל מטופל.</p>
+    </div>
+    <div id="stories"></div>
+
+    <div class="blk">
+      <h2 id="galTitle"></h2>
+      <p class="sub">תוצאות של מטופלים במרפאה. פורסם באישורם.</p>
+      <div class="gal" id="resGal" tabindex="0" aria-label="גלריית תוצאות, גלילה לצדדים"></div>
+      <div class="galnav"><button type="button" id="galPrev" aria-label="התמונה הקודמת"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" id="galNext" aria-label="התמונה הבאה"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+    </div>
+
+    <div class="price"><p id="priceLabel"></p><b><bdi dir="ltr" id="priceRange"></bdi></b><p class="life">טיפול חד פעמי, עם תוצאה שנשארת לכל החיים.</p><p id="priceNote"></p></div>
+    <p class="fine">זו הערכה ראשונית אוטומטית לפי תמונות, ולא אבחנה רפואית. את האבחון המלא עושים במרפאה. ההדמיה, כשתופעל, היא להמחשה בלבד ואינה הבטחה לתוצאה.</p>
+    <div class="foot stick"><p>נשאר שלב אחד: פגישת ייעוץ ואבחון במרפאה</p><button class="btn" type="button" data-go="book">קביעת פגישת ייעוץ</button></div>
+  </div>
+  <div id="resBad" hidden style="flex:1;display:flex;flex-direction:column">
+    <h1 tabindex="-1">לא הצלחנו לנתח את התמונות</h1>
+    <p class="sub" id="resBadNote"></p>
+    <div class="foot"><button class="btn" type="button" id="reshoot">צילום מחדש</button><button class="btn ghost" type="button" data-go="book">קביעת פגישה בלי אבחון</button></div>
+  </div>
+</section>
+
+<!-- ייעוץ -->
+<style>
+.pick{margin-top:22px}
+.hours{margin-top:14px;font-weight:500}
+.bands{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bands button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px;padding:10px 6px;border:1.5px solid var(--line);border-radius:14px;background:#fff;line-height:1.2;cursor:pointer}
+.bands b{font-size:16px}
+.bands bdi{font-size:13px;color:var(--soft)}
+.bands [aria-checked=true] bdi{color:rgba(255,255,255,.72)}
+.slots{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.slots button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 18px;border:1.5px solid var(--line);border-radius:14px;background:#fff;cursor:pointer}
+.slots b{font-size:19px;font-variant-numeric:tabular-nums}
+.tick{width:60px;height:60px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin-bottom:18px}
+.card{margin-top:22px;padding:18px;border:1.5px solid var(--line);border-radius:18px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px}
+.card dt{color:var(--soft)}
+.card dd{margin:0;font-weight:500}
+.next{list-style:none;padding:0;margin-top:22px;display:flex;flex-direction:column;gap:12px}
+.next li{display:grid;grid-template-columns:84px 1fr;gap:12px;font-size:15px}
+.next b{color:var(--red);font-size:13px;padding-top:2px}
+.hold{margin-top:14px;font-weight:500;font-variant-numeric:tabular-nums}
+</style>
+<section class="scr" data-s="book" hidden>
+  <h1 tabindex="-1">פגישת ייעוץ ואבחון במרפאה</h1>
+  <p class="sub" id="bookSub"></p>
+  <p class="sub" style="font-size:15px" id="bookPay">הפגישה כרוכה בדמי ייעוץ של <bdi dir="ltr">44 ₪</bdi>, שמשלמים בשלב הבא.</p>
+  <p class="hours">פגישות הייעוץ זמינות בין השעות <bdi dir="ltr">10:00–20:00</bdi>, ובימי שישי <bdi dir="ltr">9:00–13:00</bdi>. מתי נוח לך?</p>
+  <div class="pick">
+    <div class="bands" id="bands" role="radiogroup" aria-label="מתי נוח לך להגיע"></div>
+    <div class="slots" id="slots" role="radiogroup" aria-label="מועד הפגישה"></div>
+  </div>
+  <p class="sample">מועדים לדוגמה. בגרסה המחוברת הם יגיעו מהיומן של המרפאה.</p>
+  <p class="err" id="eBook" role="alert"></p>
+  <div class="foot"><button class="btn" type="button" id="bookBtn" disabled>המשך לתשלום</button><button class="link" type="button" id="callMe">עדיף שתחזרו אליי טלפונית</button></div>
+</section>
+
+<section class="scr" data-s="pay" hidden>
+  <h1 tabindex="-1">תשלום דמי הייעוץ</h1>
+  <p class="sub">אחרי התשלום הפגישה נקבעת, ואישור נשלח אליך בוואטסאפ.</p>
+  <div class="card"><dl>
+    <dt>הפגישה</dt><dd id="payWhen"></dd>
+    <dt>לתשלום</dt><dd><bdi dir="ltr">44 ₪</bdi></dd>
+  </dl></div>
+  <p class="hold" id="payHold" role="timer"></p>
+  <p class="fine" style="margin-top:14px">דמי הייעוץ הם תשלום על פגישת הייעוץ והאבחון במרפאה. הם אינם מוחזרים, למעט ביטול לפי חוק הגנת הצרכן.</p>
+  <p class="sample">בהדגמה התשלום מדומה ולא מחויב כסף. באתר ייפתח כאן דף תשלום מאובטח.</p>
+  <div class="foot"><button class="btn" type="button" id="payBtn">תשלום 44 ₪</button><button class="link" type="button" id="payBack">בחירת מועד אחר</button></div>
+</section>
+
+<section class="scr" data-s="done" hidden>
+  <div class="tick" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h1 tabindex="-1" id="doneTitle"></h1>
+  <p class="sub" id="doneSub"></p>
+  <div class="card" id="doneCard"><dl>
+    <dt id="doneWhenL">מתי</dt><dd id="doneWhen"></dd>
+    <dt>איפה</dt><dd>מרפאת HANA BI, פאול גרונינגר 4, ראשון לציון</dd>
+    <dt>על שם</dt><dd id="doneName"></dd>
+    <dt>דמי ייעוץ</dt><dd id="donePaid"><bdi dir="ltr">44 ₪</bdi>, שולם</dd>
+  </dl></div>
+  <ol class="next" id="doneNext"><li><b>עכשיו</b>אישור הפגישה מגיע אליך בוואטסאפ.</li><li><b>יום לפני</b>תזכורת בוואטסאפ, ועוד אחת בבוקר הפגישה.</li><li><b>בפגישה</b>בדיקה מקרוב, תכנון אישי והצעת מחיר מדויקת.</li></ol>
+  <p class="sample">בהדגמה הפגישה לא נרשמת ביומן, לא מחויב כסף ולא נשלחת הודעה.</p>
+  <div class="foot" id="doneFoot">
+    <a class="btn" id="gcal">הוספה ליומן</a>
+    <a class="btn ghost" href="https://waze.com/ul?q=%D7%A4%D7%90%D7%95%D7%9C%20%D7%92%D7%A8%D7%95%D7%A0%D7%99%D7%A0%D7%92%D7%A8%204%20%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F&navigate=yes">ניווט למרפאה ב-Waze</a>
+  </div>
+</section>
+
+<!-- חלון ההדגמה -->
+<style>
+.veil{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(26,26,26,.5)}
+.sheet{width:100%;max-width:460px;padding:24px 22px 26px;border-radius:22px 22px 0 0;background:#fff;display:flex;flex-direction:column;gap:14px}
+.sheet h2{font-size:22px;font-weight:800}
+.sheet ul{padding-inline-start:18px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:500;cursor:pointer}
+.seg [aria-checked=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+</style>
+<div class="veil" id="veil" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+    <h2 id="shT">גרסת הדגמה</h2>
+    <ul>
+      <li><b>אמיתי:</b> המסכים, הסורק החי, הצילום, וניתוח ה-AI של התמונות שמצלמים כאן.</li>
+      <li>הסורק החי צריך גישה למצלמה חיה. בתוך אפליקציית Claude בטלפון אין גישה כזו, ולכן שם הדף עובר לצילום מודרך, תמונה אחרי תמונה. בדפדפן של הטלפון ובאתר עצמו הסורק החי עובד.</li>
+      <li><b>מדומה:</b> קוד האימות, המועדים ביומן, התשלום וקביעת הפגישה. שום דבר לא נשלח למרפאה, לא נשמר ולא מחויב.</li>
+      <li>באתר, המסלול ייקבע לפי הקמפיין שממנו הלקוח הגיע. כאן אפשר להחליף ידנית:</li>
+    </ul>
+    <div class="seg" role="radiogroup" aria-label="מסלול"><button type="button" role="radio" id="tHair" data-track="hair">מסלול שיער</button><button type="button" role="radio" id="tBrows" data-track="brows">מסלול גבות</button></div>
+    <button class="btn ghost" type="button" id="restart">התחלה מחדש</button>
+    <button class="btn" type="button" id="closeSheet">חזרה לאבחון</button>
+  </div>
+</div>
+
+<!-- הסורק החי -->
+<style>
+html.sc-open,html.sc-open body{overflow:hidden}
+.sc{position:fixed;inset:0;z-index:60;overflow:hidden;overflow:clip;background:#000;color:#fff}
+.sc-stage{position:absolute;inset:0}
+.sc-stage.mirror{transform:scaleX(-1)}
+.sc-stage video,.sc-stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#scFx{filter:blur(2px)}
+.sc-guide{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sc-guide .g0{fill:none;stroke:rgba(255,255,255,.6);stroke-width:2;stroke-dasharray:2 8;stroke-linecap:round}
+.sc-guide .g1{fill:none;stroke:var(--hot);stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 7px rgba(220,38,38,.9))}
+.sc-top{position:absolute;top:0;inset-inline:0;display:flex;align-items:center;gap:10px;padding:12px 14px 26px;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,0))}
+.sc-top button{flex:none;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;cursor:pointer}
+.sc-top button.off{opacity:.45}
+.sc-title{flex:1;text-align:center;line-height:1.2}
+.sc-title b{display:block;font-size:17px}
+.sc-title span{font-size:13px;color:rgba(255,255,255,.78)}
+.sc-frame{position:absolute;inset:62px 10px 292px;--c:rgba(255,255,255,.5);--l:26px;--t:2px;pointer-events:none}
+.sc-hud{position:absolute;top:78px;inset-inline-start:14px;display:flex;flex-direction:column;gap:6px}
+.sc-hud div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:104px;padding:4px 10px;border-inline-start:2px solid var(--hot);background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.sc-hud span{font-size:11px;color:rgba(255,255,255,.72)}
+.sc-hud b{font-size:15px;font-variant-numeric:tabular-nums;direction:ltr}
+.sc-pip{position:absolute;top:74px;inset-inline-end:14px;width:86px;border-radius:14px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.45)}
+.sc-pip .lk{--l:8px;--t:2px}
+.sc-bottom{position:absolute;bottom:0;inset-inline:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:64px 16px 16px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.8) 44%)}
+.sc-checks{display:flex;gap:8px;list-style:none;padding:0}
+.sc-checks li{display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:13px;color:rgba(255,255,255,.78)}
+.sc-checks li::before{content:'';width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4)}
+.sc-checks li.ok{background:rgba(30,123,80,.6);color:#fff}
+.sc-checks li.ok::before{background:#5CE0A0}
+.sc-checks li.no::before{background:var(--hot)}
+.sc-hint{min-height:54px;display:grid;place-items:center;font-size:20px;line-height:1.3;font-weight:700;text-align:center;text-wrap:balance}
+.sc-strip{display:flex;gap:8px;width:100%;max-width:420px;list-style:none;padding:0}
+.sc-strip li{position:relative;flex:1;aspect-ratio:1/1;display:grid;place-items:end center;padding:4px;border:1.5px solid rgba(255,255,255,.24);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.1);font-size:11px;line-height:1.15;text-align:center}
+.sc-strip li.now{border-color:var(--hot)}
+.sc-strip li.got{border-color:#5CE0A0}
+.sc-strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sc-strip span{position:relative;text-shadow:0 1px 3px #000}
+.sc-ctrl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;width:100%;max-width:420px}
+#scFlip{justify-self:start;padding:9px 14px;border:0;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-size:13px;cursor:pointer}
+#scShot{width:62px;height:62px;border:3px solid #fff;border-radius:50%;background:rgba(255,255,255,.28);cursor:pointer}
+.sc-engine{justify-self:end;font-size:12px;color:rgba(255,255,255,.68);text-align:end}
+.sc-engine.ok{color:#5CE0A0}
+.sc-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.sc-flash.go{animation:fl .45s ease-out}
+@keyframes fl{from{opacity:.85}to{opacity:0}}
+.sc-card{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-end;background:rgba(0,0,0,.55)}
+.sc-card>div{width:100%;display:flex;flex-direction:column;gap:6px;padding:20px 22px 22px;border-radius:24px 24px 0 0;background:#fff;color:var(--ink);animation:up .3s ease}
+@keyframes up{from{transform:translateY(30%);opacity:.5}}
+.sc-card .zone{align-self:center;width:min(62%,250px);border-radius:18px}
+.sc-card small{font-size:13px;font-weight:700;color:var(--red)}
+.sc-card b{font-size:24px;line-height:1.15;font-weight:800}
+.sc-card p{color:var(--soft)}
+.sc-card .btn{margin-top:10px}
+.sc-card .wt{height:3px;margin-top:8px;border-radius:2px;overflow:hidden;background:var(--line)}
+.sc-card .wt i{display:block;height:100%;width:100%;background:var(--red);transform-origin:right;animation:wt 5.2s linear}
+@keyframes wt{from{transform:scaleX(0)}}
+</style>
+<div class="sc" id="scanner" hidden>
+  <div class="sc-stage" id="scStage"><video id="scVideo" playsinline muted autoplay></video><canvas id="scFx"></canvas></div>
+  <svg class="sc-guide" id="scGuide" aria-hidden="true"><ellipse class="gt" pathLength="100"/><ellipse class="g0"/><ellipse class="gs" pathLength="100"/><path class="g1" id="scProg" pathLength="100" stroke-dasharray="0 100"/><ellipse class="gp"/></svg>
+  <div class="sc-tgt brk" id="scTgt" aria-hidden="true"><b id="scTgtName"></b></div>
+  <div class="sc-arrow" id="scArrow" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10l12 12-12 12M24 10l12 12-12 12"/></svg></div>
+  <header class="sc-top">
+    <button type="button" id="scClose" aria-label="יציאה מהסורק"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="sc-title"><b id="scZone"></b><span id="scStep"></span></div>
+    <button type="button" id="scMute" aria-label="השתקת ההנחיה הקולית" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>
+  </header>
+  <i class="sc-frame brk" aria-hidden="true"></i>
+  <div class="sc-hud" aria-hidden="true"><div><span>אור</span><b id="hudLight">–</b></div><div><span>כיסוי</span><b id="hudFill">–</b></div><div><span>זווית</span><b id="hudAngle">–</b></div></div>
+  <div class="sc-pip" id="scPip" aria-hidden="true"></div>
+  <div class="sc-bottom">
+    <ul class="sc-checks" id="scChecks"><li data-k="light">אור</li><li data-k="pos">מיקום</li><li data-k="still">יציבות</li></ul>
+    <p class="sc-hint" id="scHint" aria-live="polite"></p>
+    <ol class="sc-strip" id="scStrip"></ol>
+    <div class="sc-ctrl"><button type="button" id="scFlip">החלפת מצלמה</button><button type="button" id="scShot" aria-label="צילום ידני עכשיו"></button><span class="sc-engine" id="scEngine"></span></div>
+  </div>
+  <div class="sc-card" id="scCard" hidden><div>
+    <div id="scCardArt"></div>
+    <small id="scCardStep"></small><b id="scCardTitle"></b><p id="scCardTip"></p>
+    <div class="wt"><i></i></div>
+    <button class="btn" type="button" id="scCardGo">מוכנים, מתחילים</button>
+  </div></div>
+  <div class="sc-flash" id="scFlash"></div>
+</div>
+<div class="lb" id="lb" hidden><img id="lbImg" alt=""><button type="button" id="lbClose" aria-label="סגירת התמונה">×</button></div>
+
+</div>
+<style id="skin">
+/* ===== מראה 2: "מעבדה לבנה". השראה מהאתר של המרפאה: לבן, עומק רך, ספרות אדומות דקות, רשת נקודות, כרטיסים מרחפים.
+   הבלוק הזה יושב אחרי כל שאר הסגנונות ומחליף את המראה, בלי לשנות את המבנה. ===== */
+:root{--mist:#F5F5F7;--soft:#6E6E73;--lead:#7A7A80;--line:rgba(0,0,0,.08);
+  --sh1:0 1px 2px rgba(20,22,28,.04),0 8px 24px rgba(20,22,28,.07);--sh2:0 0 0 1px rgba(26,26,26,.05),0 18px 40px -18px rgba(20,22,28,.2),0 40px 90px -50px rgba(0,0,0,.45);
+  --dark:linear-gradient(180deg,#2B2B2E,#111113)}
+body{background:#E9EAEE}
+#app{background:linear-gradient(180deg,#FFFFFF 0,#F8F8FA 420px,#F1F2F5 100%)}
+@media (min-width:520px){#app{box-shadow:0 0 60px rgba(20,22,28,.12)}}
+
+/* כותרת עליונה: זכוכית, כמו באתר */
+.bar{position:sticky;top:0;z-index:8;background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(1.7) blur(18px);backdrop-filter:saturate(1.7) blur(18px);border-bottom:1px solid rgba(0,0,0,.05)}
+.brand>span{color:var(--red)}
+.brand small{color:var(--soft)}
+.demo{border:0;background:rgba(0,0,0,.05);color:var(--soft);font-size:12px}
+.rail{gap:5px;padding:12px 20px 0}
+.rail li{position:relative;padding-top:12px;border-top:0;font-size:11px;color:#A1A1A6}
+.rail li::before{content:'';position:absolute;top:0;inset-inline:0;height:4px;border-radius:2px;background:rgba(0,0,0,.08)}
+.rail li.done{color:var(--soft)}
+.rail li.done::before{background:var(--ink)}
+.rail li.now{color:var(--ink)}
+.rail li.now::before{background:var(--red);box-shadow:0 0 12px rgba(220,38,38,.6)}
+
+/* טיפוגרפיה: כותרות גדולות, פתיח אפור, כמו באתר */
+.scr{position:relative;z-index:0;padding:30px 22px 0}
+.scr>h1,#resTitle{position:relative;font-size:36px;line-height:1.06;font-weight:800;letter-spacing:-.025em}
+.scr>h1::before,#resTitle::before,.manifesto::before{content:'';position:absolute;inset:-30px -22px -22px;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(26,26,26,.15) 1px,transparent 1.5px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse at 60% 45%,#000 0,transparent 72%);mask-image:radial-gradient(ellipse at 60% 45%,#000 0,transparent 72%)}
+.sub{margin-top:14px;font-size:19px;line-height:1.5;font-weight:300;color:rgba(26,26,26,.62)}
+.sample{border:0;background:rgba(0,0,0,.05);color:var(--soft)}
+
+/* כפתורים ושדות: עומק רך */
+.btn{min-height:58px;background:linear-gradient(180deg,#B01212,#8C0000);box-shadow:0 12px 28px rgba(153,0,0,.3),inset 0 1px 0 rgba(255,255,255,.22)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{box-shadow:none;opacity:.38}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:var(--sh1),inset 0 0 0 1px rgba(0,0,0,.05)}
+.link{color:var(--soft)}
+.field label{color:var(--soft)}
+.field input{height:60px;border:1px solid transparent;border-radius:18px;background:#EDEDF0;box-shadow:inset 0 1px 2px rgba(20,22,28,.07);font-size:19px}
+.field input:focus{background:#fff;border-color:rgba(153,0,0,.4);box-shadow:0 0 0 5px rgba(153,0,0,.09),var(--sh1)}
+.agree{color:var(--soft)}
+.q [aria-checked=true],.pick [aria-checked=true]{background:var(--dark);border-color:transparent;color:#fff;box-shadow:0 10px 22px rgba(0,0,0,.24)}
+
+/* פתיחה */
+.hero{margin:-14px -6px 0;aspect-ratio:auto;height:clamp(210px,38vh,380px);border-radius:30px;box-shadow:var(--sh2)}
+.scr[data-s=welcome]>h1{margin-top:36px;font-size:44px;line-height:1.02;letter-spacing:-.03em;text-align:center}
+.scr[data-s=welcome]>.sub{text-align:center}
+.facts{display:none}
+.lock{justify-content:center;color:var(--soft)}
+
+/* שאלון */
+.q{margin-top:12px;padding:20px;border:0;border-radius:22px;background:#fff;box-shadow:var(--sh1)}
+.q:first-of-type{margin-top:22px}
+.yn button,.chips button{min-height:52px;border:0;border-radius:14px;background:#EDEDF0;box-shadow:inset 0 1px 2px rgba(20,22,28,.06)}
+
+/* צילום */
+.shots{gap:12px}
+.shots li{padding:10px 10px 14px;border-radius:22px;background:#fff;box-shadow:var(--sh1)}
+.shots .zone,.frame>.zone{mix-blend-mode:normal}
+.shots .zone{border-radius:14px}
+.shots small{color:var(--soft)}
+.prep{color:var(--soft)}
+.frame{border-radius:30px;background:#fff;box-shadow:var(--sh2)}
+.frame>.mini{border-radius:16px;box-shadow:var(--sh1)}
+.note{border-radius:16px;background:#fff;color:var(--soft);box-shadow:var(--sh1);border-inline-start:3px solid var(--red)}
+.grid button{border-radius:22px;box-shadow:var(--sh1)}
+
+/* מעבדת הניתוח: בהירה */
+#app.lab{background:linear-gradient(180deg,#FFFFFF,#ECEEF2);color:var(--ink)}
+.scr[data-s=scan]>h1,.scr[data-s=scan]>.sub{text-align:center}
+.scr[data-s=scan] .sub{color:var(--lead)}
+.scope{border:6px solid #fff;border-radius:34px;background:#111;box-shadow:var(--sh2)}
+.steps li{color:#B5B5BB}
+.steps li.on{color:var(--ink);font-weight:500}
+.steps li.ok{color:var(--soft)}
+.steps li.ok::before{background:var(--ink);border-color:var(--ink)}
+.scr[data-s=scan] .link{color:var(--soft)}
+
+/* תוצאה */
+#resTitle{text-align:center;font-size:30px}
+#resSample{display:block;width:fit-content;margin:12px auto 0}
+.stage{flex-direction:column;align-items:center;gap:2px;margin-top:6px;text-align:center}
+.stage b{font-size:136px;line-height:.9;font-weight:200;letter-spacing:-.05em;text-shadow:0 16px 36px rgba(153,0,0,.22)}
+.stage strong{font-size:21px}
+.stage span{display:block;margin-top:2px;color:var(--soft)}
+.stage .en{display:block;margin-top:3px;font-size:14px;font-weight:500;letter-spacing:.04em;color:var(--ink)}
+.ruler li{border-radius:3px}
+/* סולם נורווד: ראש גדול מהצד ומלמעלה, ומתחתיו שבעת השלבים */
+.nwx{margin-top:20px;padding:20px 12px 14px;border-radius:30px;background:#fff;box-shadow:var(--sh1)}
+.nwx-hero{display:grid;grid-template-columns:1.16fr 1fr;align-items:end;gap:2px;padding-inline:6px}
+.nwx-view{position:relative}
+.nwx-view svg{display:block;width:100%;height:auto}
+.nwx-l{position:absolute;inset:0;opacity:0}
+.nwx-l.on{opacity:1}
+.nwx.fw .nwx-l{transition:opacity .5s ease}
+.nwx.fw .nwx-l.on{transition:none}
+.nwx.bw .nwx-l{transition:opacity 0s .5s}
+.nwx.bw .nwx-l.on{transition:opacity .5s ease}
+.nwx-cap{margin-top:12px;text-align:center}
+.nwx-cap b{display:block;font-size:18px;font-weight:800}
+.nwx-cap span{display:block;min-height:2.9em;margin-top:2px;font-size:15px;line-height:1.45;font-weight:300;color:rgba(26,26,26,.66)}
+.nwx-rail{display:flex;gap:2px;list-style:none;padding:0;margin-top:8px}
+.nwx-rail li{flex:1;min-width:0}
+.nwx-rail button{width:100%;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 1px 4px;border:0;border-radius:14px;background:none;font:inherit;color:#A1A1A6;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,box-shadow .2s,color .2s}
+.nwx-rail svg{display:block;width:100%;max-width:38px;height:auto}
+.nwx-rail i{font-style:normal;font-size:12px;font-variant-numeric:tabular-nums}
+.nwx-rail button.on{background:var(--mist);color:var(--ink)}
+.nwx-rail button.mine{background:#fff;box-shadow:0 10px 22px rgba(153,0,0,.2),inset 0 0 0 2px var(--red);color:var(--red);font-weight:800}
+.nwx-ends{display:flex;justify-content:space-between;margin-top:6px;padding-inline:6px;font-size:12px;color:var(--soft)}
+.nwx-tip{margin-top:8px;font-size:12px;color:#A1A1A6;text-align:center}
+.say{margin-top:26px;font-size:20px;line-height:1.5;font-weight:300;text-align:center}
+.fit{margin-top:18px;padding:18px 20px;border:0;border-radius:20px;background:#fff;box-shadow:var(--sh1);font-size:16px}
+.blk{margin-top:64px}
+.blk>h2,.chap h2{font-size:32px;line-height:1.06;font-weight:800;letter-spacing:-.025em}
+.blk>.sub,.chap>p{font-size:18px;line-height:1.55;font-weight:300;color:rgba(26,26,26,.62)}
+.map{padding:22px 20px 10px;border-radius:28px;background:#fff;box-shadow:var(--sh1)}
+.map svg{width:66%;filter:drop-shadow(0 16px 22px rgba(20,22,28,.16))}
+.legend li{border-color:rgba(0,0,0,.06)}
+.legend em{color:var(--soft)}
+.browmap{padding:18px;border-radius:28px;background:#fff;box-shadow:var(--sh1)}
+.sim{border-radius:30px;box-shadow:var(--sh2)}
+.manifesto{position:relative;z-index:0;margin:72px 0 0;padding:34px 0 0;background:none;color:var(--ink);text-align:center}
+.manifesto::after{content:'';position:absolute;top:0;left:50%;width:56px;height:3px;margin-left:-28px;border-radius:2px;background:var(--red)}
+.manifesto h2{font-size:36px;line-height:1.08;font-weight:800;letter-spacing:-.03em}
+.manifesto p{margin-top:16px;font-size:20px;line-height:1.5;font-weight:300;color:rgba(26,26,26,.62)}
+.chap{margin-top:72px}
+.chap .no{display:block;margin-bottom:6px;font-size:46px;line-height:1;font-weight:200;color:var(--red);font-variant-numeric:tabular-nums}
+.chap .row{gap:10px;margin-top:16px}
+.chap .row+.row{margin-top:10px}
+.ph{border-radius:22px;box-shadow:var(--sh1)}
+.vid{border:6px solid #fff;border-radius:36px;box-shadow:var(--sh2)}
+.chap .join{gap:3px;border-radius:26px;box-shadow:var(--sh1);background:#fff}
+.chap .join .ph{box-shadow:none}
+.gal{padding-bottom:26px}
+.gal img{border-radius:22px;box-shadow:var(--sh1)}
+.galnav{margin-top:0}
+.galnav button{border:0;background:#fff;box-shadow:var(--sh1)}
+.price{margin-top:56px;padding:28px 22px;border-radius:30px;background:#fff;box-shadow:var(--sh2);text-align:center}
+.price p{color:var(--soft)}
+.price b{margin:6px 0 10px;font-size:42px;font-weight:300;color:var(--red);letter-spacing:-.02em}
+.price .life{font-size:18px}
+.fine{color:var(--soft);text-align:center}
+.foot.stick{background:rgba(255,255,255,.74);border-top:1px solid rgba(0,0,0,.05)}
+.foot.stick p{color:var(--soft)}
+
+/* ייעוץ */
+.hours{font-size:16px;color:var(--ink)}
+.bands{gap:10px}
+.bands button{min-height:74px;border:0;border-radius:20px;background:#fff;box-shadow:var(--sh1)}
+.bands bdi{color:var(--soft)}
+.slots{gap:10px}
+.slots button{min-height:62px;border:0;border-radius:18px;background:#fff;box-shadow:var(--sh1)}
+.card{padding:22px;border:0;border-radius:26px;background:#fff;box-shadow:var(--sh1)}
+.card dt,.next li{color:var(--soft)}
+.card dd{color:var(--ink)}
+.hold{text-align:center;color:var(--red)}
+.tick{width:68px;height:68px;box-shadow:0 14px 28px rgba(30,123,80,.32)}
+.next{padding:20px 22px;border-radius:26px;background:#fff;box-shadow:var(--sh1)}
+.sheet{border-radius:30px 30px 0 0;box-shadow:0 -20px 50px rgba(20,22,28,.2)}
+.seg button{border:0;background:#EDEDF0}
+.seg [aria-checked=true]{background:var(--dark)}
+
+/* סורק: תמונת האזור במרכז הכרטיס */
+.sc-card .zone{margin-inline:auto;box-shadow:var(--sh1)}
+
+/* סורק: טבעת עם שנתות, קשת חיפוש שמקיפה אותה, מסגרת מעקב שנצמדת לאזור, חץ כיוון, והתמונה שעפה למקומה */
+#scFx{filter:blur(1.1px)}
+.sc-guide .g0{stroke:rgba(255,255,255,.5);stroke-width:1.5;stroke-dasharray:none;transition:stroke .25s,stroke-width .25s}
+.sc-guide .gt{fill:none;stroke:rgba(255,255,255,.55);stroke-width:7;stroke-dasharray:.2 2.3}
+.sc-guide .gs{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:9 91;filter:drop-shadow(0 0 6px rgba(255,255,255,.95));animation:orbit 2.2s linear infinite;transition:opacity .25s}
+.sc-guide .gp{fill:none;stroke:#fff;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
+.sc-guide.ping .gp{animation:ping .62s ease-out}
+.sc[data-st=track] .gs,.sc[data-st=lock] .gs,.sc[data-st=got] .gs{opacity:0}
+.sc[data-st=track] .g0{stroke:#fff;stroke-width:2.5}
+.sc[data-st=lock] .g0{stroke:rgba(255,140,140,.95);stroke-width:2.5}
+.sc[data-st=lock] .gt{stroke:rgba(255,140,140,.8)}
+@keyframes orbit{to{stroke-dashoffset:-100}}
+@keyframes ping{from{opacity:.95;transform:scale(1)}to{opacity:0;transform:scale(1.24)}}
+.sc-tgt{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:transform .17s linear,width .17s linear,height .17s linear,opacity .25s;--c:#fff;--l:13px;--t:2px}
+.sc-tgt.on{opacity:1}
+.sc[data-st=track] .sc-tgt,.sc[data-st=lock] .sc-tgt{--c:#FF6A6A}
+.sc-tgt b{position:absolute;top:7px;left:50%;transform:translateX(-50%);padding:1px 8px;border-radius:6px;background:rgba(0,0,0,.6);font-size:12px;font-weight:500;line-height:1.5;white-space:nowrap}
+.sc[data-st=track] .sc-tgt b,.sc[data-st=lock] .sc-tgt b{background:var(--hot)}
+.sc-arrow{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;pointer-events:none;opacity:0;transition:opacity .2s,transform .17s linear;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))}
+.sc-arrow.on{opacity:1}
+.sc-arrow svg{display:block;width:100%;height:100%;animation:nudge .8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(8px)}}
+.sc-fly{position:absolute;z-index:4;object-fit:cover;border-radius:50%;box-shadow:0 0 0 3px #fff,0 14px 34px rgba(0,0,0,.55);pointer-events:none}
+.sc-hud{gap:0;border-radius:14px;overflow:hidden;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.sc-hud div{min-width:98px;padding:5px 11px;border-inline-start:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.sc-hud div+div{border-top:1px solid rgba(255,255,255,.12)}
+.sc-hint{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.sc-card .wt i{animation-duration:4.2s}
+/* מסך נמוך (למשל בתוך דפדפן עם סרגלים): החלק התחתון קומפקטי כדי שהטבעת תקבל מקום */
+@media (max-height:700px){
+.sc-bottom{gap:8px;padding:56px 14px 10px}
+.sc-hint{min-height:34px;font-size:20px}
+.sc-strip li{aspect-ratio:auto;height:54px}
+#scShot{width:52px;height:52px}
+.sc-pip{top:66px;width:64px;border-radius:12px}
+.sc-hud{top:68px}
+.sc-hud div{min-width:88px;padding:3px 9px}
+.sc-hud b{font-size:14px}
+.sc-frame{inset:58px 10px 232px}
+}
+/* באתר: בלי כפתור ההדגמה ובלי הערות ההדגמה. מצב "התמונות התקבלו": בלי החלקים שתלויים באבחון ה-AI */
+.live #demoBtn,.live .sample{display:none!important}
+#resOk.wait>.stage,#resOk.wait>#nwBox,#resOk.wait>.ruler,#resOk.wait>.say,#resOk.wait>.fit,#resOk.wait>#mapBlk{display:none}
+#resWait .say{margin-top:18px}
+</style>
+<!-- דף האבחון הדיגיטלי של המרפאה: לא מקושר מהאתר ולא נסרק במנועי חיפוש. השרת: הסקריפט "HANA BI – אוטומציות ענן". -->
+<script>window.HB_API = "https://script.google.com/macros/s/AKfycbwA_Dzq0_8g8fZzb7GsW4Slzv3C1ZkjPPKtw4x8jUSuDUUm5LQbrmaC03KMfbaA9gP6Sw/exec";</script>
+<script src="js/norwood.js"></script>
+<script src="js/vision.js"></script>
+<script src="js/scanner.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+/* ---------- איורי ההנחיה לצילום ---------- */
+const svg = body => `<svg class="art" viewBox="0 0 200 200" aria-hidden="true">${body}</svg>`;
+const FACE = '<path class="ln" d="M48 100C38 98 38 122 50 124M152 100C162 98 162 122 150 124"/><path class="ln" d="M70 168C50 176 34 184 30 200M130 168C150 176 166 184 170 200"/>';
+const ART = {
+  bfront: svg(`<path class="ln" d="M48 96C48 48 76 30 100 30C124 30 152 48 152 96C152 140 130 172 100 172C70 172 48 140 48 96Z"/>${FACE}<path class="th" d="M52 86C64 62 82 56 100 56C118 56 136 62 148 86"/><path class="th" d="M74 112h16M110 112h16M100 120v14M88 150q12 8 24 0"/><path class="hs" d="M68 99Q80 91 92 97M108 97Q120 91 132 99"/>`),
+  bright: svg(`<path class="ln" d="M36 52v-16h16M148 36h16v16M164 148v16h-16M52 164h-16v-16"/><path class="hs" style="stroke-width:11" d="M52 92Q96 56 150 82"/><path class="ln" d="M62 124Q100 98 140 124Q100 142 62 124Z"/><circle class="ln" cx="101" cy="121" r="9"/>`),
+};
+ART.bleft = ART.bright.replace('viewBox="0 0 200 200"', 'viewBox="0 0 200 200" style="transform:scaleX(-1)"');
+/* אזור צילום: בשיער זו תמונת האזור של המרפאה, עם קרן סריקה ומסגרת שננעלת על האזור. בגבות זה איור קו. */
+const zoneHTML = (s, anim = true) => s.img
+  ? `<span class="zone"><img src="${s.img}" alt="">${anim ? `<i class="beam"></i><i class="lk brk" style="--x:${s.box[0]}%;--y:${s.box[1]}%;--w:${s.box[2]}%;--h:${s.box[3]}%"></i>` : ''}</span>`
+  : ART[s.id];
+
+/* ---------- תוכן לפי מסלול ---------- */
+const T = {
+  hair: {
+    lead: 'שלוש דקות מהטלפון: כמה פרטים, ארבע תמונות, וה-AI שלנו ממפה את מצב השיער שלך. בסוף אפשר לקבוע פגישת ייעוץ במרפאה.',
+    facts: [['3', 'דקות'], ['4', 'תמונות'], ['מיידית', 'התוצאה']],
+    q3: { label: 'מתי התחילה הנשירה?', options: ['בשנה האחרונה', 'לפני שנה עד 3 שנים', 'לפני 3 עד 5 שנים', 'לפני יותר מ-5 שנים'] },
+    photosTitle: 'סריקה של 4 אזורים',
+    photosSub: 'מפעילים את המצלמה פעם אחת. הסורק מנחה אותך בקול, מזהה את הראש ומצלם לבד כשהתמונה טובה.',
+    prep: ['אור טוב, עדיף מול חלון', 'שיער יבש, בלי כובע ובלי ג׳ל', 'הכי קל לבקש ממישהו לצלם אותך'],
+    shots: [
+      { id: 'hairline', short: 'קו שיער', title: 'מפרצים וקו שיער', angle: '0° מלפנים', tip: 'החזיקו את הטלפון מול הפנים והרימו את השיער מהמצח.', say: 'קו השיער. הביטו ישר למצלמה.', cue: 'הרימו את השיער מהמצח', cam: 'user', img: 'img/zone-hairline.jpg', box: [22, 9, 64, 40], need: 'face' },
+      { id: 'mid', short: 'אמצע הראש', title: 'אמצע הראש', angle: '45° מלמעלה', tip: 'הטו את הראש קדימה, עד שהמצלמה רואה את החלק העליון של הראש.', cam: 'user', img: 'img/zone-mid.jpg', box: [21, 13, 66, 35], need: 'tilt', say: 'אמצע הראש. הטו את הראש קדימה.', cue: 'הטו את הראש קדימה', faceKey: 'tilt' },
+      { id: 'crown', short: 'קודקוד', title: 'קודקוד', angle: '90° מבט על', tip: 'הרימו את הטלפון אל מעל הראש, כשהמצלמה פונה אל הקודקוד.', cam: 'environment', img: 'img/zone-crown.jpg', box: [26, 53, 56, 45], need: 'none', say: 'קודקוד. הרימו את הטלפון מעל הראש.', cue: 'הרימו את הטלפון מעל הראש', faceKey: 'above' },
+      { id: 'donor', short: 'עורף', title: 'עורף, האזור התורם', angle: '180° מאחור', tip: 'העבירו את הטלפון אל מאחורי הראש, בגובה האוזניים.', cam: 'environment', img: 'img/zone-donor.jpg', box: [26, 45, 56, 34], need: 'none', say: 'עורף. העבירו את הטלפון אל מאחורי הראש.', cue: 'העבירו את הטלפון אל העורף', faceKey: 'behind' },
+    ],
+    scan: ['בודקים חדות ותאורה', 'ממפים את קו השיער והמפרצים', 'מעריכים צפיפות באמצע הראש ובקודקוד', 'בודקים את האזור התורם בעורף', 'מסכמים את האבחון'],
+    zones: [['hairline', 'קו השיער'], ['temples', 'מפרצים'], ['mid', 'אמצע הראש'], ['crown', 'קודקוד'], ['donor', 'אזור תורם']],
+    sev: ['מלא', 'דלילות קלה', 'דלילות בינונית', 'התקרחות'],
+    priceLabel: 'טווח המחירים להשתלת שיער במרפאה', price: '16,000–20,000 ₪', priceNote: 'המחיר הסופי נקבע בפגישת הייעוץ, לפי כמות הזקיקים והאזורים.',
+    galTitle: 'שינוי טבעי ומדויק',
+    gallery: [['img/r/ba-3.jpg', 'לפני ההשתלה, חודש אחריה ו-8 חודשים אחריה, מבט מלפנים', '900/896'], ['img/r/ba-2.jpg', 'לפני ואחרי השתלת שיער, מבט מלפנים', '900/891'], ['img/r/ba-1.jpg', 'לפני ואחרי השתלת שיער, מבט מהצד', '4/5']],
+    stories: [
+      { title: 'צפיפות של 80 זקיקים לסמ״ר', text: 'המטרה היא צפיפות. ההשתלה נעשית במחטים מדויקות, ושומרים שלא יישארו צלקות או סימנים, כדי ליצור מראה טבעי לחלוטין.', rows: [
+        { kind: 'pair', media: [{ src: 'img/p/case-a-before.jpg', alt: 'מטופל לפני ההשתלה, מבט מלמעלה על המפרצים', tag: 'לפני' }, { src: 'img/p/case-a-day.jpg', alt: 'אותו מטופל ביום ההשתלה, עם הזקיקים המושתלים בצפיפות', tag: 'יום ההשתלה' }] },
+        { kind: 'one', media: [{ video: 'vid/case-a-after.mp4', src: 'img/p/case-a-after.jpg', alt: 'אותו מטופל שנה אחרי ההשתלה, מרים את השיער ומראה קו שיער מלא', tag: 'שנה אחרי' }] },
+      ] },
+      { title: 'שומרים על האזור התורם', text: 'ההחלמה מהירה: תוך 10 ימים חוזרים למראה רגיל, ללא סימנים וללא צלקות, ולשגרה מלאה.', rows: [
+        { kind: 'one wide', media: [{ src: 'img/p/case-b-6.jpg', alt: 'האזור התורם בעורף, 10 ימים אחרי ההשתלה', tag: 'האזור התורם, 10 ימים אחרי' }] },
+        { kind: 'three', media: [{ src: 'img/p/case-b-3.jpg', alt: 'מטופל 10 ימים אחרי ההשתלה, צילום במראה' }, { src: 'img/p/case-b-4.jpg', alt: 'אותו מטופל 10 ימים אחרי ההשתלה, מבט מלמעלה' }, { src: 'img/p/case-b-5.jpg', alt: 'אותו מטופל 10 ימים אחרי ההשתלה, מבט מלפנים' }] },
+      ] },
+      { title: 'לפני ואחרי', text: 'אותו מטופל, 8 חודשים אחרי ההשתלה: קו שיער מלא, מדויק וטבעי.', rows: [
+        { kind: 'pair join', media: [{ src: 'img/p/case-b-1.jpg', alt: 'המטופל לפני ההשתלה, עם סימון של קו השיער המתוכנן', tag: 'לפני' }, { src: 'img/p/case-b-7.jpg', alt: 'אותו מטופל 8 חודשים אחרי ההשתלה, עם קו שיער מלא', tag: '8 חודשים אחרי' }] },
+      ] },
+    ],
+    bookSub: 'בפגישה בודקים את הקרקפת מקרוב, מתכננים יחד את קו השיער ונותנים הצעת מחיר מדויקת.',
+    fit: { likely: 'לפי התמונות, יש התאמה טובה להשתלת שיער. את ההתאמה הסופית קובעים בבדיקה במרפאה.', possible: 'לפי התמונות, השתלת שיער יכולה להתאים לך. בבדיקה במרפאה נדע בוודאות.', unclear: 'מהתמונות קשה לקבוע אם השתלה מתאימה. בבדיקה במרפאה בוחנים את זה מקרוב.' },
+  },
+  brows: {
+    lead: 'שלוש דקות מהטלפון: כמה פרטים, שלוש תמונות, וה-AI שלנו ממפה את צפיפות הגבות שלך. בסוף אפשר לקבוע פגישת ייעוץ במרפאה.',
+    facts: [['3', 'דקות'], ['3', 'תמונות'], ['מיידית', 'התוצאה']],
+    q3: { label: 'נעשה בעבר קעקוע גבות או מיקרובליידינג?', yn: true },
+    photosTitle: 'עכשיו מצלמים 3 תמונות',
+    photosSub: 'לפני כל תמונה נראה לך בדיוק מה לצלם.',
+    prep: ['אור טוב, עדיף מול חלון', 'בלי איפור ובלי עיפרון בגבות', 'שיער אסוף מהמצח'],
+    shots: [
+      { id: 'bfront', short: 'הפנים מלפנים', title: 'הפנים מלפנים', tip: 'מבט ישר למצלמה מגובה העיניים, כך ששתי הגבות נראות במלואן.', cam: 'user' },
+      { id: 'bright', short: 'גבה ימין', title: 'תקריב של גבה ימין', tip: 'קרבו את המצלמה עד שהגבה הימנית ממלאת את רוב התמונה.', cam: 'user' },
+      { id: 'bleft', short: 'גבה שמאל', title: 'תקריב של גבה שמאל', tip: 'אותו דבר בצד השני: הגבה השמאלית ממלאת את רוב התמונה.', cam: 'user' },
+    ],
+    scan: ['בודקים חדות ותאורה', 'ממפים את צורת הגבות', 'מעריכים צפיפות בראש, בגוף ובזנב', 'משווים בין שני הצדדים', 'מסכמים את האבחון'],
+    sev: ['מלא', 'דלילות קלה', 'דלילות בינונית', 'חסר'],
+    priceLabel: 'טווח המחירים להשתלת גבות במרפאה', price: '11,000–14,000 ₪', priceNote: 'המחיר הסופי נקבע בפגישת הייעוץ, לפי העיצוב וכמות הזקיקים.',
+    galTitle: 'תוצאות מהמרפאה',
+    gallery: [['img/brow-before.jpg', 'גבה לפני השתלה, עם סימון העיצוב המתוכנן'], ['img/brow-after.jpg', 'אותה גבה אחרי ההשתלה, מלאה וטבעית'], ['img/brow-design.jpg', 'מדידה ועיצוב הגבה במרפאה לפני ההשתלה']],
+    bookSub: 'בפגישה מעצבים יחד את צורת הגבה שמתאימה לפנים שלך, בודקים את האזור התורם ונותנים הצעת מחיר מדויקת.',
+    fit: { likely: 'לפי התמונות, יש התאמה טובה להשתלת גבות. את ההתאמה הסופית קובעים בבדיקה במרפאה.', possible: 'לפי התמונות, השתלת גבות יכולה להתאים לך. בבדיקה במרפאה נדע בוודאות.', unclear: 'מהתמונות קשה לקבוע אם השתלה מתאימה. בבדיקה במרפאה בוחנים את זה מקרוב.' },
+  },
+};
+const BANDS = [['am', 'שעות הבוקר', '10:00–13:00'], ['noon', 'שעות הצהריים', '13:00–17:00'], ['pm', 'שעות הערב', '17:00–20:00'], ['fri', 'ימי שישי', '9:00–13:00']];
+const DONOR_SEV = ['צפוף', 'טוב', 'דליל', 'דליל מאוד'];
+const SEV_COLOR = ['#E4E6EB', '#F2B4B4', '#E05656', '#B60F0F'];
+/* סולם נורווד כשבעה ראשים במבט מלמעלה (המצח למעלה): האזור הבהיר הוא האזור שהתקרח */
+const NORWOOD = ['', 'בלי נסיגה משמעותית של קו השיער.', 'נסיגה קלה במפרצים.', 'נסיגה ברורה במפרצים, לפעמים עם תחילת דלילות בקודקוד.', 'נסיגה קדמית והתקרחות בקודקוד, עם פס שיער שמפריד ביניהן.', 'האזור הקדמי והקודקוד מתקרבים זה לזה, והפס שביניהם דליל.', 'האזור הקדמי והקודקוד התחברו לאזור אחד.', 'נשאר שיער בצדדים ובעורף בלבד.'];
+const LUDWIG = ['', 'דלילות קלה לאורך השביל, וקו השיער הקדמי שמור.', 'דלילות ברורה לאורך השביל ובקודקוד.', 'דלילות נרחבת בכל החלק העליון של הראש.'];
+const BROW = ['', 'גבות מלאות, בצפיפות אחידה.', 'דלילות קלה בחלק מהגבה.', 'דלילות בינונית, עם אזורים שחסר בהם שיער.', 'דלילות משמעותית לאורך רוב הגבה.'];
+const FALLBACK = {
+  hair: { usable: true, scale: 'norwood', stage: 3, zones: { hairline: 2, temples: 3, mid: 1, crown: 1, donor: 0 }, summary: 'נראית נסיגה ברורה במפרצים ודלילות בקו השיער הקדמי. אמצע הראש והקודקוד עדיין מכוסים ברובם, והאזור התורם בעורף נראה צפוף.', candidate: 'likely' },
+  brows: { usable: true, level: 3, zones: { right_head: 1, right_body: 1, right_tail: 3, left_head: 1, left_body: 2, left_tail: 3 }, summary: 'גוף הגבות מלא יחסית, והדלילות מתרכזת בזנב של שתי הגבות. יש הבדל קל בין הצדדים.', candidate: 'likely' },
+};
+
+/* ---------- מצב ---------- */
+const BLANK = () => ({ track: 'hair', step: 'welcome', phone: '', consent: false, name: '', age: '', q1: null, q1t: '', q2: null, q2t: '', q3: null, shot: 0, fromReview: false, result: null, sampleWhy: '', band: null, day: null, time: null, holdUntil: 0, booked: false, callback: false, token: '', requested: false });
+let S = BLANK();
+let photos = [];          // {blob, url, note}
+let demoCode = '';
+/* בתוך אפליקציית Claude בטלפון הדף מוצג בלי גישה למצלמה חיה (רק צילום תמונה בודדת). שם לא מציעים את הסורק מראש. */
+const UA = navigator.userAgent || '';
+const IN_APP = !!window.claude && ((/iPhone|iPad|iPod/.test(UA) && !/Safari\//.test(UA)) || /; wv\)/.test(UA));
+let liveCam = !!navigator.mediaDevices?.getUserMedia && !IN_APP;
+let timers = [];
+const shots = () => T[S.track].shots;
+const first = () => (S.name.trim().split(/\s+/)[0] || '');
+
+/* ---------- שכבת השרת. באתר (כשמוגדרת window.HB_API) כל פעולה היא קריאה לשרת המרפאה. בלי כתובת זו תצוגת הדגמה, והכול מדומה ---------- */
+const LIVE = typeof window.HB_API === 'string' ? window.HB_API : '';
+document.documentElement.classList.toggle('live', !!LIVE);
+const sampleP = !LIVE && window.claude?.use ? window.claude.use('sample').catch(() => null) : Promise.resolve(null);
+let scanAbort = null;
+async function post(a, data = {}) {
+  let j = null;
+  try { const r = await fetch(LIVE, { method: 'POST', body: JSON.stringify({ hb: 'check', a, token: S.token || '', ...data }) }); j = await r.json(); } catch { j = null; }
+  if (!j || typeof j !== 'object') return { ok: false, why: 'net' };
+  if (j.why === 'session' && a !== 'code' && a !== 'verify') { S.token = ''; go('phone'); $('#ePhone').textContent = 'הכניסה פגה. נכנסים שוב עם קוד חדש, והפרטים שמילאת נשמרו.'; }
+  return j;
+}
+const WHY = { rate: 'ביקשת כמה קודים ברצף. אפשר לנסות שוב בעוד חצי שעה.', shabbat: 'האבחון הדיגיטלי סגור בשבת. נשמח לראות אותך במוצאי שבת.', busy: 'יש כרגע עומס. נסו שוב בעוד כמה דקות.', phone: 'המספר לא נראה כמו נייד ישראלי. בדקו שיש 10 ספרות והוא מתחיל ב-05.', send: 'לא הצלחנו לשלוח את הקוד לוואטסאפ של המספר הזה. בדקו את המספר ונסו שוב.', net: 'אין חיבור לשרת. בדקו את האינטרנט ונסו שוב.' };
+const whyText = r => WHY[r?.why] || 'משהו השתבש. נסו שוב בעוד רגע.';
+const profile = () => ({ name: S.name, age: S.age, q1: S.q1, q1t: S.q1t, q2: S.q2, q2t: S.q2t, q3: S.q3, track: S.track });
+/* לפני העלאה: התמונה מוקטנת ל-1400 פיקסלים ונשמרת כ-JPEG */
+const shrink = blob => new Promise(res => {
+  const im = new Image(), u = URL.createObjectURL(blob);
+  im.onload = () => { const k = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight)), c = el('canvas', { width: Math.round(im.naturalWidth * k), height: Math.round(im.naturalHeight * k) }); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', .85)); };
+  im.onerror = () => { URL.revokeObjectURL(u); res(''); }; im.src = u;
+});
+async function liveAnalyze() {
+  const fail = note => ({ usable: false, quality_note: note });
+  const pr = await post('profile', profile());
+  if (!pr.ok) return pr.why === 'session' ? null : fail('שמירת הפרטים לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב.');
+  for (let i = 0; i < photos.length; i++) {
+    const p = photos[i]; if (!p || p.up) continue;
+    const data = await shrink(p.blob); if (!data) return fail('אחת התמונות לא נקראה. צלמו אותה שוב.');
+    let r = await post('photo', { i, id: shots()[i].id, data });
+    if (!r.ok && r.why === 'net') r = await post('photo', { i, id: shots()[i].id, data });
+    if (!r.ok) return r.why === 'session' ? null : fail('העלאת התמונות לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב.');
+    p.up = true;
+  }
+  const r = await post('analyze');
+  if (r.ok && r.result && typeof r.result === 'object') return normalize(r.result);
+  if (r.ok && r.pending) return { pending: true };          // ה-AI לא זמין: התמונות נשמרו ועוברות לבדיקה של המרפאה
+  return r.why === 'session' ? null : fail('הניתוח לא הצליח כרגע. נסו שוב בעוד רגע.');
+}
+const api = {
+  async sendCode() { if (LIVE) return post('code', { phone: S.phone, track: S.track }); await wait(650); demoCode = String(Math.floor(100000 + Math.random() * 900000)); return { ok: true }; },
+  async verify(code) {
+    if (LIVE) { const r = await post('verify', { phone: S.phone, code, track: S.track }); if (r.ok) S.token = r.token; return r; }
+    await wait(450); return { ok: code === demoCode };
+  },
+  async analyze() {
+    if (LIVE) return liveAnalyze();
+    const fb = why => ({ ...FALLBACK[S.track], sample: why });
+    const sample = await Promise.race([sampleP, wait(4000).then(() => null)]);
+    if (!sample) return fb('בתצוגה הזו ה-AI לא זמין, ולכן מוצג אבחון לדוגמה.');
+    const caps = await sample.limits().catch(() => null);
+    if (!caps?.images) return fb('בתצוגה הזו אי אפשר לשלוח תמונות ל-AI, ולכן מוצג אבחון לדוגמה.');
+    scanAbort = new AbortController();
+    try {
+      const imgs = photos.filter(Boolean).slice(0, caps.images.maxCount).map(p => p.blob);
+      const raw = await sample.json(prompt(imgs.length), { images: imgs, signal: scanAbort.signal });
+      return normalize(raw);
+    } catch (e) {
+      if (e?.code === 'not_granted') return fb('השימוש ב-AI לא אושר בתצוגה הזו, ולכן מוצג אבחון לדוגמה.');
+      if (e?.code === 'cancelled') return fb('הניתוח הופסק, ולכן מוצג אבחון לדוגמה.');
+      if (e?.code === 'rate_limited') return fb('ה-AI עמוס כרגע, ולכן מוצג אבחון לדוגמה.');
+      return fb('ה-AI לא החזיר תשובה, ולכן מוצג אבחון לדוגמה.');
+    }
+  },
+  async slots(band) {            // באתר: מועדים פנויים מהיומן של המרפאה. בהדגמה: עד שלושה מועדים קרובים בחלק היום שנבחר
+    if (LIVE) { const r = await post('slots', { band }); return r.ok && Array.isArray(r.slots) ? r.slots : []; }
+    const out = [], d = new Date(); d.setHours(12, 0, 0, 0);
+    const times = { am: ['10:00', '11:30'], noon: ['13:30', '15:00'], pm: ['17:30', '19:00'], fri: ['9:30', '11:00'] }[band] || [];
+    for (let i = 0; out.length < 3 && i < 21 && times.length; i++) {
+      d.setDate(d.getDate() + 1);
+      const wd = d.getDay(), iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      if (band === 'fri') { if (wd === 5) for (const t of times) if (out.length < 3) out.push({ iso, time: t }); }
+      else if (wd <= 4) out.push({ iso, time: times[out.length % 2] });
+    }
+    return out;
+  },
+  async pay() { await wait(1200); return { ok: true }; },
+  async book() { await wait(700); return { ok: true }; },
+};
+
+function prompt(n) {
+  const age = S.age || 'unknown';
+  if (S.track === 'brows') return `You are assisting the intake team of an eyebrow-transplant clinic. Attached are ${n} phone photos of one adult (age ${age}), in this order: full face from the front, close-up of one eyebrow, close-up of the other eyebrow. Some may be missing.
+
+Give a preliminary visual impression of eyebrow density for the clinic's staff to review. It is not a medical diagnosis.
+
+Reply with only one JSON object and no other text, in exactly this shape:
+{"usable":true,"quality_note":"","level":2,"zones":{"left_head":0,"left_body":1,"left_tail":2,"right_head":0,"right_body":1,"right_tail":2},"summary":"","candidate":"likely"}
+
+Rules:
+- usable: false when the photos do not clearly show a person's eyebrows. Then put in quality_note one short Hebrew sentence saying what to photograph again.
+- level: overall sparseness, 1 = full brows, 2 = mild, 3 = moderate, 4 = significant.
+- zones: "left" and "right" mean the left and right side of the FIRST photo as you look at it. head = the inner part near the nose, body = the middle, tail = the outer end. 0 = full, 1 = mild thinning, 2 = moderate thinning, 3 = missing. Use null for a part no photo shows.
+- summary: two or three short sentences in Hebrew, addressed to the person ("אצלך", "שלך"), plain and warm, describing only what the photos show. No promises about results, no graft counts, no prices.
+- candidate: "likely", "possible" or "unclear": how suitable an eyebrow transplant looks from the photos alone.
+- quality_note: empty string when the photos are fine; otherwise one short Hebrew sentence.`;
+  return `You are assisting the intake team of a hair-restoration clinic. Attached are ${n} phone photos of one adult (age ${age}), in this order: front hairline and temples, mid-scalp seen from above with the head tilted forward, crown seen from above, back of the head (donor area). Some may be missing.
+
+Give a preliminary visual impression of the hair-loss pattern for the clinic's staff to review. It is not a medical diagnosis.
+
+Reply with only one JSON object and no other text, in exactly this shape:
+{"usable":true,"quality_note":"","scale":"norwood","stage":3,"zones":{"hairline":2,"temples":3,"mid":1,"crown":1,"donor":0},"summary":"","candidate":"likely"}
+
+Rules:
+- usable: false when the photos do not clearly show a person's scalp and hair. Then put in quality_note one short Hebrew sentence saying what to photograph again.
+- scale and stage: "norwood" with stage 1-7 for a receding or balding pattern; "ludwig" with stage 1-3 for diffuse thinning along the parting with a preserved front hairline.
+- zones: 0 = full, 1 = mild thinning, 2 = moderate thinning, 3 = bald or very sparse. For donor: 0 = dense, 3 = very sparse. mid = the top of the head between the hairline and the crown. Use null for a zone no photo shows.
+- summary: two or three short sentences in Hebrew, addressed to the person ("אצלך", "שלך"), plain and warm, describing only what the photos show. Use these zone names: קו השיער, מפרצים, אמצע הראש (mid), קודקוד (crown), עורף. No promises about results, no graft counts, no prices.
+- candidate: "likely", "possible" or "unclear": how suitable a hair transplant looks from the photos alone.
+- quality_note: empty string when the photos are fine; otherwise one short Hebrew sentence.`;
+}
+const int = (v, min, max, def) => { const n = Math.round(Number(v)); return Number.isFinite(n) && v !== null && v !== '' ? Math.min(max, Math.max(min, n)) : def; };
+function normalize(r) {
+  const fb = FALLBACK[S.track];
+  if (!r || typeof r !== 'object') return { ...fb, sample: 'ה-AI לא החזיר תשובה, ולכן מוצג אבחון לדוגמה.' };
+  const z = r.zones && typeof r.zones === 'object' ? r.zones : {};
+  const out = { usable: r.usable !== false, quality_note: String(r.quality_note || '').slice(0, 240), summary: String(r.summary || '').slice(0, 700), candidate: ['likely', 'possible', 'unclear'].includes(r.candidate) ? r.candidate : 'unclear', zones: {} };
+  for (const k of Object.keys(fb.zones)) out.zones[k] = int(z[k], 0, 3, null);
+  if (S.track === 'brows') out.level = int(r.level, 1, 4, 2);
+  else { out.scale = r.scale === 'ludwig' ? 'ludwig' : 'norwood'; out.stage = int(r.stage, 1, out.scale === 'ludwig' ? 3 : 7, 3); }
+  return out;
+}
+
+/* ---------- ניווט ---------- */
+const RAIL = { phone: 0, code: 0, details: 0, health: 1, photos: 2, shot: 2, review: 2, scan: 3, result: 3, book: 4, pay: 4, done: 4 };
+const CAN_BACK = ['phone', 'code', 'health', 'photos', 'shot', 'review', 'book', 'pay'];
+function go(step) {
+  timers.forEach(clearInterval); timers = [];
+  $('#wa').hidden = true;
+  S.step = step; try { sessionStorage.setItem('hb-check', JSON.stringify(S)); } catch { /* בלי שמירה */ }
+  $$('.scr').forEach(s => { s.hidden = s.dataset.s !== step; });
+  $('#app').classList.toggle('lab', step === 'scan');
+  $('#rail').hidden = step === 'welcome';
+  $$('#rail li').forEach((li, i) => { li.className = i < RAIL[step] ? 'done' : i === RAIL[step] ? 'now' : ''; if (i === RAIL[step]) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+  $('#back').hidden = !CAN_BACK.includes(step) || (step === 'book' && !S.result);
+  enter[step]?.();
+  window.scrollTo(0, 0);
+  $(`.scr[data-s="${step}"] h1:not([hidden])`)?.focus({ preventScroll: true });
+}
+function back() {
+  const s = S.step;
+  if (s === 'phone') return go('welcome');
+  if (s === 'code') return go('phone');
+  if (s === 'health') return go('details');
+  if (s === 'photos') return go('health');
+  if (s === 'shot') { if (S.fromReview) { S.fromReview = false; return go('review'); } if (S.shot > 0) { S.shot--; return go('shot'); } return go('photos'); }
+  if (s === 'review') { S.shot = shots().length - 1; return go('shot'); }
+  if (s === 'book') return go('result');
+  if (s === 'pay') return go('book');
+}
+const fmtPhone = d => d.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3');
+const dateOf = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d, 12); };
+const DF = (o) => new Intl.DateTimeFormat('he-IL', o);
+
+/* ---------- כניסה לכל מסך ---------- */
+const enter = {
+  welcome() {
+    const t = T[S.track];
+    $('#wLead').textContent = t.lead;
+    $('#wFacts').replaceChildren(...t.facts.map(([b, s]) => el('div', {}, el('b', { textContent: b }), el('span', { textContent: s }))));
+  },
+  phone() { $('#phone').value = S.phone ? fmtPhone(S.phone) : ''; $('#consent').checked = S.consent; $('#ePhone').textContent = ''; },
+  code() {
+    $('#codeTo').textContent = fmtPhone(S.phone); $('#code').value = ''; $('#eCode').textContent = '';
+    let left = 30; const b = $('#resend');
+    const tick = () => { b.disabled = left > 0; b.textContent = left > 0 ? `אפשר לשלוח שוב בעוד ${left} שניות` : 'לא הגיע? שליחה חוזרת'; left--; };
+    tick(); timers.push(setInterval(tick, 1000));
+    setTimeout(() => { if (S.step === 'code' && demoCode) { $('#waCode').textContent = demoCode; $('#wa').hidden = false; } }, 1100);
+  },
+  details() { $('#name').value = S.name; $('#age').value = S.age; $('#eDetails').textContent = ''; },
+  health() {
+    const q3 = T[S.track].q3; $('#q3l').textContent = q3.label;
+    const box = $('#q3box'); box.className = q3.yn ? 'yn' : 'chips'; box.setAttribute('role', 'radiogroup'); box.setAttribute('aria-labelledby', 'q3l'); box.dataset.q = 'q3';
+    const opts = q3.yn ? [['yes', 'כן'], ['no', 'לא']] : q3.options.map(o => [o, o]);
+    box.replaceChildren(...opts.map(([v, label], i) => el('button', { type: 'button', id: 'q3o' + i, textContent: label, role: 'radio' })));
+    $$('button', box).forEach((b, i) => { b.dataset.v = opts[i][0]; });
+    for (const q of ['q1', 'q2', 'q3']) paintQ(q);
+    $('#q1t').value = S.q1t; $('#q2t').value = S.q2t; $('#eHealth').textContent = '';
+  },
+  photos() {
+    const t = T[S.track], hair = S.track === 'hair'; $('#phTitle').textContent = t.photosTitle; $('#phSub').textContent = t.photosSub;
+    $('#phList').classList.toggle('three', t.shots.length === 3);
+    $('#phList').replaceChildren(...t.shots.map(s => { const li = el('li'); li.innerHTML = zoneHTML(s); li.append(el('b', { textContent: s.short })); if (s.angle) li.append(el('small', { textContent: s.angle })); return li; }));
+    $('#phPrep').replaceChildren(...t.prep.map(p => el('li', { textContent: p })));
+    const scan = hair && liveCam;                       // סורק חי רק במקום שבו יש גישה למצלמה חיה
+    $('#phSub').textContent = hair && !scan ? 'מצלמים אזור אחרי אזור. לכל אזור נראה לך מה לצלם, והמערכת בודקת כל תמונה.' : t.photosSub;
+    $('#phScan').hidden = $('#phManual').hidden = !scan; $('#phStart').hidden = scan;
+    const n = $('#phNote'); n.hidden = !(hair && !scan);
+    n.textContent = window.claude
+      ? 'הסורק החי צריך גישה למצלמה חיה, ובתוך אפליקציית Claude אין גישה כזו. כדי לראות אותו: כפתור השיתוף למעלה, העתקת הקישור, ופתיחה ב-Safari או ב-Chrome. כאן ממשיכים בצילום מודרך.'
+      : 'לא התקבלה גישה למצלמה חיה. אפשר לאשר אותה בהגדרות הדפדפן ולרענן, או להמשיך בצילום מודרך.';
+  },
+  shot() { paintShot(); },
+  review() {
+    $('#revGrid').replaceChildren(...shots().map((s, i) => {
+      const b = el('button', { type: 'button' }, el('img', { src: photos[i].url, alt: '' }), el('span', { textContent: s.short }));
+      b.setAttribute('aria-label', `${s.title}: צילום מחדש`);
+      b.onclick = () => { S.shot = i; S.fromReview = true; go('shot'); };
+      return el('li', {}, b);
+    }));
+  },
+  scan() { runScan(); },
+  result() { paintResult(); },
+  book() {
+    $('#bookSub').textContent = T[S.track].bookSub; $('#eBook').textContent = '';
+    if (LIVE) { $('#bookPay').textContent = 'הפגישה כרוכה בדמי ייעוץ של 44 ₪. אחרי שליחת הבקשה יישלח אליך בוואטסאפ קישור לתשלום, ועם התשלום הפגישה מאושרת.'; $('#bookBtn').textContent = 'שליחת בקשה לפגישה'; }
+    let turn = 0, got = { band: null, list: [] };          // המועדים נטענים פעם אחת לכל חלק של היום
+    const paint = async () => {
+      const mine = ++turn;
+      $('#bands').replaceChildren(...BANDS.map(([k, label, range], i) => {
+        const b = el('button', { type: 'button', id: 'band' + i }, el('b', { textContent: label }), el('bdi', { dir: 'ltr', textContent: range }));
+        b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(k === S.band));
+        b.onclick = () => { if (S.band !== k) { S.band = k; S.day = S.time = null; S.holdUntil = 0; } paint(); };
+        return b;
+      }));
+      if (S.band !== got.band) {
+        if (LIVE && S.band) $('#slots').replaceChildren(el('p', { className: 'sub', textContent: 'בודקים ביומן של המרפאה…' }));
+        const band = S.band, fresh = band ? await api.slots(band) : [];
+        if (mine !== turn || S.step !== 'book') return;
+        got = { band, list: fresh };
+        if (LIVE) $('#eBook').textContent = band && !fresh.length ? 'אין כרגע מועדים פנויים בחלק הזה של היום. אפשר לבחור חלק אחר.' : '';
+      }
+      const list = got.list;
+      $('#slots').replaceChildren(...list.map((sl, i) => {
+        const b = el('button', { type: 'button', id: 'slot' + i }, el('span', { textContent: DF({ weekday: 'long', day: 'numeric', month: 'long' }).format(dateOf(sl.iso)) }), el('b', { textContent: sl.time }));
+        b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(sl.iso === S.day && sl.time === S.time));
+        b.onclick = () => { S.day = sl.iso; S.time = sl.time; S.holdUntil = 0; paint(); };
+        return b;
+      }));
+      $('#bookBtn').disabled = !(S.day && S.time);
+    };
+    paint();
+  },
+  pay() {
+    if (!S.day || !S.time) return go('book');
+    $('#payWhen').textContent = `${DF({ weekday: 'long', day: 'numeric', month: 'long' }).format(dateOf(S.day))}, בשעה ${S.time}`;
+    if (S.holdUntil < Date.now()) S.holdUntil = Date.now() + 10 * 60000;
+    const tick = () => {
+      const left = Math.ceil((S.holdUntil - Date.now()) / 1000);
+      if (left <= 0) { S.time = null; S.holdUntil = 0; go('book'); $('#eBook').textContent = 'הזמן לשמירת המועד נגמר. אפשר לבחור אותו שוב.'; return; }
+      $('#payHold').textContent = `המועד שמור לך לעוד ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} דקות`;
+    };
+    tick(); timers.push(setInterval(tick, 1000));
+  },
+  done() {
+    const n = first();
+    $('#doneName').textContent = S.name || fmtPhone(S.phone);
+    if (S.callback) {
+      $('#doneTitle').textContent = n ? `${n}, קיבלנו את הבקשה` : 'קיבלנו את הבקשה';
+      $('#doneSub').textContent = 'נציג של המרפאה יחזור אליך טלפונית כדי לתאם פגישת ייעוץ.';
+      $('#doneCard').hidden = true; $('#doneFoot').hidden = true; $('#doneNext').hidden = true; return;
+    }
+    const d = dateOf(S.day);
+    $('#doneWhen').textContent = `${DF({ weekday: 'long', day: 'numeric', month: 'long' }).format(d)}, בשעה ${S.time}`;
+    $('#doneCard').hidden = false; $('#doneFoot').hidden = false; $('#doneNext').hidden = false;
+    if (S.requested) {            // בקשה לפגישה: עדיין לא נקבעה, כי דמי הייעוץ עוד לא שולמו
+      $('#doneTitle').textContent = n ? `${n}, הבקשה התקבלה` : 'הבקשה התקבלה';
+      $('#doneSub').textContent = 'נציג של המרפאה שולח אליך בוואטסאפ קישור לתשלום דמי הייעוץ. עם התשלום הפגישה מאושרת.';
+      $('#doneWhenL').textContent = 'מועד מבוקש'; $('#donePaid').textContent = '44 ₪, בקישור שיישלח בוואטסאפ'; $('#gcal').hidden = true;
+      $('#doneNext').replaceChildren(...[['עכשיו', 'קישור לתשלום דמי הייעוץ מגיע אליך בוואטסאפ.'], ['אחרי התשלום', 'אישור הפגישה, ותזכורת יום לפני.'], ['בפגישה', 'בדיקה מקרוב, תכנון אישי והצעת מחיר מדויקת.']].map(([b, s]) => el('li', {}, el('b', { textContent: b }), s)));
+      return;
+    }
+    $('#doneTitle').textContent = n ? `${n}, הפגישה נקבעה` : 'הפגישה נקבעה';
+    $('#doneSub').textContent = 'אישור עם כל הפרטים יישלח אליך בוואטסאפ, ותזכורת תגיע יום לפני הפגישה.';
+    $('#gcal').hidden = false;
+    const p = n => String(n).padStart(2, '0'); const [h, m] = S.time.split(':').map(Number);
+    const stamp = hh => `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}T${p(hh)}${p(m)}00`;
+    $('#gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('פגישת ייעוץ במרפאת HANA BI') + `&dates=${stamp(h)}/${stamp(h + 1)}&ctz=Asia/Jerusalem&location=` + encodeURIComponent('פאול גרונינגר 4, ראשון לציון');
+  },
+};
+
+/* ---------- שאלון ---------- */
+function paintQ(q) {
+  $$(`[data-q="${q}"] button`).forEach(b => b.setAttribute('aria-checked', String(S[q] === b.dataset.v)));
+  if (q !== 'q3') $(`#${q}w`).hidden = S[q] !== 'yes';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-q] button'); if (!b) return;
+  const q = b.closest('[data-q]').dataset.q; S[q] = b.dataset.v; paintQ(q); $('#eHealth').textContent = '';
+});
+
+/* ---------- צילום ---------- */
+const SEEN = { ok: 'זיהינו את הראש בתמונה', okface: 'זיהינו את הפנים בתמונה',
+  noface: 'לא זיהינו פנים בתמונה. צלמו מלפנים, מגובה העיניים.', nohead: 'לא זיהינו ראש בתמונה. כדאי לצלם שוב, מקרוב יותר.', face: 'בתמונה רואים פנים. לאזור הזה מצלמים את הראש מלמעלה או מאחור.' };
+function paintShot() {
+  const list = shots(), s = list[S.shot], ph = photos[S.shot];
+  $('#shotCount').textContent = `${s.img ? 'אזור' : 'תמונה'} ${S.shot + 1} מתוך ${list.length}${s.angle ? ', ' + s.angle : ''}`;
+  $('#shotTitle').textContent = s.title; $('#shotTip').textContent = s.tip;
+  $('#cam').setAttribute('capture', s.cam);
+  const f = $('#frame');
+  if (ph) { f.innerHTML = `<div class="mini">${zoneHTML(s, false)}</div>`; f.prepend(el('img', { src: ph.url, alt: `התמונה שצולמה: ${s.title}` })); }
+  else f.innerHTML = zoneHTML(s);
+  const good = ph && (ph.seen === 'ok' || ph.seen === 'okface'), warn = ph && ph.seen && !good ? SEEN[ph.seen] : '';
+  $('#shotSeen').hidden = !(ph && (good || ph.seen === 'checking')); $('#shotSeen').textContent = good ? '✓ ' + SEEN[ph.seen] : 'בודקים את התמונה…';
+  const note = [warn, ph?.note].filter(Boolean).join(' ');
+  $('#shotNote').hidden = !note; $('#shotNote').textContent = note;
+  $('#camBtn').hidden = $('#galBtn').hidden = !!ph;
+  $('#shotNext').hidden = $('#retake').hidden = !ph;
+}
+/* בדיקה על המכשיר של תמונה שצולמה ידנית: יש בה פנים או ראש, לפי מה שהאזור דורש */
+async function checkPhoto(i) {
+  const ph = photos[i], s = shots()[i]; if (!ph || !window.HBVision) return;
+  ph.seen = 'checking'; if (S.step === 'shot' && S.shot === i) paintShot();
+  let seen;
+  try {
+    const ok = await Promise.race([window.HBVision.ready(), wait(12000).then(() => false)]);
+    if (ok) {
+      const bmp = await createImageBitmap(ph.blob), c = el('canvas', { width: 192, height: Math.round(192 * bmp.height / bmp.width) }), q = el('canvas', { width: 144, height: 144 });
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      const side = Math.min(bmp.width, bmp.height); q.getContext('2d').drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, 144, 144);
+      const r = await window.HBVision.analyze(c, { face: true, square: q, ellipse: { cx: .5, cy: .5, rx: .42, ry: .42 } });
+      const needFace = S.track === 'brows' || s.need === 'face';
+      seen = needFace ? (r.face ? 'okface' : 'noface') : r.mask.area < .12 && r.mask.tone < .6 ? 'nohead' : r.face && s.need === 'none' ? 'face' : 'ok';
+    }
+  } catch { /* בלי מנוע הזיהוי ממשיכים בלי הבדיקה הזו */ }
+  if (photos[i] !== ph) return;
+  ph.seen = seen; if (S.step === 'shot' && S.shot === i) paintShot();
+}
+async function toJpeg(file) {
+  let src;
+  try { src = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+  catch { src = await new Promise((res, rej) => { const im = new Image(), u = URL.createObjectURL(file); im.onload = () => res(im); im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('decode')); }; im.src = u; }); }
+  const w = src.width, h = src.height, k = Math.min(1, 1400 / Math.max(w, h));
+  const c = el('canvas', { width: Math.round(w * k), height: Math.round(h * k) });
+  c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+  const t = el('canvas', { width: 24, height: 24 }), g = t.getContext('2d', { willReadFrequently: true });
+  g.drawImage(c, 0, 0, 24, 24);
+  const px = g.getImageData(0, 0, 24, 24).data; let sum = 0;
+  for (let i = 0; i < px.length; i += 4) sum += .2126 * px[i] + .7152 * px[i + 1] + .0722 * px[i + 2];
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .86));
+  return { blob, luma: sum / (px.length / 4), small: Math.min(c.width, c.height) < 420 };
+}
+async function onFile(e) {
+  const file = e.target.files?.[0]; e.target.value = ''; if (!file) return;
+  const f = $('#frame'); f.textContent = 'מעבדים את התמונה…';
+  try {
+    const r = await toJpeg(file);
+    if (photos[S.shot]) URL.revokeObjectURL(photos[S.shot].url);
+    photos[S.shot] = { blob: r.blob, url: URL.createObjectURL(r.blob), note: r.luma < 58 ? 'התמונה יצאה חשוכה. מול חלון או אור חזק היא תהיה מדויקת יותר.' : r.small ? 'התמונה קטנה מאוד. כדאי לצלם שוב מקרוב יותר.' : '' };
+    paintShot(); checkPhoto(S.shot);
+  } catch { paintShot(); $('#shotNote').hidden = false; $('#shotNote').textContent = 'לא הצלחנו לקרוא את הקובץ הזה. נסו לצלם שוב, או לבחור תמונה אחרת.'; }
+}
+$('#cam').addEventListener('change', onFile); $('#gal').addEventListener('change', onFile);
+$$('label[role=button]').forEach(l => l.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#' + l.htmlFor).click(); } }));
+$('#shotNext').onclick = () => {
+  const n = shots().length;
+  if (S.fromReview) { S.fromReview = false; return go('review'); }
+  if (S.shot < n - 1) { S.shot++; return go('shot'); }
+  go('review');
+};
+
+/* ---------- סריקה ---------- */
+async function runScan() {
+  const steps = T[S.track].scan, ol = $('#scanSteps');
+  ol.replaceChildren(...steps.map(s => el('li', { textContent: s })));
+  $('#scanSub').textContent = 'זה לוקח עד דקה.'; $('#scanSkip').hidden = true;
+  const have = photos.filter(Boolean); let pi = 0, si = 0;
+  const img = $('#scanImg'); img.src = have[0]?.url || 'img/scan.jpg';
+  timers.push(setInterval(() => { if (have.length) img.src = have[++pi % have.length].url; }, 1700));
+  const mark = () => $$('li', ol).forEach((li, i) => { li.className = i < si ? 'ok' : i === si ? 'on' : ''; });
+  mark();
+  timers.push(setInterval(() => { if (si < steps.length - 1) { si++; mark(); } }, 1500));
+  const slow = setTimeout(() => { if (S.step === 'scan') { $('#scanSub').textContent = 'ה-AI עדיין עובד על התמונות. עוד רגע.'; $('#scanSkip').hidden = !!LIVE; } }, 30000);
+  const t0 = Date.now();
+  const res = await api.analyze();
+  clearTimeout(slow);
+  await wait(Math.max(0, steps.length * 1500 + 600 - (Date.now() - t0)));
+  if (S.step !== 'scan') return;
+  S.result = res; S.sampleWhy = res.sample || '';
+  go('result');
+}
+$('#scanSkip').onclick = () => scanAbort?.abort();
+
+/* ---------- תוצאה ---------- */
+function paintResult() {
+  const r = S.result, t = T[S.track], n = first();
+  const bad = !r || r.usable === false;
+  $('#resOk').hidden = bad; $('#resBad').hidden = !bad;
+  if (bad) { $('#resBadNote').textContent = r?.quality_note || 'התמונות לא ברורות מספיק. כדאי לצלם שוב באור טוב, לפי ההנחיות.'; return; }
+  const brows = S.track === 'brows', pend = !!r.pending;          // pend: התמונות נשמרו, והאבחון יגיע מהמרפאה
+  $('#resOk').classList.toggle('wait', pend); $('#resWait').hidden = !pend; $('#simBlk').hidden = !!LIVE;
+  if (pend) { $('#resTitle').textContent = n ? `${n}, התמונות שלך התקבלו` : 'התמונות שלך התקבלו'; $('#resSample').hidden = true; $('#manifesto').hidden = brows; nwCtl?.stop(); }
+  else {
+  const nw = S.track === 'hair' && r.scale !== 'ludwig';          // שיער בסולם נורווד: הכותרת והסולם המצויר
+  $('#resTitle').textContent = nw ? (n ? `${n}, רמת ההתקרחות שלך היא` : 'רמת ההתקרחות שלך היא') : n ? `${n}, זה האבחון הראשוני שלך` : 'זה האבחון הראשוני שלך';
+  $('#resSample').hidden = !S.sampleWhy; $('#resSample').textContent = S.sampleWhy;
+  const num = brows ? r.level : r.stage, max = brows ? 4 : r.scale === 'ludwig' ? 3 : 7;
+  $('#resStage').textContent = brows ? `דרגה ${num} מתוך 4` : nw ? 'מתוך 7' : `שלב ${num} מתוך ${max}`;
+  $('#resScale').textContent = brows ? 'בסולם הדלילות של המרפאה' : nw ? 'לפי סולם ההתקרחות העולמי, סולם נורווד' : 'בסולם לודוויג';
+  if (nw && !brows) $('#resScale').append(el('bdi', { className: 'en', dir: 'ltr', textContent: 'Norwood Scale' }));
+  $('#resRuler').hidden = nw; $('#nwBox').hidden = !nw; $('#manifesto').hidden = brows; nwCtl?.stop();
+  if (nw && window.HBNorwood) norwoodScale(num); else countUp($('#resNum'), num);
+  $('#resRuler').replaceChildren(...Array.from({ length: max }, (_, i) => el('li', { textContent: i + 1, className: i + 1 < num ? 'past' : i + 1 === num ? 'at' : '' })));
+  $('#resSay').textContent = r.summary || (brows ? BROW[num] : r.scale === 'ludwig' ? LUDWIG[num] : NORWOOD[num]);
+  $('#resFit').textContent = t.fit[r.candidate] || t.fit.unclear;
+  // מפה
+  $('#mapHairBox').hidden = brows; $('#mapBrowsBox').hidden = !brows;
+  const color = v => v == null ? '#F3F4F6' : SEV_COLOR[v];
+  for (const [k, v] of Object.entries(r.zones)) {
+    $$(`[data-z="${k}"]`).forEach(p => { if (brows) p.setAttribute('stroke', color(v)); else p.setAttribute('fill', color(v)); });
+    $$(`[data-zt="${k}"]`).forEach(tx => tx.setAttribute('fill', v >= 2 ? '#fff' : '#1A1A1A'));
+  }
+  if (brows) $('#browKey').replaceChildren(...t.sev.map((s, i) => el('li', {}, el('i', { style: `background:${SEV_COLOR[i]}` }), s)));
+  else $('#legend').replaceChildren(...t.zones.map(([k, label]) => { const v = r.zones[k]; return el('li', {}, el('i', { style: `background:${color(v)}` }), el('span', { textContent: label }), el('em', { textContent: v == null ? 'לא נראה בתמונות' : (k === 'donor' ? DONOR_SEV : t.sev)[v] })); }));
+  }
+  // הדמיה, גלריה ומחיר
+  const sim = $('#simImg'); sim.hidden = !photos[0]; if (photos[0]) sim.src = photos[0].url;
+  paintStories();
+  const g = $('#resGal'); g.classList.toggle('wide', brows); g.classList.toggle('free', !brows); $('#galTitle').textContent = t.galTitle;
+  g.replaceChildren(...t.gallery.map(([src, alt, ratio]) => { const im = el('img', { src, alt }); if (ratio) im.style.aspectRatio = ratio; im.onclick = () => lightbox(src, alt); return im; }));
+  $('#priceLabel').textContent = t.priceLabel; $('#priceRange').textContent = t.price; $('#priceNote').textContent = t.priceNote;
+  reveal($$('#resOk > .say, #resOk > .fit, #resOk > .blk, #resOk > .manifesto, #resOk > .price'));
+}
+/* סולם נורווד: ראש של אדם מהצד ומלמעלה. הסולם מתקדם שלב אחרי שלב מ-1 עד השלב של המטופל, והמספר הגדול מתקדם איתו */
+let nwCtl = null;
+function norwoodScale(num) {
+  nwCtl = window.HBNorwood.mount($('#nwBox'), num);
+  if (num <= 1 || matchMedia('(prefers-reduced-motion: reduce)').matches) { $('#resNum').textContent = num; return; }
+  $('#resNum').textContent = 1; nwCtl.show(1);
+  timers.push(setTimeout(() => nwCtl.play(num, i => { $('#resNum').textContent = i; }), 650));
+}
+/* חשיפה הדרגתית בזמן גלילה, וספירה עד השלב. בלי תנועה למי שביקש פחות תנועה. */
+const seeBlock = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seeBlock.unobserve(e.target); } }), { threshold: .1 }) : null;
+function reveal(list) { if (!seeBlock) return; list.forEach(b => { b.classList.add('rv'); b.classList.remove('in'); seeBlock.observe(b); }); }
+function countUp(node, to) {
+  if (to <= 1 || matchMedia('(prefers-reduced-motion: reduce)').matches) { node.textContent = to; return; }
+  let n = 1; node.textContent = n; const t = setInterval(() => { node.textContent = ++n; if (n >= to) clearInterval(t); }, 620 / to); timers.push(t);
+}
+function lightbox(src, alt) { $('#lbImg').src = src; $('#lbImg').alt = alt || ''; $('#lb').hidden = false; $('#lbClose').focus(); }
+$('#lb').onclick = () => { $('#lb').hidden = true; };
+const seeVideo = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: .6 }) : null;
+function mediaEl(it) {
+  if (it.video) {
+    const v = el('video', { src: it.video, poster: it.src, muted: true, loop: true, playsInline: true, preload: 'metadata' }); v.setAttribute('playsinline', ''); v.setAttribute('aria-label', it.alt);
+    const b = el('button', { type: 'button' }); b.setAttribute('aria-label', 'הפעלה או עצירה של הסרטון');
+    const box = el('div', { className: 'vid paused' }, v, b); if (it.tag) box.append(el('span', { textContent: it.tag }));
+    v.onplay = () => box.classList.remove('paused'); v.onpause = () => box.classList.add('paused');
+    b.onclick = () => (v.paused ? v.play().catch(() => {}) : v.pause());
+    seeVideo?.observe(v); return box;
+  }
+  const b = el('button', { type: 'button', className: 'ph' }, el('img', { src: it.src, alt: it.alt, loading: 'lazy' })); if (it.tag) b.append(el('span', { textContent: it.tag }));
+  b.onclick = () => lightbox(it.src, it.alt); return b;
+}
+function paintStories() {
+  const list = T[S.track].stories, box = $('#stories'); box.hidden = !list; if (!list) return;
+  box.replaceChildren(...list.map((c, i) => el('div', { className: 'chap' }, el('span', { className: 'no', textContent: String(i + 1).padStart(2, '0') }), el('h2', { textContent: c.title }), el('p', { textContent: c.text }),
+    ...c.rows.map(r => el('div', { className: 'row ' + r.kind }, ...r.media.map(mediaEl))))));
+  reveal($$('#stories > .chap'));
+}
+const galStep = dir => { const g = $('#resGal'), w = g.firstElementChild?.getBoundingClientRect().width || 200; g.scrollBy({ left: dir * (w + 12), behavior: 'smooth' }); };
+$('#galPrev').onclick = () => galStep(1); $('#galNext').onclick = () => galStep(-1);
+$('#resGal').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') galStep(-1); if (e.key === 'ArrowRight') galStep(1); });
+$('#reshoot').onclick = () => { photos.forEach(p => p && URL.revokeObjectURL(p.url)); photos = []; S.shot = 0; S.result = null; go('photos'); };
+
+/* ---------- טפסים וכפתורים ---------- */
+const normPhone = v => { let d = v.replace(/\D/g, ''); if (d.startsWith('972')) d = '0' + d.slice(3); return /^05\d{8}$/.test(d) ? d : null; };
+$('#fPhone').addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = normPhone($('#phone').value), err = $('#ePhone');
+  if (!d) { err.textContent = 'המספר לא נראה כמו נייד ישראלי. בדקו שיש 10 ספרות והוא מתחיל ב-05.'; return $('#phone').focus(); }
+  if (!$('#consent').checked) { err.textContent = 'כדי להמשיך צריך לאשר את שמירת הפרטים והתמונות.'; return; }
+  S.phone = d; S.consent = true;
+  const b = $('#sendCode'); b.disabled = true; b.textContent = 'שולחים…';
+  const r = await api.sendCode(); b.disabled = false; b.textContent = 'שליחת קוד בוואטסאפ';
+  if (!r.ok) { err.textContent = whyText(r); return; }
+  go('code');
+});
+async function verify() {
+  const code = $('#code').value.replace(/\D/g, ''), err = $('#eCode');
+  if (code.length < 6) { err.textContent = 'הקוד כולל 6 ספרות.'; return; }
+  const b = $('#verify'); b.disabled = true;
+  const r = await api.verify(code); b.disabled = false;
+  if (!r.ok) { err.textContent = r.why === 'expired' ? 'הקוד כבר לא בתוקף. אפשר לשלוח קוד חדש.' : r.why === 'net' ? WHY.net : 'הקוד לא תואם. בדקו את ההודעה בוואטסאפ ונסו שוב.'; $('#code').select(); return; }
+  go('details');
+}
+$('#fCode').addEventListener('submit', e => { e.preventDefault(); verify(); });
+$('#code').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6); $('#eCode').textContent = ''; if (e.target.value.length === 6) verify(); });
+$('#wa').onclick = () => { $('#wa').hidden = true; $('#code').value = demoCode; verify(); };
+$('#resend').onclick = async () => { $('#wa').hidden = true; const r = await api.sendCode(); go('code'); if (!r.ok) $('#eCode').textContent = whyText(r); };
+$('#fDetails').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#name').value.trim().replace(/\s+/g, ' '), age = $('#age').value.replace(/\D/g, ''), err = $('#eDetails');
+  if (name.length < 2) { err.textContent = 'חסר שם מלא.'; return $('#name').focus(); }
+  if (!age) { err.textContent = 'חסר גיל.'; return $('#age').focus(); }
+  if (+age < 18) { err.textContent = 'האבחון הדיגיטלי מיועד לבני 18 ומעלה.'; return; }
+  if (+age > 90) { err.textContent = 'בדקו את הגיל שהוקלד.'; return $('#age').focus(); }
+  S.name = name; S.age = age; go('health');
+});
+$('#healthNext').onclick = () => {
+  S.q1t = $('#q1t').value.trim(); S.q2t = $('#q2t').value.trim();
+  if (!S.q1 || !S.q2 || !S.q3) { $('#eHealth').textContent = 'נשארה שאלה בלי תשובה.'; return; }
+  if (LIVE) post('profile', profile());          // נשמר כבר עכשיו, כדי שהמרפאה תראה גם מי שעצר לפני הצילום
+  go('photos');
+};
+$('#phStart').onclick = $('#phManual').onclick = () => { S.shot = Math.max(0, shots().findIndex((_, i) => !photos[i])); S.fromReview = false; go('shot'); };
+$('#phScan').onclick = () => {
+  if (shots().every((_, i) => photos[i])) { photos.forEach(p => p && URL.revokeObjectURL(p.url)); photos = []; }
+  window.HBScanner.start({
+    zones: shots(), photos, zoneHTML,
+    onDone(list) { photos = list; go('review'); },
+    onCancel(list) { photos = list; },
+    onUnavailable() { liveCam = false; if (S.step === 'photos') enter.photos(); },
+  });
+};
+$('#analyze').onclick = () => go('scan');
+$('#bookBtn').onclick = async () => {
+  if (!LIVE) return go('pay');
+  // התשלום עדיין לא מחובר לדף: נשלחת בקשה למרפאה, ונציג שולח קישור לתשלום ומאשר את הפגישה
+  const b = $('#bookBtn'); b.disabled = true; b.textContent = 'שולחים…';
+  const r = await post('request', { date: S.day, time: S.time }); b.textContent = 'שליחת בקשה לפגישה';
+  if (S.step !== 'book') return;
+  if (!r.ok && r.why === 'taken') { S.day = S.time = null; enter.book(); $('#eBook').textContent = 'המועד הזה נתפס בינתיים. בחרו מועד אחר.'; return; }
+  if (!r.ok && r.why !== 'rate') { b.disabled = false; $('#eBook').textContent = whyText(r); return; }
+  S.requested = true; S.booked = false; S.callback = false; go('done');
+};
+$('#payBtn').onclick = async () => {
+  const b = $('#payBtn'); b.disabled = true; b.textContent = 'מעבדים את התשלום…';
+  await api.pay(); await api.book();
+  b.disabled = false; b.textContent = 'תשלום 44 ₪';
+  if (S.step !== 'pay') return;
+  S.booked = true; S.callback = false; S.holdUntil = 0; go('done');
+};
+$('#payBack').onclick = () => go('book');
+$('#callMe').onclick = async () => {
+  if (LIVE) { const r = await post('callback'); if (S.step !== 'book') return; if (!r.ok && r.why !== 'rate') { $('#eBook').textContent = whyText(r); return; } }
+  S.callback = true; S.requested = false; go('done');
+};
+$('#back').onclick = back;
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+
+/* ---------- חלון ההדגמה ---------- */
+const sheet = open => { $('#veil').hidden = !open; $$('[data-track]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.track === S.track))); if (open) $('#closeSheet').focus(); else $('#demoBtn').focus(); };
+function reset(track) { photos.forEach(p => p && URL.revokeObjectURL(p.url)); photos = []; scanAbort?.abort(); try { sessionStorage.removeItem('hb-check'); } catch { /* */ } S = BLANK(); S.track = track; sheet(false); go('welcome'); }
+$('#demoBtn').onclick = () => sheet(true);
+$('#closeSheet').onclick = () => sheet(false);
+$('#veil').addEventListener('click', e => { if (e.target.id === 'veil') sheet(false); });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('#lb').hidden) $('#lb').hidden = true; else if (!$('#veil').hidden) sheet(false); });
+$$('[data-track]').forEach(b => b.onclick = () => { if (b.dataset.track !== S.track) reset(b.dataset.track); else sheet(false); });
+$('#restart').onclick = () => reset(S.track);
+
+/* ---------- עלייה. המצב נשמר בין גרסאות של הדף, בלי התמונות ---------- */
+function start(saved) {
+  const wantBrows = location.hash === '#brows' || /[?&]t=brows(&|$)/.test(location.search);        // המסלול נקבע לפי הקישור של הקמפיין
+  if (!saved || !T[saved.track]) try { saved = JSON.parse(sessionStorage.getItem('hb-check')); } catch { saved = null; }
+  if (saved && wantBrows && saved.track !== 'brows') saved = null;   // קישור של קמפיין אחר גובר על מה שנשמר
+  if (saved && typeof saved === 'object' && T[saved.track]) S = Object.assign(BLANK(), saved);
+  else if (wantBrows) S.track = 'brows';
+  if (LIVE && !S.token && !['welcome', 'phone'].includes(S.step)) S.step = 'phone';
+  if (['shot', 'review', 'scan'].includes(S.step)) S.step = 'photos';
+  if (S.step === 'code') S.step = 'phone';
+  if (S.step === 'pay' && !(S.day && S.time)) S.step = 'book';
+  go(S.step);
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => S);
+if (hot?.ready) hot.ready(d => start(d)); else start(hot?.data ?? null);
+})();
+</script>
+</body>
+</html>
