@@ -68,7 +68,7 @@ async function analyze(canvas, { face = true, square = canvas, ellipse = { cx: .
       if (f.meshRaw && f.meshRaw.length) {
         for (let i = 0; i < f.meshRaw.length; i++) { const px = f.meshRaw[i][0], py = f.meshRaw[i][1]; if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py; if (i % 3 === 0) mesh.push(px, py); }
       } else { const [bx, by, bw, bh] = f.boxRaw; x0 = bx + bw * .17; x1 = bx + bw * .83; y0 = by + bh * .17; y1 = by + bh * .83; }
-      out.face = { score: f.score || f.boxScore, w: x1 - x0, h: y1 - y0, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, yaw: deg(a.yaw), pitch: deg(a.pitch), roll: deg(a.roll), mesh };
+      out.face = { score: f.score || f.boxScore, w: x1 - x0, h: y1 - y0, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, yaw: deg(a.yaw), pitch: deg(a.pitch), roll: deg(a.roll), mesh, raw: f.meshRaw && f.meshRaw.length >= 468 ? f.meshRaw : null };   // raw: כל נקודות הרשת, למיפוי הגבות
     }
   }
   return out;

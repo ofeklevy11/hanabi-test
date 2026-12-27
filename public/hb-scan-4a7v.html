@@ -421,13 +421,20 @@ bdi{font-variant-numeric:tabular-nums}
       <div class="sim"><img id="simImg" alt="" hidden><div><strong>כאן תופיע הדמיה של התוצאה על התמונה שלך</strong><span>בהדגמה הזו מנוע התמונות עדיין לא מחובר.</span></div></div>
     </div>
 
+    <div class="blk" id="myBrows" hidden>
+      <h2>הגבות שלך, מקרוב</h2>
+      <p class="sub">התקריבים שנחתכו מהסריקה שלך. כך הם מגיעים למומחה במרפאה.</p>
+      <div class="mine" dir="ltr"><figure><img id="myR" alt="תקריב של גבה ימין מהסריקה שלך"><figcaption>גבה ימין</figcaption></figure><figure><img id="myL" alt="תקריב של גבה שמאל מהסריקה שלך"><figcaption>גבה שמאל</figcaption></figure></div>
+    </div>
+
     <div class="manifesto" id="manifesto">
-      <h2>עצירת ההתקרחות והשלמת האזורים החסרים מתחילות בצעד אחד</h2>
-      <p>השתלת שיער במרפאת HANA BI היא יצירת אמנות. המטרה היא מראה טבעי, צפוף ומדויק, שמותאם למבנה הפיזיולוגי של כל מטופל.</p>
+      <h2 id="mfTitle"></h2>
+      <p class="mf-lead" id="mfLead" hidden></p>
+      <p id="mfText"></p>
     </div>
     <div id="stories"></div>
 
-    <div class="blk">
+    <div class="blk" id="galBlk">
       <h2 id="galTitle"></h2>
       <p class="sub">תוצאות של מטופלים במרפאה. פורסם באישורם.</p>
       <div class="gal" id="resGal" tabindex="0" aria-label="גלריית תוצאות, גלילה לצדדים"></div>
@@ -596,7 +603,7 @@ html.sc-open,html.sc-open body{overflow:hidden}
 @keyframes wt{from{transform:scaleX(0)}}
 </style>
 <div class="sc" id="scanner" hidden>
-  <div class="sc-stage" id="scStage"><video id="scVideo" playsinline muted autoplay></video><canvas id="scFx"></canvas></div>
+  <div class="sc-stage" id="scStage"><video id="scVideo" playsinline muted autoplay></video><canvas id="scFx"></canvas><canvas id="scFx2"></canvas></div>
   <svg class="sc-guide" id="scGuide" aria-hidden="true"><ellipse class="gt" pathLength="100"/><ellipse class="g0"/><ellipse class="gs" pathLength="100"/><path class="g1" id="scProg" pathLength="100" stroke-dasharray="0 100"/><ellipse class="gp"/></svg>
   <div class="sc-tgt brk" id="scTgt" aria-hidden="true"><b id="scTgtName"></b></div>
   <div class="sc-arrow" id="scArrow" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10l12 12-12 12M24 10l12 12-12 12"/></svg></div>
@@ -835,6 +842,50 @@ body{background:#E9EAEE}
 .live #demoBtn,.live .sample{display:none!important}
 #resOk.wait>.stage,#resOk.wait>#nwBox,#resOk.wait>.ruler,#resOk.wait>.say,#resOk.wait>.fit,#resOk.wait>#mapBlk{display:none}
 #resWait .say{margin-top:18px}
+
+/* ===== מסלול הגבות ===== */
+#scFx2{filter:none}
+.sc-strip.five{gap:6px}
+.sc-strip.five li{padding:3px 2px;font-size:10px}
+.sc-fly.crop{box-shadow:0 0 0 2px #fff,0 12px 30px rgba(0,0,0,.55)}
+.sc.brows .sc-pip{padding:5px;background:#fff}
+.sc.brows .sc-tgt{display:none}
+.sc-pip .art{width:100%;height:auto}
+#scCardArt{display:flex;justify-content:center}
+.sc-card .art{width:min(44%,168px);height:auto}
+.grid.five{grid-template-columns:repeat(6,1fr)}
+.grid.five li{grid-column:span 2}
+.grid.five li:nth-child(n+4){grid-column:span 3}
+.grid.five li:nth-child(n+4) button{aspect-ratio:3/2}
+.grid.five span{padding:16px 8px 7px;font-size:12px}
+.mine{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mine figure{margin:0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:var(--sh1)}
+.mine img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;background:var(--mist)}
+.mine figcaption{padding:8px 10px 10px;font-size:13px;font-weight:500;text-align:center;color:var(--soft)}
+.manifesto .mf-lead{margin-top:14px;font-size:22px;line-height:1.3;font-weight:500;color:var(--ink)}
+.chap>.lead{font-weight:500;color:var(--ink)}
+.chap>p+p{margin-top:12px}
+.chap .terms{margin:6px 0 0}
+.chap .terms dt{position:relative;margin-top:20px;padding-inline-start:20px;font-size:20px;line-height:1.25;font-weight:700}
+.chap .terms dt::before{content:'';position:absolute;inset-inline-start:0;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.chap .terms dd{margin:4px 0 0;padding-inline-start:20px;font-size:17px;line-height:1.5;font-weight:300;color:rgba(26,26,26,.62)}
+.chap .figcap{margin:30px 0 0;font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.015em}
+.chap .fig{display:block;width:calc(100% + 44px);margin:18px -22px 0;padding:0;border:0;background:#fff;box-shadow:var(--sh1);cursor:zoom-in}
+.chap .fig img{display:block;width:100%}
+.chap .fig+.fig{margin-top:6px}
+.chap .figcap+.fig{margin-top:12px}
+.chap .row.tall{justify-items:center;margin-top:22px}
+.chap .row.tall .vid{width:min(76%,300px)}
+.chap .row.tall .vid video{aspect-ratio:9/16}
+.chap .row.land .vid video,.lvl .join .vid video,.lvl .join .ph img{aspect-ratio:4/3}
+.lvl{position:relative;margin-top:30px;padding:20px 16px 16px;border-radius:28px;background:#fff;box-shadow:var(--sh1)}
+.lvl .lvno{position:absolute;top:18px;inset-inline-end:18px;font-size:34px;line-height:1;font-weight:200;color:var(--red);font-variant-numeric:tabular-nums}
+.lvl h3{margin:0;font-size:23px;line-height:1.15;font-weight:800;letter-spacing:-.015em}
+.lvl>p{margin:2px 0 0;font-size:16px;line-height:1.4;font-weight:300;color:rgba(26,26,26,.62)}
+.lvl .row{margin-top:14px}
+.lvl .join{border-radius:20px;box-shadow:none}
+.lvl .join .vid{border:0;border-radius:0;box-shadow:none}
+.lvl .row.land .vid{border-width:0;border-radius:20px;box-shadow:none}
 </style>
 <!-- דף האבחון הדיגיטלי של המרפאה: לא מקושר מהאתר ולא נסרק במנועי חיפוש. השרת: הסקריפט "HANA BI – אוטומציות ענן". -->
 <script>window.HB_API = "https://script.google.com/macros/s/AKfycbwA_Dzq0_8g8fZzb7GsW4Slzv3C1ZkjPPKtw4x8jUSuDUUm5LQbrmaC03KMfbaA9gP6Sw/exec";</script>
@@ -857,6 +908,11 @@ const ART = {
   bright: svg(`<path class="ln" d="M36 52v-16h16M148 36h16v16M164 148v16h-16M52 164h-16v-16"/><path class="hs" style="stroke-width:11" d="M52 92Q96 56 150 82"/><path class="ln" d="M62 124Q100 98 140 124Q100 142 62 124Z"/><circle class="ln" cx="101" cy="121" r="9"/>`),
 };
 ART.bleft = ART.bright.replace('viewBox="0 0 200 200"', 'viewBox="0 0 200 200" style="transform:scaleX(-1)"');
+const HEAD = '<path class="ln" d="M48 96C48 48 76 30 100 30C124 30 152 48 152 96C152 140 130 172 100 172C70 172 48 140 48 96Z"/><path class="th" d="M52 86C64 62 82 56 100 56C118 56 136 62 148 86"/><path class="th" d="M74 112h16M110 112h16M100 120v14M88 150q12 8 24 0"/><path class="hs" d="M68 99Q80 91 92 97M108 97Q120 91 132 99"/>';
+ART.bclose = svg('<path class="ln" d="M26 60v-18h18M156 42h18v18M174 140v18h-18M44 158h-18v-18"/><path class="hs" style="stroke-width:10" d="M38 90Q62 70 92 84M108 84Q138 70 162 90"/><path class="ln" d="M44 120Q67 103 90 120Q67 132 44 120ZM110 120Q133 103 156 120Q133 132 110 120Z"/><circle class="ln" cx="67" cy="119" r="6.5"/><circle class="ln" cx="133" cy="119" r="6.5"/>');
+ART.bturn = svg(`<g transform="translate(0 16) scale(.92) translate(8.7 0)">${HEAD}${FACE}</g><path class="ds" d="M52 26Q100 0 148 26"/><path class="ln" style="stroke:var(--red)" d="M47 12l4 15 14-5M153 12l-4 15-14-5"/>`);
+ART.bangr = svg(`<g transform="translate(0 16) scale(.92) translate(8.7 0)">${HEAD}${FACE}</g><path class="ds" d="M100 14Q72 12 52 26"/><path class="ln" style="stroke:var(--red)" d="M47 12l4 15 14-5"/>`);
+ART.bangl = ART.bangr.replace('viewBox="0 0 200 200"', 'viewBox="0 0 200 200" style="transform:scaleX(-1)"');
 /* אזור צילום: בשיער זו תמונת האזור של המרפאה, עם קרן סריקה ומסגרת שננעלת על האזור. בגבות זה איור קו. */
 const zoneHTML = (s, anim = true) => s.img
   ? `<span class="zone"><img src="${s.img}" alt="">${anim ? `<i class="beam"></i><i class="lk brk" style="--x:${s.box[0]}%;--y:${s.box[1]}%;--w:${s.box[2]}%;--h:${s.box[3]}%"></i>` : ''}</span>`
@@ -881,6 +937,7 @@ const T = {
     zones: [['hairline', 'קו השיער'], ['temples', 'מפרצים'], ['mid', 'אמצע הראש'], ['crown', 'קודקוד'], ['donor', 'אזור תורם']],
     sev: ['מלא', 'דלילות קלה', 'דלילות בינונית', 'התקרחות'],
     priceLabel: 'טווח המחירים להשתלת שיער במרפאה', price: '16,000–20,000 ₪', priceNote: 'המחיר הסופי נקבע בפגישת הייעוץ, לפי כמות הזקיקים והאזורים.',
+    manifesto: { title: 'עצירת ההתקרחות והשלמת האזורים החסרים מתחילות בצעד אחד', text: 'השתלת שיער במרפאת HANA BI היא יצירת אמנות. המטרה היא מראה טבעי, צפוף ומדויק, שמותאם למבנה הפיזיולוגי של כל מטופל.' },
     galTitle: 'שינוי טבעי ומדויק',
     gallery: [['img/r/ba-3.jpg', 'לפני ההשתלה, חודש אחריה ו-8 חודשים אחריה, מבט מלפנים', '900/896'], ['img/r/ba-2.jpg', 'לפני ואחרי השתלת שיער, מבט מלפנים', '900/891'], ['img/r/ba-1.jpg', 'לפני ואחרי השתלת שיער, מבט מהצד', '4/5']],
     stories: [
@@ -900,22 +957,51 @@ const T = {
     fit: { likely: 'לפי התמונות, יש התאמה טובה להשתלת שיער. את ההתאמה הסופית קובעים בבדיקה במרפאה.', possible: 'לפי התמונות, השתלת שיער יכולה להתאים לך. בבדיקה במרפאה נדע בוודאות.', unclear: 'מהתמונות קשה לקבוע אם השתלה מתאימה. בבדיקה במרפאה בוחנים את זה מקרוב.' },
   },
   brows: {
-    lead: 'שלוש דקות מהטלפון: כמה פרטים, שלוש תמונות, וה-AI שלנו ממפה את צפיפות הגבות שלך. בסוף אפשר לקבוע פגישת ייעוץ במרפאה.',
-    facts: [['3', 'דקות'], ['3', 'תמונות'], ['מיידית', 'התוצאה']],
+    lead: 'שלוש דקות מהטלפון: כמה פרטים, סריקה קצרה של הגבות, וה-AI שלנו ממפה את הצפיפות שלהן. בסוף אפשר לקבוע פגישת ייעוץ במרפאה.',
+    facts: [['3', 'דקות'], ['3', 'שלבי סריקה'], ['מיידית', 'התוצאה']],
     q3: { label: 'נעשה בעבר קעקוע גבות או מיקרובליידינג?', yn: true },
-    photosTitle: 'עכשיו מצלמים 3 תמונות',
-    photosSub: 'לפני כל תמונה נראה לך בדיוק מה לצלם.',
+    photosTitle: 'עכשיו סורקים את הגבות',
+    photosSub: 'רק המצלמה הקדמית, מול הפנים. המערכת ממפה את הגבות ומצלמת לבד, בשלושה שלבים קצרים.',
+    photosSubManual: 'מצלמים שלוש תמונות. לפני כל תמונה נראה לך בדיוק מה לצלם, והתקריב של כל גבה נחתך לבד.',
     prep: ['אור טוב, עדיף מול חלון', 'בלי איפור ובלי עיפרון בגבות', 'שיער אסוף מהמצח'],
+    /* הסורק החי: שלושה שלבים במצלמה הקדמית. slots: התמונות שכל שלב ממלא. guide: צורת המסגרת (בתקריב, פס רחב סביב העיניים והגבות) */
+    steps: [
+      { id: 'bfront', short: 'מבט ישר', title: 'מיפוי הגבות', angle: 'מבט ישר', tip: 'החזיקו את הטלפון מול הפנים, בגובה העיניים, והביטו ישר למצלמה.', say: 'מיפוי הגבות. הביטו ישר למצלמה.', cue: 'הביטו ישר למצלמה', need: 'bfront', slots: [0], tgt: 'גבות' },
+      { id: 'bclose', short: 'תקריב', title: 'תקריב של הגבות', angle: 'מקרוב', tip: 'קרבו את הטלפון עד שהעיניים והגבות ממלאות את המסגרת. התקריב של כל גבה נחתך לבד.', say: 'תקריב. קרבו את הטלפון אל הגבות.', cue: 'קרבו את הטלפון אל הגבות', need: 'bclose', slots: [1, 2], guide: { rx: .46, k: .6 }, tgt: 'גבות' },
+      { id: 'bturn', short: 'מצד לצד', title: 'סריקה מצד לצד', angle: 'סיבוב הראש', tip: 'סובבו את הראש לאט לצד אחד, ואז לצד השני. המערכת מצלמת כל צד לבד.', say: 'מצד לצד. סובבו את הראש לאט לצד אחד.', cue: 'סובבו את הראש לאט לצד', need: 'bturn', slots: [3, 4], lock: 650 },
+    ],
+    /* התמונות שנשלחות. auto: תקריב שנחתך לבד מתמונה אחרת, ולכן לא מצלמים אותו ידנית */
     shots: [
-      { id: 'bfront', short: 'הפנים מלפנים', title: 'הפנים מלפנים', tip: 'מבט ישר למצלמה מגובה העיניים, כך ששתי הגבות נראות במלואן.', cam: 'user' },
-      { id: 'bright', short: 'גבה ימין', title: 'תקריב של גבה ימין', tip: 'קרבו את המצלמה עד שהגבה הימנית ממלאת את רוב התמונה.', cam: 'user' },
-      { id: 'bleft', short: 'גבה שמאל', title: 'תקריב של גבה שמאל', tip: 'אותו דבר בצד השני: הגבה השמאלית ממלאת את רוב התמונה.', cam: 'user' },
+      { id: 'bfront', short: 'פנים', title: 'הפנים מלפנים', tip: 'מבט ישר למצלמה מגובה העיניים, מקרוב, כך ששתי הגבות נראות במלואן.', cam: 'user' },
+      { id: 'bright', short: 'גבה ימין', title: 'תקריב של גבה ימין', auto: 0 },
+      { id: 'bleft', short: 'גבה שמאל', title: 'תקריב של גבה שמאל', auto: 0 },
+      { id: 'bangr', short: 'צד ימין', title: 'הגבה הימנית מהצד', tip: 'סובבו מעט את הראש שמאלה, עד שהגבה הימנית פונה אל המצלמה.', cam: 'user' },
+      { id: 'bangl', short: 'צד שמאל', title: 'הגבה השמאלית מהצד', tip: 'סובבו מעט את הראש ימינה, עד שהגבה השמאלית פונה אל המצלמה.', cam: 'user' },
     ],
     scan: ['בודקים חדות ותאורה', 'ממפים את צורת הגבות', 'מעריכים צפיפות בראש, בגוף ובזנב', 'משווים בין שני הצדדים', 'מסכמים את האבחון'],
     sev: ['מלא', 'דלילות קלה', 'דלילות בינונית', 'חסר'],
     priceLabel: 'טווח המחירים להשתלת גבות במרפאה', price: '11,000–14,000 ₪', priceNote: 'המחיר הסופי נקבע בפגישת הייעוץ, לפי העיצוב וכמות הזקיקים.',
-    galTitle: 'תוצאות מהמרפאה',
-    gallery: [['img/brow-before.jpg', 'גבה לפני השתלה, עם סימון העיצוב המתוכנן'], ['img/brow-after.jpg', 'אותה גבה אחרי ההשתלה, מלאה וטבעית'], ['img/brow-design.jpg', 'מדידה ועיצוב הגבה במרפאה לפני ההשתלה']],
+    /* התוכן של דף התוצאה בגבות לקוח מעמוד השתלת הגבות באתר המרפאה, באותו סדר ובאותן מילים, בלי האיור של גילוח מול אורך מלא */
+    manifesto: { title: 'הגבה היא מבנה אנטומי מתוחכם', lead: 'המורכב ממאות זקיקים בעלי זווית וכיוון ייחודיים', text: 'ב-Hana bi אנו מתמחים בשחזור אנטומי של סידור ומבנה הגבות, תוך התאמה טבעית ומדויקת לתווי הפנים הייחודיים של כל מטופל' },
+    stories: [
+      { no: '01', title: 'הדרך לתוצאה מדויקת וטבעית מתחילה בסינגלים', lead: 'כדי להבין את ההבדל, צריך להסתכל על השורשים.',
+        paras: ['בשיער הראש שלנו, הזקיקים צומחים בדרך כלל בקבוצות (משפחות) של 2, 3 ואפילו 4 שיערות יחד. אלו נקראים דאבלים (Doubles) וטריפלים (Triples). לעומת זאת, בגבה טבעית יש אך ורק זקיקים בודדים (Singles).',
+          'הטעות הנפוצה בקליניקות רבות היא שימוש בזקיקים כפולים מהראש כדי ליצור נפח מהיר. התוצאה במקרים אלו היא מראה גס, צפוף מידי ולא טבעי.',
+          'אצלנו ב-HANA BI: אנו ממיינים את השיערות במיקרוסקופ ומבודדים רק את הזקיקים הבודדים והעדינים ביותר. רק כך ניתן ליצור גבה רכה ואוורירית שנראית כאילו נולדת איתה.'],
+        figs: [
+          { src: 'img/b/fan-m.jpg', full: 'img/b/fan.jpg', alt: 'מבנה המניפה של הגבה הטבעית: כיוון השערות ליד האף, במרכז ובזנב הגבה' },
+          { cap: 'דיוק בזווית ההשתלה, חיוני למראה טבעי', src: 'img/b/angle-ok.jpg', full: 'img/b/angle.jpg', alt: 'זווית מדויקת (HANA BI): זרימה טבעית של השערות' },
+          { src: 'img/b/angle-off.jpg', full: 'img/b/angle.jpg', alt: 'סטייה בזווית (מראה מבולגן): מראה לא אחיד' },
+        ] },
+      { title: 'אז איך זה נראה בזמן ההשתלה?', rows: [{ kind: 'one tall', media: [{ video: 'vid/b-procedure.mp4', src: 'img/b/b-procedure.jpg', alt: 'כך נראית השתלת גבות בזמן הטיפול' }] }] },
+      { no: '02', title: 'טכנולוגיה ייעודית מסיאול, קוריאה', text: 'טכנולוגיה ייעודית וכלים מיקרוסקופיים שפותחו בסיאול, קוריאה – חלוצת עולם האסתטיקה והשתלות השיער. באמצעות המכשור הקוריאני המתקדם, אנו מבצעים אופטימיזציה של כל זקיק:',
+        list: [['זיהוי עקומת השערה', 'זיהוי מיידי של כיוון העיקול הטבעי של השערה עוד לפני ההשתלה.'], ['כיול זוויות מיקרוסקופי', 'סיבוב והטמעת הזקיק בזווית המדויקת ביותר ביחס לפני השטח של העור.'], ['זרימה הרמונית', "הבטחת השתלבות מושלמת במבנה ה'מניפה' הטבעי של הגבה, ללא שיערות סוררות או צמיחה הפוכה."]] },
+      { title: 'בחירת דרגת צפיפות ועיצוב מבנה הגבה', levels: [
+        { name: 'צפיפות מינימלית', sub: 'מראה עדין וטבעי', rows: [{ kind: 'pair join', media: [{ src: 'img/b/d1-before.jpg', alt: 'צפיפות מינימלית, לפני ההשתלה', tag: 'לפני' }, { src: 'img/b/d1-after.jpg', alt: 'צפיפות מינימלית, אחרי ההשתלה', tag: 'אחרי' }] }] },
+        { name: 'צפיפות בינונית', sub: 'מראה מלא ומאוזן', rows: [{ kind: 'pair join', media: [{ src: 'img/b/d2-before-1.jpg', alt: 'צפיפות בינונית, לפני ההשתלה', tag: 'לפני' }, { src: 'img/b/d2-before-2.jpg', alt: 'צפיפות בינונית, לפני ההשתלה, הגבה השנייה', tag: 'לפני' }] }, { kind: 'one land', media: [{ video: 'vid/b-d2.mp4', src: 'img/b/b-d2.jpg', alt: 'צפיפות בינונית, התוצאה הסופית', tag: 'תוצאה סופית' }] }] },
+        { name: 'צפיפות מקסימלית', sub: 'מראה דחוס, עשיר ודומיננטי', rows: [{ kind: 'pair join', media: [{ src: 'img/b/d3-before.jpg', alt: 'צפיפות מקסימלית, לפני ההשתלה', tag: 'לפני' }, { video: 'vid/b-d3.mp4', src: 'img/b/b-d3.jpg', alt: 'צפיפות מקסימלית, אחרי ההשתלה', tag: 'אחרי' }] }] },
+      ] },
+    ],
     bookSub: 'בפגישה מעצבים יחד את צורת הגבה שמתאימה לפנים שלך, בודקים את האזור התורם ונותנים הצעת מחיר מדויקת.',
     fit: { likely: 'לפי התמונות, יש התאמה טובה להשתלת גבות. את ההתאמה הסופית קובעים בבדיקה במרפאה.', possible: 'לפי התמונות, השתלת גבות יכולה להתאים לך. בבדיקה במרפאה נדע בוודאות.', unclear: 'מהתמונות קשה לקבוע אם השתלה מתאימה. בבדיקה במרפאה בוחנים את זה מקרוב.' },
   },
@@ -943,6 +1029,7 @@ const IN_APP = !!window.claude && ((/iPhone|iPad|iPod/.test(UA) && !/Safari\//.t
 let liveCam = !!navigator.mediaDevices?.getUserMedia && !IN_APP;
 let timers = [];
 const shots = () => T[S.track].shots;
+const manual = () => shots().map((s, i) => (s.auto == null ? i : -1)).filter(i => i >= 0);          // התמונות שמצלמים ידנית. תקריב אוטומטי לא נמצא ביניהן
 const first = () => (S.name.trim().split(/\s+/)[0] || '');
 
 /* ---------- שכבת השרת. באתר (כשמוגדרת window.HB_API) כל פעולה היא קריאה לשרת המרפאה. בלי כתובת זו תצוגת הדגמה, והכול מדומה ---------- */
@@ -975,6 +1062,7 @@ async function liveAnalyze() {
     const data = await shrink(p.blob); if (!data) return fail('אחת התמונות לא נקראה. צלמו אותה שוב.');
     let r = await post('photo', { i, id: shots()[i].id, data });
     if (!r.ok && r.why === 'net') r = await post('photo', { i, id: shots()[i].id, data });
+    if (!r.ok && r.why === 'photo' && shots()[i].auto != null) continue;          // תקריב אוטומטי שלא התקבל לא עוצר את הניתוח: התמונה שממנה נחתך נשלחת
     if (!r.ok) return r.why === 'session' ? null : fail('העלאת התמונות לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב.');
     p.up = true;
   }
@@ -1026,7 +1114,7 @@ const api = {
 
 function prompt(n) {
   const age = S.age || 'unknown';
-  if (S.track === 'brows') return `You are assisting the intake team of an eyebrow-transplant clinic. Attached are ${n} phone photos of one adult (age ${age}), in this order: full face from the front, close-up of one eyebrow, close-up of the other eyebrow. Some may be missing.
+  if (S.track === 'brows') return `You are assisting the intake team of an eyebrow-transplant clinic. Attached are ${n} phone photos of one adult (age ${age}), in this order when all five are present: (1) the full face from the front; (2) a close-up of the eyebrow that is on the LEFT side of photo 1 as you look at it; (3) a close-up of the eyebrow on the RIGHT side of photo 1; (4) and (5) the face turned slightly to each side, each showing one eyebrow from a three-quarter angle. Some may be missing, and with fewer photos the close-ups may be absent.
 
 Give a preliminary visual impression of eyebrow density for the clinic's staff to review. It is not a medical diagnosis.
 
@@ -1089,8 +1177,8 @@ function back() {
   if (s === 'code') return go('phone');
   if (s === 'health') return go('details');
   if (s === 'photos') return go('health');
-  if (s === 'shot') { if (S.fromReview) { S.fromReview = false; return go('review'); } if (S.shot > 0) { S.shot--; return go('shot'); } return go('photos'); }
-  if (s === 'review') { S.shot = shots().length - 1; return go('shot'); }
+  if (s === 'shot') { if (S.fromReview) { S.fromReview = false; return go('review'); } const m = manual(), k = m.indexOf(S.shot); if (k > 0) { S.shot = m[k - 1]; return go('shot'); } return go('photos'); }
+  if (s === 'review') { S.shot = manual().at(-1); return go('shot'); }
   if (s === 'book') return go('result');
   if (s === 'pay') return go('book');
 }
@@ -1125,25 +1213,29 @@ const enter = {
   },
   photos() {
     const t = T[S.track], hair = S.track === 'hair'; $('#phTitle').textContent = t.photosTitle; $('#phSub').textContent = t.photosSub;
-    $('#phList').classList.toggle('three', t.shots.length === 3);
-    $('#phList').replaceChildren(...t.shots.map(s => { const li = el('li'); li.innerHTML = zoneHTML(s); li.append(el('b', { textContent: s.short })); if (s.angle) li.append(el('small', { textContent: s.angle })); return li; }));
+    const scan = liveCam;                               // סורק חי רק במקום שבו יש גישה למצלמה חיה
+    const list = scan && t.steps ? t.steps : manual().map(i => t.shots[i]);
+    $('#phList').classList.toggle('three', list.length === 3);
+    $('#phList').replaceChildren(...list.map(s => { const li = el('li'); li.innerHTML = zoneHTML(s); li.append(el('b', { textContent: s.short })); if (s.angle) li.append(el('small', { textContent: s.angle })); return li; }));
     $('#phPrep').replaceChildren(...t.prep.map(p => el('li', { textContent: p })));
-    const scan = hair && liveCam;                       // סורק חי רק במקום שבו יש גישה למצלמה חיה
-    $('#phSub').textContent = hair && !scan ? 'מצלמים אזור אחרי אזור. לכל אזור נראה לך מה לצלם, והמערכת בודקת כל תמונה.' : t.photosSub;
+    $('#phTitle').textContent = !scan && !hair ? 'עכשיו מצלמים 3 תמונות' : t.photosTitle;
+    $('#phSub').textContent = scan ? t.photosSub : hair ? 'מצלמים אזור אחרי אזור. לכל אזור נראה לך מה לצלם, והמערכת בודקת כל תמונה.' : t.photosSubManual;
     $('#phScan').hidden = $('#phManual').hidden = !scan; $('#phStart').hidden = scan;
-    const n = $('#phNote'); n.hidden = !(hair && !scan);
+    const n = $('#phNote'); n.hidden = scan;
     n.textContent = window.claude
       ? 'הסורק החי צריך גישה למצלמה חיה, ובתוך אפליקציית Claude אין גישה כזו. כדי לראות אותו: כפתור השיתוף למעלה, העתקת הקישור, ופתיחה ב-Safari או ב-Chrome. כאן ממשיכים בצילום מודרך.'
       : 'לא התקבלה גישה למצלמה חיה. אפשר לאשר אותה בהגדרות הדפדפן ולרענן, או להמשיך בצילום מודרך.';
   },
   shot() { paintShot(); },
   review() {
-    $('#revGrid').replaceChildren(...shots().map((s, i) => {
+    const tiles = shots().map((s, i) => {
+      if (!photos[i]) return null;
       const b = el('button', { type: 'button' }, el('img', { src: photos[i].url, alt: '' }), el('span', { textContent: s.short }));
       b.setAttribute('aria-label', `${s.title}: צילום מחדש`);
-      b.onclick = () => { S.shot = i; S.fromReview = true; go('shot'); };
+      b.onclick = () => { S.shot = s.auto != null ? s.auto : i; S.fromReview = true; go('shot'); };
       return el('li', {}, b);
-    }));
+    }).filter(Boolean);
+    $('#revGrid').classList.toggle('five', tiles.length === 5); $('#revGrid').replaceChildren(...tiles);
   },
   scan() { runScan(); },
   result() { paintResult(); },
@@ -1230,7 +1322,8 @@ const SEEN = { ok: 'זיהינו את הראש בתמונה', okface: 'זיהי�
   noface: 'לא זיהינו פנים בתמונה. צלמו מלפנים, מגובה העיניים.', nohead: 'לא זיהינו ראש בתמונה. כדאי לצלם שוב, מקרוב יותר.', face: 'בתמונה רואים פנים. לאזור הזה מצלמים את הראש מלמעלה או מאחור.' };
 function paintShot() {
   const list = shots(), s = list[S.shot], ph = photos[S.shot];
-  $('#shotCount').textContent = `${s.img ? 'אזור' : 'תמונה'} ${S.shot + 1} מתוך ${list.length}${s.angle ? ', ' + s.angle : ''}`;
+  const m = manual();
+  $('#shotCount').textContent = `${s.img ? 'אזור' : 'תמונה'} ${m.indexOf(S.shot) + 1} מתוך ${m.length}${s.angle ? ', ' + s.angle : ''}`;
   $('#shotTitle').textContent = s.title; $('#shotTip').textContent = s.tip;
   $('#cam').setAttribute('capture', s.cam);
   const f = $('#frame');
@@ -1251,18 +1344,44 @@ async function checkPhoto(i) {
   try {
     const ok = await Promise.race([window.HBVision.ready(), wait(12000).then(() => false)]);
     if (ok) {
-      const bmp = await createImageBitmap(ph.blob), c = el('canvas', { width: 192, height: Math.round(192 * bmp.height / bmp.width) }), q = el('canvas', { width: 144, height: 144 });
+      const cw = S.track === 'brows' ? 384 : 192;                  // בגבות הזיהוי רץ על תמונה גדולה יותר, כדי למקם את הגבות במדויק
+      const bmp = await createImageBitmap(ph.blob), c = el('canvas', { width: cw, height: Math.round(cw * bmp.height / bmp.width) }), q = el('canvas', { width: 144, height: 144 });
       c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
       const side = Math.min(bmp.width, bmp.height); q.getContext('2d').drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, 144, 144);
       const r = await window.HBVision.analyze(c, { face: true, square: q, ellipse: { cx: .5, cy: .5, rx: .42, ry: .42 } });
       const needFace = S.track === 'brows' || s.need === 'face';
       seen = needFace ? (r.face ? 'okface' : 'noface') : r.mask.area < .12 && r.mask.tone < .6 ? 'nohead' : r.face && s.need === 'none' ? 'face' : 'ok';
+      if (S.track === 'brows' && i === 0 && r.face && r.face.raw && photos[0] === ph) {
+        // מעבר שני על ריבוע סביב הפנים, ברזולוציה גבוהה יותר, כדי למקם את הגבות במדויק לפני החיתוך
+        let raw = r.face.raw; const f = r.face, side = Math.min(bmp.width, bmp.height, Math.max(f.w * bmp.width, f.h * bmp.height) * 1.7), x0 = Math.max(0, Math.min(bmp.width - side, f.cx * bmp.width - side / 2)), y0 = Math.max(0, Math.min(bmp.height - side, f.cy * bmp.height - side / 2));
+        const c2 = el('canvas', { width: 384, height: 384 }); c2.getContext('2d').drawImage(bmp, x0, y0, side, side, 0, 0, 384, 384);
+        const r2 = await window.HBVision.analyze(c2, { face: true, square: q });
+        if (r2.face && r2.face.raw) raw = r2.face.raw.map(p => [(x0 + p[0] * side) / bmp.width, (y0 + p[1] * side) / bmp.height, p[2]]);
+        if (photos[0] === ph) await browCloseUps(ph, raw);
+      }
     }
   } catch { /* בלי מנוע הזיהוי ממשיכים בלי הבדיקה הזו */ }
   if (photos[i] !== ph) return;
   ph.seen = seen; if (S.step === 'shot' && S.shot === i) paintShot();
 }
-async function toJpeg(file) {
+/* צילום ידני בגבות: מהתמונה הקדמית נחתך לבד תקריב לכל גבה, מהקובץ המקורי ברזולוציה המלאה שלו */
+const BROW_PTS = [[70, 63, 105, 66, 107, 46, 53, 52, 65, 55], [300, 293, 334, 296, 336, 276, 283, 282, 295, 285]];
+async function browCloseUps(ph, raw) {
+  const src = ph.full || await createImageBitmap(ph.blob), W = src.width, H = src.height;
+  for (let n = 0; n < 2; n++) {
+    let x0 = 1, x1 = 0, y0 = 1, y1 = 0; for (const i of BROW_PTS[n]) { const q = raw[i]; x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
+    const w = x1 - x0, h = Math.max(y1 - y0, w * .22 * W / H), out = w * .42, inn = w * .2;
+    const bx = Math.max(0, (x0 - (n ? inn : out)) * W), by = Math.max(0, (y0 - h) * H), bw = Math.min(W - bx, (w + out + inn) * W), bh = Math.min(H - by, (y1 - y0 + h * 2.15) * H);
+    if (bw < 110 || bh < 48) continue;                    // תקריב קטן מדי לא מוסיף מידע, ולכן לא נשמר
+    const k = Math.min(1, 1600 / bw), c = el('canvas', { width: Math.round(bw * k), height: Math.round(bh * k) });
+    c.getContext('2d').drawImage(src, bx, by, bw, bh, 0, 0, c.width, c.height);
+    const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', .92)); if (!blob || photos[0] !== ph) continue;
+    if (photos[1 + n]) URL.revokeObjectURL(photos[1 + n].url);
+    photos[1 + n] = { blob, url: URL.createObjectURL(blob), note: '', derived: true };
+  }
+  try { ph.full?.close?.(); } catch { /* */ } delete ph.full;
+}
+async function toJpeg(file, keep) {
   let src;
   try { src = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
   catch { src = await new Promise((res, rej) => { const im = new Image(), u = URL.createObjectURL(file); im.onload = () => res(im); im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('decode')); }; im.src = u; }); }
@@ -1274,24 +1393,25 @@ async function toJpeg(file) {
   const px = g.getImageData(0, 0, 24, 24).data; let sum = 0;
   for (let i = 0; i < px.length; i += 4) sum += .2126 * px[i] + .7152 * px[i + 1] + .0722 * px[i + 2];
   const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .86));
-  return { blob, luma: sum / (px.length / 4), small: Math.min(c.width, c.height) < 420 };
+  return { blob, luma: sum / (px.length / 4), small: Math.min(c.width, c.height) < 420, full: keep ? src : null };
 }
 async function onFile(e) {
   const file = e.target.files?.[0]; e.target.value = ''; if (!file) return;
   const f = $('#frame'); f.textContent = 'מעבדים את התמונה…';
   try {
-    const r = await toJpeg(file);
+    const first = S.track === 'brows' && S.shot === 0, r = await toJpeg(file, first);
     if (photos[S.shot]) URL.revokeObjectURL(photos[S.shot].url);
-    photos[S.shot] = { blob: r.blob, url: URL.createObjectURL(r.blob), note: r.luma < 58 ? 'התמונה יצאה חשוכה. מול חלון או אור חזק היא תהיה מדויקת יותר.' : r.small ? 'התמונה קטנה מאוד. כדאי לצלם שוב מקרוב יותר.' : '' };
+    if (first) [1, 2].forEach(k => { if (photos[k]) { URL.revokeObjectURL(photos[k].url); photos[k] = undefined; } });          // התקריבים הישנים שייכים לתמונה הקודמת
+    photos[S.shot] = { full: r.full, blob: r.blob, url: URL.createObjectURL(r.blob), note: r.luma < 58 ? 'התמונה יצאה חשוכה. מול חלון או אור חזק היא תהיה מדויקת יותר.' : r.small ? 'התמונה קטנה מאוד. כדאי לצלם שוב מקרוב יותר.' : '' };
     paintShot(); checkPhoto(S.shot);
   } catch { paintShot(); $('#shotNote').hidden = false; $('#shotNote').textContent = 'לא הצלחנו לקרוא את הקובץ הזה. נסו לצלם שוב, או לבחור תמונה אחרת.'; }
 }
 $('#cam').addEventListener('change', onFile); $('#gal').addEventListener('change', onFile);
 $$('label[role=button]').forEach(l => l.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#' + l.htmlFor).click(); } }));
 $('#shotNext').onclick = () => {
-  const n = shots().length;
+  const m = manual(), k = m.indexOf(S.shot);
   if (S.fromReview) { S.fromReview = false; return go('review'); }
-  if (S.shot < n - 1) { S.shot++; return go('shot'); }
+  if (k < m.length - 1) { S.shot = m[k + 1]; return go('shot'); }
   go('review');
 };
 
@@ -1326,7 +1446,7 @@ function paintResult() {
   const brows = S.track === 'brows', pend = !!r.pending;          // pend: התמונות נשמרו, והאבחון יגיע מהמרפאה
   $('#resOk').classList.toggle('wait', pend); $('#resWait').hidden = !pend; $('#simBlk').hidden = !!LIVE;
   if (LIVE) $('#resFine').textContent = pend ? 'האבחון המלא וההתאמה לטיפול נעשים בפגישת הייעוץ במרפאה. התוצאות המוצגות הן של מטופלי המרפאה, ותוצאה משתנה מאדם לאדם.' : 'זו הערכה ראשונית אוטומטית לפי תמונות, ולא אבחנה רפואית. את האבחון המלא עושים במרפאה.';
-  if (pend) { $('#resTitle').textContent = n ? `${n}, התמונות שלך התקבלו` : 'התמונות שלך התקבלו'; $('#resSample').hidden = true; $('#manifesto').hidden = brows; nwCtl?.stop(); }
+  if (pend) { $('#resTitle').textContent = n ? `${n}, התמונות שלך התקבלו` : 'התמונות שלך התקבלו'; $('#resSample').hidden = true; nwCtl?.stop(); }
   else {
   const nw = S.track === 'hair' && r.scale !== 'ludwig';          // שיער בסולם נורווד: הכותרת והסולם המצויר
   $('#resTitle').textContent = nw ? (n ? `${n}, רמת ההתקרחות שלך היא` : 'רמת ההתקרחות שלך היא') : n ? `${n}, זה האבחון הראשוני שלך` : 'זה האבחון הראשוני שלך';
@@ -1335,7 +1455,7 @@ function paintResult() {
   $('#resStage').textContent = brows ? `דרגה ${num} מתוך 4` : nw ? 'מתוך 7' : `שלב ${num} מתוך ${max}`;
   $('#resScale').textContent = brows ? 'בסולם הדלילות של המרפאה' : nw ? 'לפי סולם ההתקרחות העולמי, סולם נורווד' : 'בסולם לודוויג';
   if (nw && !brows) $('#resScale').append(el('bdi', { className: 'en', dir: 'ltr', textContent: 'Norwood Scale' }));
-  $('#resRuler').hidden = nw; $('#nwBox').hidden = !nw; $('#manifesto').hidden = brows; nwCtl?.stop();
+  $('#resRuler').hidden = nw; $('#nwBox').hidden = !nw; nwCtl?.stop();
   if (nw && window.HBNorwood) norwoodScale(num); else countUp($('#resNum'), num);
   $('#resRuler').replaceChildren(...Array.from({ length: max }, (_, i) => el('li', { textContent: i + 1, className: i + 1 < num ? 'past' : i + 1 === num ? 'at' : '' })));
   $('#resSay').textContent = r.summary || (brows ? BROW[num] : r.scale === 'ludwig' ? LUDWIG[num] : NORWOOD[num]);
@@ -1352,11 +1472,16 @@ function paintResult() {
   }
   // הדמיה, גלריה ומחיר
   const sim = $('#simImg'); sim.hidden = !photos[0]; if (photos[0]) sim.src = photos[0].url;
+  const mine = brows && photos[1] && photos[2]; $('#myBrows').hidden = !mine;                       // התקריבים של הליד עצמו, כמו בתמונה הקדמית: ימין שלו בצד שמאל
+  if (mine) { $('#myR').src = photos[1].url; $('#myL').src = photos[2].url; }
+  const mf = t.manifesto; $('#manifesto').hidden = !mf;
+  if (mf) { $('#mfTitle').textContent = mf.title; $('#mfLead').hidden = !mf.lead; $('#mfLead').textContent = mf.lead || ''; $('#mfText').textContent = mf.text; }
   paintStories();
-  const g = $('#resGal'); g.classList.toggle('wide', brows); g.classList.toggle('free', !brows); $('#galTitle').textContent = t.galTitle;
-  g.replaceChildren(...t.gallery.map(([src, alt, ratio]) => { const im = el('img', { src, alt }); if (ratio) im.style.aspectRatio = ratio; im.onclick = () => lightbox(src, alt); return im; }));
+  const g = $('#resGal'); $('#galBlk').hidden = !t.gallery;
+  if (t.gallery) { g.classList.toggle('wide', brows); g.classList.toggle('free', !brows); $('#galTitle').textContent = t.galTitle;
+    g.replaceChildren(...t.gallery.map(([src, alt, ratio]) => { const im = el('img', { src, alt }); if (ratio) im.style.aspectRatio = ratio; im.onclick = () => lightbox(src, alt); return im; })); }
   $('#priceLabel').textContent = t.priceLabel; $('#priceRange').textContent = t.price; $('#priceNote').textContent = t.priceNote;
-  reveal($$('#resOk > .say, #resOk > .fit, #resOk > .blk, #resOk > .manifesto, #resOk > .price'));
+  reveal($$('#resOk > .say, #resOk > .fit, #resOk > .blk:not([hidden]), #resOk > .manifesto, #resOk > .price'));
 }
 /* סולם נורווד: ראש של אדם מהצד ומלמעלה. הסולם מתקדם שלב אחרי שלב מ-1 עד השלב של המטופל, והמספר הגדול מתקדם איתו */
 let nwCtl = null;
@@ -1390,8 +1515,21 @@ function mediaEl(it) {
 }
 function paintStories() {
   const list = T[S.track].stories, box = $('#stories'); box.hidden = !list; if (!list) return;
-  box.replaceChildren(...list.map((c, i) => el('div', { className: 'chap' }, el('span', { className: 'no', textContent: String(i + 1).padStart(2, '0') }), el('h2', { textContent: c.title }), el('p', { textContent: c.text }),
-    ...c.rows.map(r => el('div', { className: 'row ' + r.kind }, ...r.media.map(mediaEl))))));
+  const numbered = !list.some(c => 'no' in c || c.levels || c.figs || c.list);      // בשיער הפרקים ממוספרים לפי הסדר. בגבות המספרים הם אלה שבאתר (01, 02)
+  const rows = rs => (rs || []).map(r => el('div', { className: 'row ' + r.kind }, ...r.media.map(mediaEl)));
+  box.replaceChildren(...list.map((c, i) => {
+    const d = el('div', { className: 'chap' }), no = numbered ? String(i + 1).padStart(2, '0') : c.no;
+    if (no) d.append(el('span', { className: 'no', textContent: no }));
+    d.append(el('h2', { textContent: c.title }));
+    if (c.lead) d.append(el('p', { className: 'lead', textContent: c.lead }));
+    if (c.text) d.append(el('p', { textContent: c.text }));
+    (c.paras || []).forEach(x => d.append(el('p', { textContent: x })));
+    if (c.list) d.append(el('dl', { className: 'terms' }, ...c.list.flatMap(([term, text]) => [el('dt', { textContent: term }), el('dd', { textContent: text })])));
+    (c.figs || []).forEach(f => { if (f.cap) d.append(el('h3', { className: 'figcap', textContent: f.cap })); const b = el('button', { type: 'button', className: 'fig' }, el('img', { src: f.src, alt: f.alt, loading: 'lazy' })); b.onclick = () => lightbox(f.full || f.src, f.alt); d.append(b); });
+    d.append(...rows(c.rows));
+    (c.levels || []).forEach((lv, k) => d.append(el('div', { className: 'lvl' }, el('span', { className: 'lvno', textContent: String(k + 1) }), el('h3', { textContent: lv.name }), el('p', { textContent: lv.sub }), ...rows(lv.rows))));
+    return d;
+  }));
   reveal($$('#stories > .chap'));
 }
 const galStep = dir => { const g = $('#resGal'), w = g.firstElementChild?.getBoundingClientRect().width || 200; g.scrollBy({ left: dir * (w + 12), behavior: 'smooth' }); };
@@ -1439,11 +1577,12 @@ $('#healthNext').onclick = () => {
   if (LIVE) post('profile', profile());          // נשמר כבר עכשיו, כדי שהמרפאה תראה גם מי שעצר לפני הצילום
   go('photos');
 };
-$('#phStart').onclick = $('#phManual').onclick = () => { S.shot = Math.max(0, shots().findIndex((_, i) => !photos[i])); S.fromReview = false; go('shot'); };
+$('#phStart').onclick = $('#phManual').onclick = () => { const m = manual(); S.shot = m.find(i => !photos[i]) ?? m[0]; S.fromReview = false; go('shot'); };
 $('#phScan').onclick = () => {
   if (shots().every((_, i) => photos[i])) { photos.forEach(p => p && URL.revokeObjectURL(p.url)); photos = []; }
+  const tr = T[S.track];
   window.HBScanner.start({
-    zones: shots(), photos, zoneHTML,
+    zones: tr.steps || shots(), tiles: shots(), brows: S.track === 'brows', unit: tr.steps ? 'שלב' : 'אזור', photos, zoneHTML,
     onDone(list) { photos = list; go('review'); },
     onCancel(list) { photos = list; },
     onUnavailable() { liveCam = false; if (S.step === 'photos') enter.photos(); },
