@@ -135,7 +135,7 @@ bdi{font-variant-numeric:tabular-nums}
 
 <section class="scr" data-s="code" hidden>
   <h1 tabindex="-1">שלחנו לך קוד בוואטסאפ</h1>
-  <p class="sub">הקלידו את 6 הספרות שהגיעו אל <bdi dir="ltr" id="codeTo"></bdi>.</p>
+  <p class="sub">הקלידו את 6 הספרות שהגיעו בוואטסאפ אל<br><bdi dir="ltr" id="codeTo" style="white-space:nowrap;font-weight:500;color:var(--ink)"></bdi></p>
   <form id="fCode" novalidate>
     <div class="field"><label for="code">קוד אימות</label><input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" dir="ltr" maxlength="6" pattern="[0-9]*"></div>
     <p class="err" id="eCode" role="alert"></p>
@@ -435,7 +435,7 @@ bdi{font-variant-numeric:tabular-nums}
     </div>
 
     <div class="price"><p id="priceLabel"></p><b><bdi dir="ltr" id="priceRange"></bdi></b><p class="life">טיפול חד פעמי, עם תוצאה שנשארת לכל החיים.</p><p id="priceNote"></p></div>
-    <p class="fine">זו הערכה ראשונית אוטומטית לפי תמונות, ולא אבחנה רפואית. את האבחון המלא עושים במרפאה. ההדמיה, כשתופעל, היא להמחשה בלבד ואינה הבטחה לתוצאה.</p>
+    <p class="fine" id="resFine">זו הערכה ראשונית אוטומטית לפי תמונות, ולא אבחנה רפואית. את האבחון המלא עושים במרפאה. ההדמיה, כשתופעל, היא להמחשה בלבד ואינה הבטחה לתוצאה.</p>
     <div class="foot stick"><p>נשאר שלב אחד: פגישת ייעוץ ואבחון במרפאה</p><button class="btn" type="button" data-go="book">קביעת פגישת ייעוץ</button></div>
   </div>
   <div id="resBad" hidden style="flex:1;display:flex;flex-direction:column">
@@ -765,7 +765,7 @@ body{background:#E9EAEE}
 .galnav button{border:0;background:#fff;box-shadow:var(--sh1)}
 .price{margin-top:56px;padding:28px 22px;border-radius:30px;background:#fff;box-shadow:var(--sh2);text-align:center}
 .price p{color:var(--soft)}
-.price b{margin:6px 0 10px;font-size:42px;font-weight:300;color:var(--red);letter-spacing:-.02em}
+.price b{margin:6px 0 10px;font-size:clamp(27px,8.4vw,42px);font-weight:300;color:var(--red);letter-spacing:-.02em;white-space:nowrap}
 .price .life{font-size:18px}
 .fine{color:var(--soft);text-align:center}
 .foot.stick{background:rgba(255,255,255,.74);border-top:1px solid rgba(0,0,0,.05)}
@@ -1325,6 +1325,7 @@ function paintResult() {
   if (bad) { $('#resBadNote').textContent = r?.quality_note || 'התמונות לא ברורות מספיק. כדאי לצלם שוב באור טוב, לפי ההנחיות.'; return; }
   const brows = S.track === 'brows', pend = !!r.pending;          // pend: התמונות נשמרו, והאבחון יגיע מהמרפאה
   $('#resOk').classList.toggle('wait', pend); $('#resWait').hidden = !pend; $('#simBlk').hidden = !!LIVE;
+  if (LIVE) $('#resFine').textContent = pend ? 'האבחון המלא וההתאמה לטיפול נעשים בפגישת הייעוץ במרפאה. התוצאות המוצגות הן של מטופלי המרפאה, ותוצאה משתנה מאדם לאדם.' : 'זו הערכה ראשונית אוטומטית לפי תמונות, ולא אבחנה רפואית. את האבחון המלא עושים במרפאה.';
   if (pend) { $('#resTitle').textContent = n ? `${n}, התמונות שלך התקבלו` : 'התמונות שלך התקבלו'; $('#resSample').hidden = true; $('#manifesto').hidden = brows; nwCtl?.stop(); }
   else {
   const nw = S.track === 'hair' && r.scale !== 'ludwig';          // שיער בסולם נורווד: הכותרת והסולם המצויר
